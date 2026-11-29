@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本轮资费变动 · 全部明细 · ★重点·联通</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--card2:#fafbfc;--ink:#1f2937;--text:#1f2937;--muted:#6b7280;--line:#e5e7eb;--border:#e5e7eb;--blue:#2563eb;--blue-soft:#eff6ff;--red:#dc2626;--green:#059669;--down:#0f9d6e;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:800px;margin:0 auto;padding:20px 16px}
+h1{font-size:19px;margin:0 0 3px;font-weight:700}
+.sub{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+.sub b{color:var(--ink)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.bar input{flex:1;min-width:150px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:14px;background:var(--card);color:var(--ink)}
+.tabs{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:3px}
+.tab{border:0;background:transparent;color:var(--muted);padding:6px 11px;border-radius:6px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.tab.on{background:var(--blue);color:#fff}
+.zbtn{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:6px 11px;border-radius:9px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.zbtn:hover{border-color:var(--blue);color:var(--blue)}.zbtn.on{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.price{font-weight:750;font-size:13.5px;font-variant-numeric:tabular-nums}.price.zero{color:var(--down)}
+.cnt{color:var(--muted);font-size:12px;margin:0 0 10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:7px;overflow:hidden}
+.row{padding:11px 14px;cursor:pointer;display:flex;gap:9px;align-items:flex-start}
+.row:hover{background:#f9fafb}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap;margin-top:1px}
+.b-new{background:#dcfce7;color:var(--green)}.b-mod{background:#dbeafe;color:var(--blue)}.b-off{background:#fee2e2;color:var(--red)}
+.main{flex:1;min-width:0}
+.title{font-weight:600;font-size:14px;word-break:break-word}
+.meta{color:var(--muted);font-size:11.5px;margin-top:2px}
+.summary{color:#374151;font-size:12.5px;margin-top:4px;word-break:break-word}
+.arw{color:var(--muted);font-size:11px;transition:transform .2s;margin-top:3px}.item.open .arw{transform:rotate(90deg)}
+.body{display:none;padding:0 16px 16px;border-top:1px dashed var(--line)}
+.item.open .body{display:block}
+/* 以下详情样式与站点「查看」弹窗保持一致 */
+.pill{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--blue-soft);color:var(--blue)}
+.op-badge{display:inline-flex;align-items:center;gap:5px;background:var(--card2);color:var(--oc);padding:3px 8px;border-radius:5px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.op-badge i{width:6px;height:6px;border-radius:50%;background:var(--oc)}
+.chg{font-weight:700;font-size:11.5px;white-space:nowrap}
+.chg.new{color:var(--blue)}.chg.off{color:var(--muted)}.chg.mod{color:var(--warn)}
+.detail-meta{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 4px;font-size:11px;color:var(--muted)}
+.detail-meta .pill{font-size:10.5px}
+.note-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card2);border:1px solid var(--border);padding:1px 6px;border-radius:4px;font-size:11px;color:var(--blue)}
+.pub-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:9px;overflow:hidden;font-size:12.5px;margin-bottom:4px}
+.pub-table td{border:1px solid var(--border);padding:9px 13px;vertical-align:top;word-break:break-word}
+.pub-table td.k{width:120px;background:var(--card2);color:var(--muted);font-weight:600;white-space:nowrap}
+.pub-list{margin:0;padding:0;list-style:none}
+.pub-list li{position:relative;padding:7px 0 7px 15px;line-height:1.75;border-bottom:1px dashed var(--border);word-break:break-word}
+.pub-list li:last-child{border-bottom:0}
+.pub-list li::before{content:"";position:absolute;left:2px;top:15px;width:4px;height:4px;border-radius:50%;background:var(--blue)}
+.pub-list li b{color:var(--blue);font-weight:700}
+.pub-group-title{font-size:12px;font-weight:700;color:var(--text);padding:14px 2px 7px;display:flex;align-items:center;gap:7px}
+.pub-group-title::before{content:"";width:3px;height:13px;background:var(--blue);border-radius:2px}
+.diff-table th{text-align:left;color:var(--muted);font-size:11.5px;font-weight:600;padding:8px 13px;border:1px solid var(--border);background:var(--card2)}
+.diff-before{color:#b91c1c;background:rgba(239,68,68,.06);word-break:break-word}
+.diff-after{color:#15803d;background:rgba(34,197,94,.06);word-break:break-word}
+.detail-note{padding:14px 18px;background:var(--card2);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:12.5px;line-height:1.95;white-space:pre-wrap}
+.detail-note .para{padding:3px 0}
+.detail-note .para+.para{border-top:1px dashed var(--border);margin-top:4px;padding-top:10px}
+.detail-note .lead{font-weight:700;color:var(--blue)}
+.nodiff{color:var(--muted);font-size:12.5px;padding:8px 0}
+.empty{text-align:center;color:var(--muted);padding:36px 0}
+.foot{text-align:center;color:var(--muted);font-size:11.5px;margin:22px 0}
+@media(max-width:600px){.wrap{padding:14px 10px}h1{font-size:17px}.bar input{min-width:100%}}
+</style></head><body><div class="wrap">
+<h1>本轮资费变动</h1>
+<div class="sub" id="sub"></div>
+<div class="bar">
+<input type="search" id="q" placeholder="搜索名称 / 编号 / 变更内容">
+<div class="tabs">
+<button class="tab on" data-k="">全部</button><button class="tab" data-k="新增">新增</button><button class="tab" data-k="修改">修改</button><button class="tab" data-k="下架">下架</button>
+</div><button class="zbtn" id="zBtn" title="只看 0 元业务">零元业务</button></div>
+<div class="cnt" id="cnt"></div>
+<div id="list"></div>
+<div class="foot">资费数据由自动任务定时抓取 · 实际资费以运营商官网为准</div>
+</div>
+<script>
+const ROWS=[{"kind":"新增","op":"中国联通","opColor":"#e11d2a","province":"贵州","name":"话费购商城74元话费券","code":"25JT302665","price":"¥74","isZero":false,"date":"2026-11-29","summary":"新上架 · ¥74/月 · 0 GB","changes":[],"full":{"base":[["方案编号","25JT302665"],["资费类型","加装包"],["归属","个人"],["资费标准","¥74/月"]],"resource":[["国内通话","0"],["国内通用流量","0 GB"],["定向流量","0"],["短信","0"],["宽带","无"],["移动高清","无"]],"rules":[["适用范围","全网用户"],["通用地区","贵州"],["销售渠道","线上"],["上架日期","2019-08-01"],["下架日期","2026-11-30"],["有效期","一次性有效，至所包含服务内容消耗完毕时失效"],["退订方式","次包产品，不涉及退订"],["违约责任","无"]],"extra":[["超出资费说明","无"]],"service":[{"lead":"","text":"包含话费购商城74元话费券"}],"note_full":"服务内容：包含话费购商城74元话费券；短信：0；定向流量：0；IPTV：无；有效期：一次性有效，至所包含服务内容消耗完毕时失效；上线时间：无；销售渠道：线上；上架日期：2019-08-01；下架日期：2026-11-30；退订方式：次包产品，不涉及退订；责任义务：无；适用范围：全网用户；额外费用：无","source":"中国联通官网","date":"2026-11-29"}},{"kind":"新增","op":"中国联通","opColor":"#e11d2a","province":"贵州","name":"话费购商城88元话费券","code":"25JT302721","price":"¥88","isZero":false,"date":"2026-11-29","summary":"新上架 · ¥88/月 · 0 GB","changes":[],"full":{"base":[["方案编号","25JT302721"],["资费类型","加装包"],["归属","个人"],["资费标准","¥88/月"]],"resource":[["国内通话","0"],["国内通用流量","0 GB"],["定向流量","0"],["短信","0"],["宽带","无"],["移动高清","无"]],"rules":[["适用范围","全网用户"],["通用地区","贵州"],["销售渠道","线上"],["上架日期","2019-08-01"],["下架日期","2026-11-30"],["有效期","一次性有效，至所包含服务内容消耗完毕时失效"],["退订方式","次包产品，不涉及退订"],["违约责任","无"]],"extra":[["超出资费说明","无"]],"service":[{"lead":"","text":"包含话费购商城88元话费券"}],"note_full":"服务内容：包含话费购商城88元话费券；短信：0；定向流量：0；IPTV：无；有效期：一次性有效，至所包含服务内容消耗完毕时失效；上线时间：无；销售渠道：线上；上架日期：2019-08-01；下架日期：2026-11-30；退订方式：次包产品，不涉及退订；责任义务：无；适用范围：全网用户；额外费用：无","source":"中国联通官网","date":"2026-11-29"}},{"kind":"下架","op":"中国联通","opColor":"#e11d2a","province":"贵州","name":"联通云商A融合套餐-套内1000M包月宽带","code":"25GZ301638","price":"¥100","isZero":false,"date":"2026-11-29","summary":"已下架 · 原 ¥100/月","changes":[],"full":{"base":[["方案编号","25GZ301638"],["资费类型","套餐"],["归属","个人"],["资费标准","¥100/月"]],"resource":[["国内通话","0"],["国内通用流量","0 GB"],["定向流量","0"],["短信","0"],["宽带","1000M，下行速率1000Mbps，上行速率150Mbps"],["移动高清","无"]],"rules":[["适用范围","办理联通云商A套餐用户可办理"],["通用地区","贵州"],["销售渠道","联通线下营业厅、10010客服热线、中国联通APP"],["上架日期","2023-09-18"],["下架日期","2026-11-16"],["有效期","20291231"],["退订方式","联通线下营业厅"],["违约责任","无"]],"extra":[["超出资费说明","宽带接入调测费：100元/台。"],["其他说明","用户通过免费租借方式获得的联通宽带业务的接入终端（光猫），其终端产权归属中国联通所有，用户应当妥善保管和使用；若不再订购相应联通业务，须将上述设备退还我公司；若在使用期间对上述设备造成损坏或遗失，用户应参照市场标准价格进行赔偿。"]],"service":[{"lead":"","text":"宽移融合套餐用户办理该资费后，按照融合套餐月费计费，不再单独收取宽带费用"}],"note_full":"服务内容：宽移融合套餐用户办理该资费后，按照融合套餐月费计费，不再单独收取宽带费用；短信：0；定向流量：0；IPTV：无；有效期：20291231；上线时间：无；销售渠道：联通线下营业厅、10010客服热线、中国联通APP；上架日期：2023-09-18；下架日期：2026-11-16；退订方式：联通线下营业厅；责任义务：无；其他说明：用户通过免费租借方式获得的联通宽带业务的接入终端（光猫），其终端产权归属中国联通所有，用户应当妥善保管和使用；若不再订购相应联通业务，须将上述设备退还我公司；若在使用期间对上述设备造成损坏或遗失，用户应参照市场标准价格进行赔偿。；适用范围：办理联通云商A套餐用户可办理；额外费用：宽带接入调测费：100元/台。","source":"中国联通官网","date":"2026-11-29"}},{"kind":"下架","op":"中国联通","opColor":"#e11d2a","province":"贵州","name":"宽视界基础年包","code":"25JT305731","price":"¥120","isZero":false,"date":"2026-11-29","summary":"已下架 · 原 ¥120/月","changes":[],"full":{"base":[["方案编号","25JT305731"],["资费类型","套餐"],["归属","个人"],["资费标准","¥120/月"]],"resource":[["国内通话","0"],["国内通用流量","0 MB"],["定向流量","0"],["短信","0"],["宽带","无"],["移动高清","无"]],"rules":[["适用范围","联通宽带用户"],["通用地区","贵州"],["销售渠道","线下营业厅"],["上架日期","2022-11-17"],["下架日期","2029-12-31"],["有效期","至2029年12月31日，如双方在有效期届满前无书面异议，则以12个自然月为单位自动延续"],["退订方式","涉及终端退换，请到联通自有营业厅进行退订。"],["违约责任","无"]],"extra":[["超出资费说明","收取机顶盒调测费100元"],["其他说明","无"]],"service":[{"lead":"","text":"一次性收取全年费用，可享联通宽视界基础服务"}],"note_full":"服务内容：一次性收取全年费用，可享联通宽视界基础服务；短信：0；定向流量：0；IPTV：无；有效期：至2029年12月31日，如双方在有效期届满前无书面异议，则以12个自然月为单位自动延续；上线时间：无；销售渠道：线下营业厅；上架日期：2022-11-17；下架日期：2029-12-31；退订方式：涉及终端退换，请到联通自有营业厅进行退订。；责任义务：无；其他说明：无；适用范围：联通宽带用户；额外费用：收取机顶盒调测费100元","source":"中国联通官网","date":"2026-11-29"}},{"kind":"下架","op":"中国联通","opColor":"#e11d2a","province":"贵州","name":"联通安全管家智能增强版年包90元/年-立即生效","code":"24JT301668","price":"¥90","isZero":false,"date":"2026-11-29","summary":"已下架 · 原 ¥90/月","changes":[],"full":{"base":[["方案编号","24JT301668"],["资费类型","套餐"],["归属","个人"],["资费标准","¥90/月"]],"resource":[["国内通话","0"],["国内通用流量","0 GB"],["定向流量","0"],["短信","0"],["宽带","无"],["移动高清","无"]],"rules":[["适用范围","全网用户"],["通用地区","贵州"],["销售渠道","线下及线上渠道"],["上架日期","2023-12-01"],["下架日期","2026-07-13"],["有效期","至2029年12月31日，如双方在有效期届满前无书面异议，则以年为单位自动延续。"],["退订方式","如需退订可通过中国联通客服热线(10010)、中国联通APP、中国联通营业厅办理"],["违约责任","无"]],"extra":[["超出资费说明","无"],["其他说明","无"]],"service":[{"lead":"","text":"联通安全管家包含通话安全、短信安全和亲情守护三大功能"}],"note_full":"服务内容：联通安全管家包含通话安全、短信安全和亲情守护三大功能；短信：0；定向流量：0；IPTV：无；有效期：至2029年12月31日，如双方在有效期届满前无书面异议，则以年为单位自动延续。；上线时间：无；销售渠道：线下及线上渠道；上架日期：2023-12-01；下架日期：2026-07-13；退订方式：如需退订可通过中国联通客服热线(10010)、中国联通APP、中国联通营业厅办理；责任义务：无；其他说明：无；适用范围：全网用户；额外费用：无","source":"中国联通官网","date":"2026-11-29"}},{"kind":"下架","op":"中国联通","opColor":"#e11d2a","province":"贵州","name":"固话视频客服商户版热线99元/月-立即生效","code":"24JT301731","price":"¥99","isZero":false,"date":"2026-11-29","summary":"已下架 · 原 ¥99/月","changes":[],"full":{"base":[["方案编号","24JT301731"],["资费类型","套餐"],["归属","个人"],["资费标准","¥99/月"]],"resource":[["国内通话","0"],["国内通用流量","0 GB"],["定向流量","0"],["短信","0"],["宽带","无"],["移动高清","无"]],"rules":[["适用范围","中国联通固网用户"],["通用地区","贵州"],["销售渠道","线下及线上渠道"],["上架日期","2024-03-20"],["下架日期","2026-07-16"],["有效期","至2029年12月31日，如双方在有效期届满前无书面异议，则以自然月为单位自动延续。"],["退订方式","如需退订可通过中国联通客服热线(10010)、中国联通营业厅、联通助理商企通微信小程序办理"],["违约责任","无"]],"extra":[["超出资费说明","无"],["其他说明","无"]],"service":[{"lead":"","text":"（1）固话视频客服直拨功能（2）可视化菜单功能（3）视频上传功能"}],"note_full":"服务内容：（1）固话视频客服直拨功能（2）可视化菜单功能（3）视频上传功能；短信：0；定向流量：0；IPTV：无；有效期：至2029年12月31日，如双方在有效期届满前无书面异议，则以自然月为单位自动延续。；上线时间：无；销售渠道：线下及线上渠道；上架日期：2024-03-20；下架日期：2026-07-16；退订方式：如需退订可通过中国联通客服热线(10010)、中国联通营业厅、联通助理商企通微信小程序办理；责任义务：无；其他说明：无；适用范围：中国联通固网用户；额外费用：无","source":"中国联通官网","date":"2026-11-29"}},{"kind":"下架","op":"中国联通","opColor":"#e11d2a","province":"贵州","name":"联通安全管家智能增强版年包（在线渠道）90元/年-立即生效","code":"25JT305555","price":"¥90","isZero":false,"date":"2026-11-29","summary":"已下架 · 原 ¥90/月","changes":[],"full":{"base":[["方案编号","25JT305555"],["资费类型","套餐"],["归属","个人"],["资费标准","¥90/月"]],"resource":[["国内通话","0"],["国内通用流量","0 GB"],["定向流量","0"],["短信","0"],["宽带","无"],["移动高清","无"]],"rules":[["适用范围","全网用户，广西地区不适用"],["通用地区","贵州"],["销售渠道","线下及线上渠道"],["上架日期","2025-09-10"],["下架日期","2026-05-14"],["有效期","至2029年12月31日，如双方在有效期届满前无书面异议，则以年为单位自动延续。"],["退订方式","如需退订可通过中国联通客服热线(10010)、中国联通APP、中国联通营业厅办理"],["违约责任","无"]],"extra":[["超出资费说明","无"],["其他说明","无"]],"service":[{"lead":"","text":"联通安全管家年包主要围绕通话安全短信安全、手机上网安全、宽带上网安全、亲情守护等五大场景打造的涉诈识别、智能处置防诈骗、防骚扰产品"}],"note_full":"服务内容：联通安全管家年包主要围绕通话安全短信安全、手机上网安全、宽带上网安全、亲情守护等五大场景打造的涉诈识别、智能处置防诈骗、防骚扰产品；短信：0；定向流量：0；IPTV：无；有效期：至2029年12月31日，如双方在有效期届满前无书面异议，则以年为单位自动延续。；上线时间：无；销售渠道：线下及线上渠道；上架日期：2025-09-10；下架日期：2026-05-14；退订方式：如需退订可通过中国联通客服热线(10010)、中国联通APP、中国联通营业厅办理；责任义务：无；其他说明：无；适用范围：全网用户，广西地区不适用；额外费用：无","source":"中国联通官网","date":"2026-11-29"}},{"kind":"下架","op":"中国联通","opColor":"#e11d2a","province":"贵州","name":"视频客服热线99元档-商户版","code":"24JT300526","price":"¥99","isZero":false,"date":"2026-11-29","summary":"已下架 · 原 ¥99/月","changes":[],"full":{"base":[["方案编号","24JT300526"],["资费类型","套餐"],["归属","个人"],["资费标准","¥99/月"]],"resource":[["国内通话","0"],["国内通用流量","0 GB"],["定向流量","0"],["短信","0"],["宽带","无"],["移动高清","无"]],"rules":[["适用范围","中国联通固网用户"],["通用地区","贵州"],["销售渠道","线下及线上渠道"],["上架日期","2024-04-11"],["下架日期","2025-12-19"],["有效期","至2025年12月19日，如双方在有效期届满前无书面异议，则以自然月为单位自动延续。"],["退订方式","如需退订可通过中国联通客服热线(10010)、中国联通营业厅办理"],["违约责任","无"]],"extra":[["超出资费说明","无"],["其他说明","无"]],"service":[{"lead":"","text":"（1）固话视频客服直拨功能（2）可视化菜单功能（3）视频上传功能"}],"note_full":"服务内容：（1）固话视频客服直拨功能（2）可视化菜单功能（3）视频上传功能；短信：0；定向流量：0；IPTV：无；有效期：至2025年12月19日，如双方在有效期届满前无书面异议，则以自然月为单位自动延续。；上线时间：无；销售渠道：线下及线上渠道；上架日期：2024-04-11；下架日期：2025-12-19；退订方式：如需退订可通过中国联通客服热线(10010)、中国联通营业厅办理；责任义务：无；其他说明：无；适用范围：中国联通固网用户；额外费用：无","source":"中国联通官网","date":"2026-11-29"}},{"kind":"下架","op":"中国联通","opColor":"#e11d2a","province":"贵州","name":"联通云智手机尊享版88元/月-微信按次","code":"25JT300373","price":"¥88","isZero":false,"date":"2026-11-29","summary":"已下架 · 原 ¥88/月","changes":[],"full":{"base":[["方案编号","25JT300373"],["资费类型","套餐"],["归属","个人"],["资费标准","¥88/月"]],"resource":[["国内通话","0"],["国内通用流量","0 GB"],["定向流量","0"],["短信","0"],["宽带","无"],["移动高清","无"]],"rules":[["适用范围","全网用户"],["通用地区","贵州"],["销售渠道","线上渠道销售"],["上架日期","2025-04-15"],["下架日期","2025-09-01"],["有效期","31天，到期失效"],["退订方式","单次订购，无需退订"],["违约责任","无"]],"extra":[["超出资费说明","无"],["其他说明","无"]],"service":[{"lead":"","text":"产品订购成功后立即生效，支持开通1台联通云智手机尊享版，云端规格配置为 处理器：8核，内存 16GB ，存储512GB,包含云智手机内AI通通服务。产品有效期满，无法继续使用，请用户自行提前做好数据备份。"}],"note_full":"服务内容：产品订购成功后立即生效，支持开通1台联通云智手机尊享版，云端规格配置为 处理器：8核，内存 16GB ，存储512GB,包含云智手机内AI通通服务。产品有效期满，无法继续使用，请用户自行提前做好数据备份。；短信：0；定向流量：0；IPTV：无；有效期：31天，到期失效；上线时间：无；销售渠道：线上渠道销售；上架日期：2025-04-15；下架日期：2025-09-01；退订方式：单次订购，无需退订；责任义务：无；其他说明：无；适用范围：全网用户；额外费用：无","source":"中国联通官网","date":"2026-11-29"}},{"kind":"下架","op":"中国联通","opColor":"#e11d2a","province":"贵州","name":"沃云盘钻石会员包2021版114元/季（次月生效）","code":"25JT300547","price":"¥114","isZero":false,"date":"2026-11-29","summary":"已下架 · 原 ¥114/月","changes":[],"full":{"base":[["方案编号","25JT300547"],["资费类型","套餐"],["归属","个人"],["资费标准","¥114/月"]],"resource":[["国内通话","0"],["国内通用流量","0 GB"],["定向流量","0"],["短信","0"],["宽带","无"],["移动高清","无"]],"rules":[["适用范围","联通移网用户"],["通用地区","贵州"],["销售渠道","线下及线上渠道"],["上架日期","2021-04-28"],["下架日期","2026-02-12"],["有效期","至2029年12月31日，如双方在有效期届满前无书面异议，则以三个自然月为单位自动延续"],["退订方式","如需退订可通过中国联通客服热线(10010)、中国联通APP、中国联通营业厅办理，以实际到厅咨询为准"],["违约责任","无"]],"extra":[["超出资费说明","无"],["其他说明","无"]],"service":[{"lead":"","text":"联通云盘钻石会员是8T云盘，联通云盘是中国联通推出的存储类服务产品，集海量数据的安全存储、家庭内容共享和不限速数据传输于一体，包含相册备份、通讯录备份、微信备份、个人私密空间及家庭动态等丰富多彩的智能云存功能。"}],"note_full":"服务内容：联通云盘钻石会员是8T云盘，联通云盘是中国联通推出的存储类服务产品，集海量数据的安全存储、家庭内容共享和不限速数据传输于一体，包含相册备份、通讯录备份、微信备份、个人私密空间及家庭动态等丰富多彩的智能云存功能。；短信：0；定向流量：0；IPTV：无；有效期：至2029年12月31日，如双方在有效期届满前无书面异议，则以三个自然月为单位自动延续；上线时间：无；销售渠道：线下及线上渠道；上架日期：2021-04-28；下架日期：2026-02-12；退订方式：如需退订可通过中国联通客服热线(10010)、中国联通APP、中国联通营业厅办理，以实际到厅咨询为准；责任义务：无；其他说明：无；适用范围：联通移网用户；额外费用：无","source":"中国联通官网","date":"2026-11-29"}},{"kind":"下架","op":"中国联通","opColor":"#e11d2a","province":"贵州","name":"沃云盘尊享会员包2021版120元/年（立即生效）","code":"25JT300556","price":"¥120","isZero":false,"date":"2026-11-29","summary":"已下架 · 原 ¥120/月","changes":[],"full":{"base":[["方案编号","25JT300556"],["资费类型","套餐"],["归属","个人"],["资费标准","¥120/月"]],"resource":[["国内通话","0"],["国内通用流量","0 GB"],["定向流量","0"],["短信","0"],["宽带","无"],["移动高清","无"]],"rules":[["适用范围","联通移网用户"],["通用地区","贵州"],["销售渠道","线下及线上渠道"],["上架日期","2021-04-28"],["下架日期","2026-02-12"],["有效期","一年，到期失效"],["退订方式","如需退订可通过中国联通客服热线(10010)、中国联通APP、中国联通营业厅办理，以实际到厅咨询为准"],["违约责任","无"]],"extra":[["超出资费说明","无"],["其他说明","无"]],"service":[{"lead":"","text":"联通云盘尊享会员是2T云盘，联通云盘是中国联通推出的存储类服务产品，集海量数据的安全存储、家庭内容共享和不限速数据传输于一体，包含相册备份、通讯录备份、微信备份、个人私密空间及家庭动态等丰富多彩的智能云存功能。"}],"note_full":"服务内容：联通云盘尊享会员是2T云盘，联通云盘是中国联通推出的存储类服务产品，集海量数据的安全存储、家庭内容共享和不限速数据传输于一体，包含相册备份、通讯录备份、微信备份、个人私密空间及家庭动态等丰富多彩的智能云存功能。；短信：0；定向流量：0；IPTV：无；有效期：一年，到期失效；上线时间：无；销售渠道：线下及线上渠道；上架日期：2021-04-28；下架日期：2026-02-12；退订方式：如需退订可通过中国联通客服热线(10010)、中国联通APP、中国联通营业厅办理，以实际到厅咨询为准；责任义务：无；其他说明：无；适用范围：联通移网用户；额外费用：无","source":"中国联通官网","date":"2026-11-29"}},{"kind":"下架","op":"中国联通","opColor":"#e11d2a","province":"贵州","name":"沃云盘尊享会员包2021版120元/年（次月生效）","code":"25JT300555","price":"¥120","isZero":false,"date":"2026-11-29","summary":"已下架 · 原 ¥120/月","changes":[],"full":{"base":[["方案编号","25JT300555"],["资费类型","套餐"],["归属","个人"],["资费标准","¥120/月"]],"resource":[["国内通话","0"],["国内通用流量","0 GB"],["定向流量","0"],["短信","0"],["宽带","无"],["移动高清","无"]],"rules":[["适用范围","联通移网用户"],["通用地区","贵州"],["销售渠道","线下及线上渠道"],["上架日期","2021-04-28"],["下架日期","2026-02-12"],["有效期","一年，到期失效"],["退订方式","如需退订可通过中国联通客服热线(10010)、中国联通APP、中国联通营业厅办理，以实际到厅咨询为准"],["违约责任","无"]],"extra":[["超出资费说明","无"],["其他说明","无"]],"service":[{"lead":"","text":"联通云盘尊享会员是2T云盘，联通云盘是中国联通推出的存储类服务产品，集海量数据的安全存储、家庭内容共享和不限速数据传输于一体，包含相册备份、通讯录备份、微信备份、个人私密空间及家庭动态等丰富多彩的智能云存功能。"}],"note_full":"服务内容：联通云盘尊享会员是2T云盘，联通云盘是中国联通推出的存储类服务产品，集海量数据的安全存储、家庭内容共享和不限速数据传输于一体，包含相册备份、通讯录备份、微信备份、个人私密空间及家庭动态等丰富多彩的智能云存功能。；短信：0；定向流量：0；IPTV：无；有效期：一年，到期失效；上线时间：无；销售渠道：线下及线上渠道；上架日期：2021-04-28；下架日期：2026-02-12；退订方式：如需退订可通过中国联通客服热线(10010)、中国联通APP、中国联通营业厅办理，以实际到厅咨询为准；责任义务：无；其他说明：无；适用范围：联通移网用户；额外费用：无","source":"中国联通官网","date":"2026-11-29"}},{"kind":"下架","op":"中国联通","opColor":"#e11d2a","province":"贵州","name":"联通云智电脑豪华版移网次月75元/例/月","code":"25JT301550","price":"¥75","isZero":false,"date":"2026-11-29","summary":"已下架 · 原 ¥75/月","changes":[],"full":{"base":[["方案编号","25JT301550"],["资费类型","套餐"],["归属","个人"],["资费标准","¥75/月"]],"resource":[["国内通话","0"],["国内通用流量","0 GB"],["定向流量","0"],["短信","0"],["宽带","无"],["移动高清","无"]],"rules":[["适用范围","全网用户"],["通用地区","贵州"],["销售渠道","线下营业厅"],["上架日期","2025-03-01"],["下架日期","2025-11-05"],["有效期","至2029年12月31日，如双方在有效期届满前无书面异议，则以自然月为单位自动延续"],["退订方式","联通营业厅，中国联通APP、10010办理退订"],["违约责任","无"]],"extra":[["超出资费说明","无"],["其他说明","无"]],"service":[{"lead":"","text":"产品包含：联通云智电脑豪华版，规格为：4核CPU、8G内存、80G存储、50M共享带宽。产品退订，当月月末失效。"}],"note_full":"产品包含：联通云智电脑豪华版，规格为：4核CPU、8G内存、80G存储、50M共享带宽。产品退订，当月月末失效。；短信：0；定向流量：0；IPTV：无；有效期：至2029年12月31日，如双方在有效期届满前无书面异议，则以自然月为单位自动延续；上线时间：无；销售渠道：线下营业厅；上架日期：2025-03-01；下架日期：2025-11-05；退订方式：联通营业厅，中国联通APP、10010办理退订；责任义务：无；其他说明：无；适用范围：全网用户；额外费用：无","source":"中国联通官网","date":"2026-11-29"}},{"kind":"下架","op":"中国联通","opColor":"#e11d2a","province":"贵州","name":"虚拟数字人增强版79元包年（当月生效）","code":"24JT303839","price":"¥79","isZero":false,"date":"2026-11-29","summary":"已下架 · 原 ¥79/月","changes":[],"full":{"base":[["方案编号","24JT303839"],["资费类型","套餐"],["归属","个人"],["资费标准","¥79/月"]],"resource":[["国内通话","0"],["国内通用流量","0 GB"],["定向流量","0"],["短信","0"],["宽带","无"],["移动高清","无"]],"rules":[["适用范围","全网用户"],["通用地区","贵州"],["销售渠道","线上及线下渠道"],["上架日期","2023-01-17"],["下架日期","2025-09-30"],["有效期","12个自然月，到期失效"],["退订方式","通过中国联通APP-已订业务-线上退订、咨询10010退订、线下营业厅办理退订（以实际到厅咨询为准）。"],["违约责任","无"]],"extra":[["超出资费说明","无"],["其他说明","（1）苹果终端无法播放，但能设置彩铃服务； （2）视频彩铃业务仅支持4G/5G用户使用； （3）广东、江苏用户无法通过H5等活动页面订购。"]],"service":[{"lead":"","text":"（1）AI数字人视频不限量合成；"},{"lead":"","text":"（2）视频彩铃+视频名片+通话壁纸；"},{"lead":"","text":"（3）2个音色/月+5首歌曲/月（AI歌手版块）"}],"note_full":"服务内容：（1）AI数字人视频不限量合成；（2）视频彩铃+视频名片+通话壁纸；（3）2个音色/月+5首歌曲/月（AI歌手版块）；短信：0；定向流量：0；IPTV：无；有效期：12个自然月，到期失效；上线时间：无；销售渠道：线上及线下渠道；上架日期：2023-01-17；下架日期：2025-09-30；退订方式：通过中国联通APP-已订业务-线上退订、咨询10010退订、线下营业厅办理退订（以实际到厅咨询为准）。；责任义务：无；其他说明：（1）苹果终端无法播放，但能设置彩铃服务； （2）视频彩铃业务仅支持4G/5G用户使用； （3）广东、江苏用户无法通过H5等活动页面订购。；适用范围：全网用户；额外费用：无","source":"中国联通官网","date":"2026-11-29"}}];
+const $=(s)=>document.querySelector(s);
+const esc=(s)=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let kind='',zeroOnly=false;
+function initSub(){
+  const c={新增:0,修改:0,下架:0};ROWS.forEach(h=>c[h.kind]=(c[h.kind]||0)+1);
+  $('#sub').innerHTML='共 <b>'+ROWS.length+'</b> 条 · 新增 <b>'+c.新增+'</b> · 修改 <b>'+c.修改+'</b> · 下架 <b>'+c.下架+'</b> · 生成于 2026-11-29 10:16（北京时间）';
+}
+function pubTable(rows){return rows&&rows.length?'<table class="pub-table">'+rows.map(r=>'<tr><td class="k">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table>':'<div class="nodiff">无</div>';}
+function pubList(rows){return rows&&rows.length?'<ul class="pub-list">'+rows.map(r=>'<li><b>'+esc(r[0])+'：</b>'+esc(r[1])+'</li>').join('')+'</ul>':'<div class="nodiff">无</div>';}
+function detail(h){
+  const c=h.kind==='新增'?'new':h.kind==='下架'?'off':'mod';
+  const meta='<div class="detail-meta"><span class="op-badge" style="--oc:'+esc(h.opColor)+'"><i></i>'+esc(h.op)+'</span>'+
+    '<span class="pill">'+esc(h.province)+'</span><span class="pill">'+esc(h.date)+'</span>'+
+    '<span class="chg '+c+'">'+esc(h.kind)+'</span>'+
+    (h.code?'<span class="pill">编号 <span class="note-code">'+esc(h.code)+'</span></span>':'')+'</div>';
+  const ch=h.changes||[];
+  const cmp=ch.length?'<div class="pub-group-title">本次变更</div><table class="pub-table diff-table"><thead><tr><th>变更字段</th><th>变更前</th><th>变更后</th></tr></thead><tbody>'+ch.map(x=>'<tr><td class="k">'+esc(x.label)+'</td><td class="diff-before">'+esc(x.before)+'</td><td class="diff-after">'+esc(x.after)+'</td></tr>').join('')+'</tbody></table>':'<div class="nodiff">该项为详情调整，具体以运营商官网为准。</div>';
+  const f=h.full||{};
+  const svc=(f.service&&f.service.length)?'<div class="detail-note">'+f.service.map(p=>'<div class="para">'+(p.lead?'<span class="lead">'+esc(p.lead)+'</span>':'')+esc(p.text)+'</div>').join('')+'</div>':'<div class="nodiff">暂无其他服务内容说明。</div>';
+  return meta+cmp+
+    '<div class="pub-group-title">完整资费展示</div>'+
+    '<div class="pub-group-title">基础信息</div>'+pubTable(f.base)+
+    '<div class="pub-group-title">资费内容</div>'+pubTable(f.resource)+
+    '<div class="pub-group-title">业务规则</div>'+pubList(f.rules)+
+    (f.extra&&f.extra.length?'<div class="pub-group-title">补充信息</div>'+pubList(f.extra):'')+
+    '<div class="pub-group-title">其他服务内容</div>'+svc+
+    (f.note_full?'<div class="pub-group-title">完整说明</div><div class="detail-note">'+esc(f.note_full)+'</div>':'')+
+    '<div class="nodiff">数据来源：'+esc(f.source)+' · 采集日期 '+esc(f.date)+'</div>';
+}
+function draw(){
+  const kw=$('#q').value.trim().toLowerCase();
+  const list=ROWS.filter(h=>{
+    if(kind&&h.kind!==kind)return false;
+    if(zeroOnly&&!h.isZero)return false;
+    if(!kw)return true;
+    const hay=(h.name+' '+h.code+' '+h.summary+' '+h.province).toLowerCase();
+    return kw.split(/\\s+/).every(t=>hay.indexOf(t)>=0);
+  });
+  $('#cnt').textContent='显示 '+list.length+' / '+ROWS.length+' 条 · 点开一条看变更前后对比';
+  if(!list.length){$('#list').innerHTML='<div class="empty">没有匹配的资费变化</div>';return;}
+  $('#list').innerHTML=list.map(h=>{
+    const c=h.kind==='新增'?'b-new':h.kind==='下架'?'b-off':'b-mod';
+    return '<div class="item"><div class="row"><span class="badge '+c+'">'+esc(h.kind)+'</span>'+
+      '<div class="main"><div class="title">'+esc(h.name)+(h.isZero?' <span class="price zero">0元</span>':'')+'</div>'+
+      '<div class="meta">'+esc(h.province)+(h.code?' · '+esc(h.code):'')+' · '+esc(h.date)+'</div>'+
+      '<div class="summary">'+esc(h.summary)+'</div></div><span class="arw">▶</span></div>'+
+      '<div class="body">'+detail(h)+'</div></div>';
+  }).join('');
+  document.querySelectorAll('.item .row').forEach(r=>r.addEventListener('click',()=>r.parentNode.classList.toggle('open')));
+}
+$('#q').addEventListener('input',draw);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  kind=b.dataset.k;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));draw();
+}));
+$('#zBtn').addEventListener('click',()=>{zeroOnly=!zeroOnly;$('#zBtn').classList.toggle('on',zeroOnly);draw();});
+initSub();draw();
+</script></body></html>
