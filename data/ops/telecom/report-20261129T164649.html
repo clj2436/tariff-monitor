@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本轮资费变动 · 全部明细 · 其他·电信</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--card2:#fafbfc;--ink:#1f2937;--text:#1f2937;--muted:#6b7280;--line:#e5e7eb;--border:#e5e7eb;--blue:#2563eb;--blue-soft:#eff6ff;--red:#dc2626;--green:#059669;--down:#0f9d6e;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:800px;margin:0 auto;padding:20px 16px}
+h1{font-size:19px;margin:0 0 3px;font-weight:700}
+.sub{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+.sub b{color:var(--ink)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.bar input{flex:1;min-width:150px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:14px;background:var(--card);color:var(--ink)}
+.tabs{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:3px}
+.tab{border:0;background:transparent;color:var(--muted);padding:6px 11px;border-radius:6px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.tab.on{background:var(--blue);color:#fff}
+.zbtn{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:6px 11px;border-radius:9px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.zbtn:hover{border-color:var(--blue);color:var(--blue)}.zbtn.on{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.price{font-weight:750;font-size:13.5px;font-variant-numeric:tabular-nums}.price.zero{color:var(--down)}
+.cnt{color:var(--muted);font-size:12px;margin:0 0 10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:7px;overflow:hidden}
+.row{padding:11px 14px;cursor:pointer;display:flex;gap:9px;align-items:flex-start}
+.row:hover{background:#f9fafb}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap;margin-top:1px}
+.b-new{background:#dcfce7;color:var(--green)}.b-mod{background:#dbeafe;color:var(--blue)}.b-off{background:#fee2e2;color:var(--red)}
+.main{flex:1;min-width:0}
+.title{font-weight:600;font-size:14px;word-break:break-word}
+.meta{color:var(--muted);font-size:11.5px;margin-top:2px}
+.summary{color:#374151;font-size:12.5px;margin-top:4px;word-break:break-word}
+.arw{color:var(--muted);font-size:11px;transition:transform .2s;margin-top:3px}.item.open .arw{transform:rotate(90deg)}
+.body{display:none;padding:0 16px 16px;border-top:1px dashed var(--line)}
+.item.open .body{display:block}
+/* 以下详情样式与站点「查看」弹窗保持一致 */
+.pill{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--blue-soft);color:var(--blue)}
+.op-badge{display:inline-flex;align-items:center;gap:5px;background:var(--card2);color:var(--oc);padding:3px 8px;border-radius:5px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.op-badge i{width:6px;height:6px;border-radius:50%;background:var(--oc)}
+.chg{font-weight:700;font-size:11.5px;white-space:nowrap}
+.chg.new{color:var(--blue)}.chg.off{color:var(--muted)}.chg.mod{color:var(--warn)}
+.detail-meta{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 4px;font-size:11px;color:var(--muted)}
+.detail-meta .pill{font-size:10.5px}
+.note-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card2);border:1px solid var(--border);padding:1px 6px;border-radius:4px;font-size:11px;color:var(--blue)}
+.pub-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:9px;overflow:hidden;font-size:12.5px;margin-bottom:4px}
+.pub-table td{border:1px solid var(--border);padding:9px 13px;vertical-align:top;word-break:break-word}
+.pub-table td.k{width:120px;background:var(--card2);color:var(--muted);font-weight:600;white-space:nowrap}
+.pub-list{margin:0;padding:0;list-style:none}
+.pub-list li{position:relative;padding:7px 0 7px 15px;line-height:1.75;border-bottom:1px dashed var(--border);word-break:break-word}
+.pub-list li:last-child{border-bottom:0}
+.pub-list li::before{content:"";position:absolute;left:2px;top:15px;width:4px;height:4px;border-radius:50%;background:var(--blue)}
+.pub-list li b{color:var(--blue);font-weight:700}
+.pub-group-title{font-size:12px;font-weight:700;color:var(--text);padding:14px 2px 7px;display:flex;align-items:center;gap:7px}
+.pub-group-title::before{content:"";width:3px;height:13px;background:var(--blue);border-radius:2px}
+.diff-table th{text-align:left;color:var(--muted);font-size:11.5px;font-weight:600;padding:8px 13px;border:1px solid var(--border);background:var(--card2)}
+.diff-before{color:#b91c1c;background:rgba(239,68,68,.06);word-break:break-word}
+.diff-after{color:#15803d;background:rgba(34,197,94,.06);word-break:break-word}
+.detail-note{padding:14px 18px;background:var(--card2);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:12.5px;line-height:1.95;white-space:pre-wrap}
+.detail-note .para{padding:3px 0}
+.detail-note .para+.para{border-top:1px dashed var(--border);margin-top:4px;padding-top:10px}
+.detail-note .lead{font-weight:700;color:var(--blue)}
+.nodiff{color:var(--muted);font-size:12.5px;padding:8px 0}
+.empty{text-align:center;color:var(--muted);padding:36px 0}
+.foot{text-align:center;color:var(--muted);font-size:11.5px;margin:22px 0}
+@media(max-width:600px){.wrap{padding:14px 10px}h1{font-size:17px}.bar input{min-width:100%}}
+</style></head><body><div class="wrap">
+<h1>本轮资费变动</h1>
+<div class="sub" id="sub"></div>
+<div class="bar">
+<input type="search" id="q" placeholder="搜索名称 / 编号 / 变更内容">
+<div class="tabs">
+<button class="tab on" data-k="">全部</button><button class="tab" data-k="新增">新增</button><button class="tab" data-k="修改">修改</button><button class="tab" data-k="下架">下架</button>
+</div><button class="zbtn" id="zBtn" title="只看 0 元业务">零元业务</button></div>
+<div class="cnt" id="cnt"></div>
+<div id="list"></div>
+<div class="foot">资费数据由自动任务定时抓取 · 实际资费以运营商官网为准</div>
+</div>
+<script>
+const ROWS=[{"kind":"修改","op":"中国电信","opColor":"#2f6fdb","province":"贵州","name":"全国亲情网功能费包","code":"25GZ100374","price":"¥10","isZero":false,"date":"2026-11-30","summary":"适用范围 全国亲情网功能费新老用户均可订购 → 新老用户均可订购 · 有效期 24个月，到期前双方无异议自动续展24个月。 → 24个月，到期前双方无异议自动续展24个月 · 其他说明 包含3个成员号的功能费。允许是本省或省外号码。根据入群竣工顺序，… → 1.包含3个成员号的功能费，允许是本省或省外号码。根据入群竣工顺…","changes":[{"label":"适用范围","before":"全国亲情网功能费新老用户均可订购","after":"新老用户均可订购"},{"label":"有效期","before":"24个月，到期前双方无异议自动续展24个月。","after":"24个月，到期前双方无异议自动续展24个月"},{"label":"其他说明","before":"包含3个成员号的功能费。允许是本省或省外号码。根据入群竣工顺序，指定最先竣工的3个号码。加收功能费：超出3个成员号之后，每加1张省内成员号1元/张/月，加一张省…","after":"1.包含3个成员号的功能费，允许是本省或省外号码。根据入群竣工顺序，指定最先竣工的3个号码。 2.加收功能费：超出3个成员号之后，每加1张省内成员号1元/张/月…"}],"full":{"base":[["方案编号","25GZ100374"],["资费类型","加装包"],["归属","个人"],["资费标准","¥10/月"]],"resource":[],"rules":[["适用范围","新老用户均可订购"],["通用地区","贵州"],["销售渠道","发送短信“KTQQW#成员号码”至10001号开通。"],["上架日期","2019-11-25"],["下架日期","2027-01-31"],["有效期","24个月，到期前双方无异议自动续展24个月"],["在网要求","无"],["退订方式","发送短信“JSQQW”到10001号申请群解散"],["违约责任","无"]],"extra":[["其他说明","1.包含3个成员号的功能费，允许是本省或省外号码。根据入群竣工顺序，指定最先竣工的3个号码。 2.加收功能费：超出3个成员号之后，每加1张省内成员号1元/张/月，加一张省外成员号2元/张/月。 3.网内人数：2-19人（含主号）"]],"service":[{"lead":"","text":"有效期：24个月，到期前双方无异议自动续展24个月；销售渠道：发送短信“KTQQW#成员号码”至10001号开通。；上架日期：2019-11-25；下架日期：2027-01-31；退订方式：发送短信“JSQQW”到10001号申请群解散；责任义务：无；在网要求：无；其他说明：1.包含3个成员号的功能费，允许是本省或省外号码。根据入群竣工顺序，指定最先竣工的3个号码。"},{"lead":"2.加收功能费：","text":"超出3个成员号之后，每加1张省内成员号1元/张/月，加一张省外成员号2元/张/月。"},{"lead":"3.网内人数：","text":"2-19人（含主号）；适用范围：新老用户均可订购"}],"note_full":"","source":"中国电信官网","date":"2026-11-30"}},{"kind":"修改","op":"中国电信","opColor":"#2f6fdb","province":"贵州","name":"电子渠道-享30GB国内通用流量","code":"25GZ100598","price":"—","isZero":false,"date":"2026-11-30","summary":"销售渠道 线上渠道可订购。 → 线上渠道可订购 · 有效期 24个月。到期前30日双方未提出异议则自动续展24个月。 → 24个月，到期前双方未提出异议则自动续展24个月。","changes":[{"label":"销售渠道","before":"线上渠道可订购。","after":"线上渠道可订购"},{"label":"有效期","before":"24个月。到期前30日双方未提出异议则自动续展24个月。","after":"24个月，到期前双方未提出异议则自动续展24个月。"}],"full":{"base":[["方案编号","25GZ100598"],["资费类型","营销活动"],["归属","个人"]],"resource":[["国内通用流量","30 GB"]],"rules":[["适用范围","适用于2026年1月16日之后通过贵州电信线上渠道办理星卡流量版（59元）的主卡用户"],["通用地区","贵州"],["销售渠道","线上渠道可订购"],["上架日期","2025-12-16"],["下架日期","2027-12-17"],["有效期","24个月，到期前双方未提出异议则自动续展24个月。"],["在网要求","无"],["退订方式","线上渠道、线下渠道可退订，退订次月生效，退订当月费用不退还。"],["违约责任","无"]],"extra":[],"service":[{"lead":"","text":"有效期：24个月，到期前双方未提出异议则自动续展24个月。；"},{"lead":"","text":"销售渠道：线上渠道可订购；"},{"lead":"","text":"上架日期：2025-12-16；"},{"lead":"","text":"下架日期：2027-12-17；"},{"lead":"","text":"退订方式：线上渠道、线下渠道可退订，退订次月生效，退订当月费用不退还。；"},{"lead":"","text":"责任义务：无；"},{"lead":"","text":"在网要求：无；"},{"lead":"","text":"适用范围：适用于2026年1月16日之后通过贵州电信线上渠道办理星卡流量版（59元）的主卡用户"}],"note_full":"","source":"中国电信官网","date":"2026-11-30"}},{"kind":"修改","op":"中国电信","opColor":"#2f6fdb","province":"贵州","name":"电子渠道-享15GB国内通用流量","code":"25GZ100597","price":"—","isZero":false,"date":"2026-11-30","summary":"销售渠道 线上渠道可订购。 → 线上渠道可订购 · 有效期 24个月。到期前30日双方未提出异议则自动续展24个月。 → 24个月，到期前双方未提出异议则自动续展24个月。","changes":[{"label":"销售渠道","before":"线上渠道可订购。","after":"线上渠道可订购"},{"label":"有效期","before":"24个月。到期前30日双方未提出异议则自动续展24个月。","after":"24个月，到期前双方未提出异议则自动续展24个月。"}],"full":{"base":[["方案编号","25GZ100597"],["资费类型","营销活动"],["归属","个人"]],"resource":[["国内通用流量","15 GB"]],"rules":[["适用范围","适用于2026年1月16日之后通过贵州电信线上渠道办理星卡39元（2022版）的主卡用户"],["通用地区","贵州"],["销售渠道","线上渠道可订购"],["上架日期","2025-12-16"],["下架日期","2027-12-17"],["有效期","24个月，到期前双方未提出异议则自动续展24个月。"],["在网要求","无"],["退订方式","线上渠道、线下渠道可退订，退订次月生效，退订当月费用不退还。"],["违约责任","无"]],"extra":[],"service":[{"lead":"","text":"有效期：24个月，到期前双方未提出异议则自动续展24个月。；"},{"lead":"","text":"销售渠道：线上渠道可订购；"},{"lead":"","text":"上架日期：2025-12-16；"},{"lead":"","text":"下架日期：2027-12-17；"},{"lead":"","text":"退订方式：线上渠道、线下渠道可退订，退订次月生效，退订当月费用不退还。；"},{"lead":"","text":"责任义务：无；"},{"lead":"","text":"在网要求：无；"},{"lead":"","text":"适用范围：适用于2026年1月16日之后通过贵州电信线上渠道办理星卡39元（2022版）的主卡用户"}],"note_full":"","source":"中国电信官网","date":"2026-11-30"}},{"kind":"修改","op":"中国电信","opColor":"#2f6fdb","province":"贵州","name":"贵州校园大中专存100元得120元-12个月合约","code":"25GZ100527","price":"—","isZero":false,"date":"2026-11-30","summary":"适用范围 仅限毕节地区订购过此促销包、且已到期的贵州校园大中专院校学生用户… → 仅限毕节地区订购过此促销包且已到期的贵州校园大中专院校学生用户 · 其他说明 1、用户交100元，得120元话费礼包，每月返还10元话费礼包。… → 1.用户交100元，得120元话费礼包，每月返还10元话费礼包，…","changes":[{"label":"适用范围","before":"仅限毕节地区订购过此促销包、且已到期的贵州校园大中专院校学生用户。","after":"仅限毕节地区订购过此促销包且已到期的贵州校园大中专院校学生用户"},{"label":"其他说明","before":"1、用户交100元，得120元话费礼包，每月返还10元话费礼包。新老用户均可订购，订购立即生效。 2、返还话费礼包可抵扣所有费用。 3、返还话费礼包可结转、不可…","after":"1.用户交100元，得120元话费礼包，每月返还10元话费礼包，每月返还的话费礼包可抵扣所有费用、可结转、不可退还。 2.新老用户均可订购，订购立即生效。 3.…"}],"full":{"base":[["方案编号","25GZ100527"],["资费类型","营销活动"],["归属","个人"]],"resource":[],"rules":[["适用范围","仅限毕节地区订购过此促销包且已到期的贵州校园大中专院校学生用户"],["通用地区","贵州"],["销售渠道","政企校园渠道"],["上架日期","2026-10-29"],["下架日期","2026-12-31"],["有效期","12个月（到期自动退订）"],["在网要求","无"],["退订方式","线下线上渠道可退订"],["违约责任","无"]],"extra":[["其他说明","1.用户交100元，得120元话费礼包，每月返还10元话费礼包，每月返还的话费礼包可抵扣所有费用、可结转、不可退还。 2.新老用户均可订购，订购立即生效。 3.合约期内用户欠费停机或停机保号的，欠费停机或停机保号期间不享受话费礼包返还，且后续不对未返还的话费礼包进行补返。"]],"service":[{"lead":"","text":"有效期：12个月（到期自动退订）；销售渠道：政企校园渠道；上架日期：2026-10-29；下架日期：2026-12-31；退订方式：线下线上渠道可退订；责任义务：无；在网要求：无；其他说明：1.用户交100元，得120元话费礼包，每月返还10元话费礼包，每月返还的话费礼包可抵扣所有费用、可结转、不可退还。"},{"lead":"","text":"2.新老用户均可订购，订购立即生效。"},{"lead":"","text":"3.合约期内用户欠费停机或停机保号的，欠费停机或停机保号期间不享受话费礼包返还，且后续不对未返还的话费礼包进行补返。；适用范围：仅限毕节地区订购过此促销包且已到期的贵州校园大中专院校学生用户"}],"note_full":"","source":"中国电信官网","date":"2026-11-30"}},{"kind":"修改","op":"中国电信","opColor":"#2f6fdb","province":"贵州","name":"CDMA基本商品-省会_地市CDMA手机（2011）","code":"25GZ100008","price":"¥1.6","isZero":false,"date":"2026-11-30","summary":"销售渠道 政企渠道、实体渠道、电子渠道 → 线上线下渠道 · 有效期 2年，到期时双方无异议自动续展2年 → 2年，到期前双方无异议自动续展2年","changes":[{"label":"销售渠道","before":"政企渠道、实体渠道、电子渠道","after":"线上线下渠道"},{"label":"有效期","before":"2年，到期时双方无异议自动续展2年","after":"2年，到期前双方无异议自动续展2年"}],"full":{"base":[["方案编号","25GZ100008"],["资费类型","CDMA基本商品-省会_地市CDMA手机（2011）"],["归属","个人"],["资费标准","¥1.6/月"]],"resource":[],"rules":[["适用范围","移动电话用户"],["通用地区","贵州"],["销售渠道","线上线下渠道"],["上架日期","2021-05-18"],["下架日期","2028-12-31"],["有效期","2年，到期前双方无异议自动续展2年"],["在网要求","无"],["退订方式","号码销户时退订"],["违约责任","无"]],"extra":[["超出资费说明","停机保号：5元/月"]],"service":[{"lead":"","text":"有效期：2年，到期前双方无异议自动续展2年；"},{"lead":"","text":"销售渠道：线上线下渠道；"},{"lead":"","text":"上架日期：2021-05-18；"},{"lead":"","text":"下架日期：2028-12-31；"},{"lead":"","text":"退订方式：号码销户时退订；"},{"lead":"","text":"责任义务：无；"},{"lead":"","text":"在网要求：无；"},{"lead":"","text":"适用范围：移动电话用户；"},{"lead":"","text":"额外费用：停机保号：5元/月"}],"note_full":"","source":"中国电信官网","date":"2026-11-30"}},{"kind":"修改","op":"中国电信","opColor":"#2f6fdb","province":"贵州","name":"CDMA基本商品-县市CDMA手机（2011）","code":"25GZ100007","price":"¥1.6","isZero":false,"date":"2026-11-30","summary":"销售渠道 政企渠道、实体渠道、电子渠道 → 线上线下渠道 · 有效期 2年，到期时双方无异议自动续展2年 → 2年，到期前双方无异议自动续展2年","changes":[{"label":"销售渠道","before":"政企渠道、实体渠道、电子渠道","after":"线上线下渠道"},{"label":"有效期","before":"2年，到期时双方无异议自动续展2年","after":"2年，到期前双方无异议自动续展2年"}],"full":{"base":[["方案编号","25GZ100007"],["资费类型","CDMA基本商品-县市CDMA手机（2011）"],["归属","个人"],["资费标准","¥1.6/月"]],"resource":[],"rules":[["适用范围","移动电话用户"],["通用地区","贵州"],["销售渠道","线上线下渠道"],["上架日期","2021-05-18"],["下架日期","2028-12-31"],["有效期","2年，到期前双方无异议自动续展2年"],["在网要求","无"],["退订方式","号码销户时退订"],["违约责任","无"]],"extra":[["超出资费说明","停机保号：5元/月"]],"service":[{"lead":"","text":"有效期：2年，到期前双方无异议自动续展2年；"},{"lead":"","text":"销售渠道：线上线下渠道；"},{"lead":"","text":"上架日期：2021-05-18；"},{"lead":"","text":"下架日期：2028-12-31；"},{"lead":"","text":"退订方式：号码销户时退订；"},{"lead":"","text":"责任义务：无；"},{"lead":"","text":"在网要求：无；"},{"lead":"","text":"适用范围：移动电话用户；"},{"lead":"","text":"额外费用：停机保号：5元/月"}],"note_full":"","source":"中国电信官网","date":"2026-11-30"}},{"kind":"修改","op":"中国电信","opColor":"#2f6fdb","province":"贵州","name":"CDMA基本商品-农村CDMA手机（2011）","code":"25GZ100009","price":"¥1.6","isZero":false,"date":"2026-11-30","summary":"销售渠道 政企渠道、实体渠道、电子渠道 → 线上线下渠道 · 有效期 2年，到期时双方无异议自动续展2年 → 2年，到期前双方无异议自动续展2年","changes":[{"label":"销售渠道","before":"政企渠道、实体渠道、电子渠道","after":"线上线下渠道"},{"label":"有效期","before":"2年，到期时双方无异议自动续展2年","after":"2年，到期前双方无异议自动续展2年"}],"full":{"base":[["方案编号","25GZ100009"],["资费类型","CDMA基本商品-农村CDMA手机（2011）"],["归属","个人"],["资费标准","¥1.6/月"]],"resource":[],"rules":[["适用范围","移动电话用户"],["通用地区","贵州"],["销售渠道","线上线下渠道"],["上架日期","2021-05-18"],["下架日期","2028-12-31"],["有效期","2年，到期前双方无异议自动续展2年"],["在网要求","无"],["退订方式","号码销户时退订"],["违约责任","无"]],"extra":[["超出资费说明","停机保号：5元/月"]],"service":[{"lead":"","text":"有效期：2年，到期前双方无异议自动续展2年；"},{"lead":"","text":"销售渠道：线上线下渠道；"},{"lead":"","text":"上架日期：2021-05-18；"},{"lead":"","text":"下架日期：2028-12-31；"},{"lead":"","text":"退订方式：号码销户时退订；"},{"lead":"","text":"责任义务：无；"},{"lead":"","text":"在网要求：无；"},{"lead":"","text":"适用范围：移动电话用户；"},{"lead":"","text":"额外费用：停机保号：5元/月"}],"note_full":"","source":"中国电信官网","date":"2026-11-30"}},{"kind":"下架","op":"中国电信","opColor":"#2f6fdb","province":"宁夏","name":"外籍7天卡（85元）","code":"25NX100127","price":"¥85","isZero":false,"date":"2026-11-30","summary":"已下架 · 原 ¥85/月","changes":[],"full":{"base":[["方案编号","25NX100127"],["资费类型","套餐"],["归属","个人"],["资费标准","¥85/月"]],"resource":[["国内通话","100"],["国内通用流量","20 GB"],["短信","50"]],"rules":[["适用范围","适用于持有外籍护照、或外国人永久居住证的外籍人士新开户订购"],["通用地区","宁夏"],["销售渠道","实体渠道、电子渠道"],["上架日期","2023-12-02"],["下架日期","2026-11-29"],["有效期","7日"],["在网要求","无"],["退订方式","该业务为一次性付费业务，订购后不允许退订"],["违约责任","无"]],"extra":[["超出资费说明","办理需预存85元话费，一次性到账"],["其他说明","一、资费说明 1、不可办理副卡 2、国内手机上网流量 、国内通话和接听免费范围为中国大陆地区，不包括港澳台地区 二、其他业务规则 1、生效方式：订购立即生效，功能费全额收取，套餐内容全额到账 2、失效方式：退订立即失效 3、到期处理方式：订购7个自然日有效（含订购当日），到期自动退订 4、宁夏电信营业厅办理"]],"service":[{"lead":"","text":"短信：50；有效期：7日；销售渠道：实体渠道、电子渠道；上架日期：2023-12-02；下架日期：2026-11-29；退订方式：该业务为一次性付费业务，订购后不允许退订；责任义务：无；在网要求：无；其他说明：一、资费说明"},{"lead":"","text":"1、不可办理副卡"},{"lead":"","text":"2、国内手机上网流量 、国内通话和接听免费范围为中国大陆地区，不包括港澳台地区 二、其他业务规则"},{"lead":"1、生效方式：","text":"订购立即生效，功能费全额收取，套餐内容全额到账"},{"lead":"2、失效方式：","text":"退订立即失效"},{"lead":"3、到期处理方式：","text":"订购7个自然日有效（含订购当日），到期自动退订"},{"lead":"","text":"4、宁夏电信营业厅办理；适用范围：适用于持有外籍护照、或外国人永久居住证的外籍人士新开户订购；额外费用：办理需预存85元话费，一次性到账；元/7日"}],"note_full":"","source":"中国电信官网","date":"2026-11-30"}},{"kind":"下架","op":"中国电信","opColor":"#2f6fdb","province":"宁夏","name":"外籍7天卡（85元）","code":"26NX100112","price":"¥85","isZero":false,"date":"2026-11-30","summary":"已下架 · 原 ¥85/月","changes":[],"full":{"base":[["方案编号","26NX100112"],["资费类型","套餐"],["归属","个人"],["资费标准","¥85/月"]],"resource":[["国内通话","100"],["国内通用流量","20 GB"],["短信","50"]],"rules":[["适用范围","适用于持有外籍护照、或外国人永久居住证的外籍人士新开户订购"],["通用地区","宁夏"],["销售渠道","实体渠道、电子渠道（预约）"],["上架日期","2023-12-02"],["下架日期","2026-11-29"],["有效期","7日"],["在网要求","无"],["退订方式","该业务为一次性付费业务，订购后不允许退订"],["违约责任","无"]],"extra":[["超出资费说明","办理需预存85元话费，一次性到账"],["其他说明","一、资费说明 1、不可办理副卡 2、国内手机上网流量 、国内通话和接听免费范围为中国大陆地区，不包括港澳台地区，不适用流量不清零规则 二、其他业务规则 1、生效方式：订购立即生效，功能费全额收取，套餐内容全额到账 2、到期处理方式：订购7个自然日有效（含订购当日），到期自动退订"]],"service":[{"lead":"","text":"短信：50；有效期：7日；销售渠道：实体渠道、电子渠道（预约）；上架日期：2023-12-02；下架日期：2026-11-29；退订方式：该业务为一次性付费业务，订购后不允许退订；责任义务：无；在网要求：无；其他说明：一、资费说明"},{"lead":"","text":"1、不可办理副卡"},{"lead":"","text":"2、国内手机上网流量 、国内通话和接听免费范围为中国大陆地区，不包括港澳台地区，不适用流量不清零规则 二、其他业务规则"},{"lead":"1、生效方式：","text":"订购立即生效，功能费全额收取，套餐内容全额到账"},{"lead":"2、到期处理方式：","text":"订购7个自然日有效（含订购当日），到期自动退订；适用范围：适用于持有外籍护照、或外国人永久居住证的外籍人士新开户订购；额外费用：办理需预存85元话费，一次性到账；元/7日"}],"note_full":"","source":"中国电信官网","date":"2026-11-30"}},{"kind":"下架","op":"中国电信","opColor":"#2f6fdb","province":"湖北","name":"QY60M上行提速包40元","code":"24HB100661","price":"¥40","isZero":false,"date":"2026-11-30","summary":"已下架 · 原 ¥40/月","changes":[],"full":{"base":[["方案编号","24HB100661"],["资费类型","加装包"],["归属","个人"],["资费标准","¥40/月"]],"resource":[["宽带","上行速率60M，下行速率2000M"]],"rules":[["适用范围","月费239元及以上个人用户"],["通用地区","湖北"],["销售渠道","线上及线下渠道"],["上架日期","2024-11-29"],["下架日期","2026-11-29"],["有效期","36个月，到期后如无异议，自动延展36个月"],["在网要求","无"],["退订方式","可通过中国电信APP、营业厅、10000号等渠道咨询办理"],["违约责任","无"]],"extra":[["超出资费说明","新装调测费199元；违约赔偿金规则：根据具体礼包内容缴纳相关违约赔偿金（40元*未履约月份）；终端产权归电信所有，如用户中止服务，必须将终端退还电信，若无法退还或设备遗失、损坏，需按照500元/部（含一主一从网关）缴纳终端赔偿金。"],["其他说明","下行速率提升至最高2000M，上行速率提升至60M。承诺在网36个月可享FTTR（一主一从）终端权益。到期后双方无异议自动续约。"]],"service":[{"lead":"","text":"有效期：36个月，到期后如无异议，自动延展36个月；"},{"lead":"","text":"销售渠道：线上及线下渠道；"},{"lead":"","text":"上架日期：2024-11-29；"},{"lead":"","text":"下架日期：2026-11-29；"},{"lead":"","text":"退订方式：可通过中国电信APP、营业厅、10000号等渠道咨询办理；"},{"lead":"","text":"责任义务：无；"},{"lead":"","text":"在网要求：无；"},{"lead":"","text":"其他说明：下行速率提升至最高2000M，上行速率提升至60M。承诺在网36个月可享FTTR（一主一从）终端权益。到期后双方无异议自动续约。；"},{"lead":"","text":"适用范围：月费239元及以上个人用户；"},{"lead":"","text":"额外费用：新装调测费199元；"},{"lead":"","text":"违约赔偿金规则：根据具体礼包内容缴纳相关违约赔偿金（40元*未履约月份）；"},{"lead":"","text":"终端产权归电信所有，如用户中止服务，必须将终端退还电信，若无法退还或设备遗失、损坏，需按照500元/部（含一主一从网关）缴纳终端赔偿金。"}],"note_full":"","source":"中国电信官网","date":"2026-11-30"}},{"kind":"下架","op":"中国电信","opColor":"#2f6fdb","province":"湖南","name":"（岳阳）天翼手机加装4K-iTV优惠为0元/月","code":"25HN100101","price":"0元","isZero":true,"date":"2026-11-30","summary":"已下架 · 原 0元/月","changes":[],"full":{"base":[["方案编号","25HN100101"],["资费类型","加装包"],["归属","个人"],["资费标准","0元/月"]],"resource":[],"rules":[["适用范围","岳阳地区乐享4G（或乐享家）59元及以上套餐用户"],["通用地区","湖南"],["销售渠道","线下渠道"],["上架日期","2018-12-19"],["下架日期","2026-12-31"],["有效期","24个月，到期自动续订"],["在网要求","无"],["退订方式","线下渠道"],["违约责任","无"]],"extra":[["其他说明","用户同时使用乐享4G（或乐享家）59元及以上套餐和4K超高清iTV，4K超高清iTV月基本费（原价20元/月）优惠到0元/月。"]],"service":[{"lead":"","text":"有效期：24个月，到期自动续订；"},{"lead":"","text":"销售渠道：线下渠道；"},{"lead":"","text":"上架日期：2018-12-19；"},{"lead":"","text":"下架日期：2026-12-31；"},{"lead":"","text":"退订方式：线下渠道；"},{"lead":"","text":"责任义务：无；"},{"lead":"","text":"在网要求：无；"},{"lead":"","text":"其他说明：用户同时使用乐享4G（或乐享家）59元及以上套餐和4K超高清iTV，4K超高清iTV月基本费（原价20元/月）优惠到0元/月。；"},{"lead":"","text":"适用范围：岳阳地区乐享4G（或乐享家）59元及以上套餐用户"}],"note_full":"","source":"中国电信官网","date":"2026-11-30"}},{"kind":"下架","op":"中国电信","opColor":"#2f6fdb","province":"湖南","name":"数字乡村平台云喇叭路数优惠包","code":"25HN100830","price":"0元","isZero":true,"date":"2026-11-30","summary":"已下架 · 原 0元/月","changes":[],"full":{"base":[["方案编号","25HN100830"],["资费类型","加装包"],["归属","个人"],["资费标准","0元/月"]],"resource":[],"rules":[["适用范围","签约数字乡村平台天翼云播的用户"],["通用地区","湖南"],["销售渠道","省内线下营业厅"],["上架日期","2022-11-01"],["下架日期","2049-12-31"],["有效期","24个月，到期自动续订"],["在网要求","无"],["退订方式","省内线下营业厅、中国电信APP或者中国电信10000号"],["违约责任","无"]],"extra":[["其他说明","天翼云播路数功能费每月优惠10元"]],"service":[{"lead":"","text":"天翼云播路数功能费每月优惠10元"}],"note_full":"服务内容：天翼云播路数功能费每月优惠10元；有效期：24个月，到期自动续订；销售渠道：省内线下营业厅；上架日期：2022-11-01；下架日期：2049-12-31；退订方式：省内线下营业厅、中国电信APP或者中国电信10000号；责任义务：无；在网要求：无；其他说明：天翼云播路数功能费每月优惠10元；适用范围：签约数字乡村平台天翼云播的用户","source":"中国电信官网","date":"2026-11-30"}}];
+const $=(s)=>document.querySelector(s);
+const esc=(s)=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let kind='',zeroOnly=false;
+function initSub(){
+  const c={新增:0,修改:0,下架:0};ROWS.forEach(h=>c[h.kind]=(c[h.kind]||0)+1);
+  $('#sub').innerHTML='共 <b>'+ROWS.length+'</b> 条 · 新增 <b>'+c.新增+'</b> · 修改 <b>'+c.修改+'</b> · 下架 <b>'+c.下架+'</b> · 生成于 2026-11-30 00:46（北京时间）';
+}
+function pubTable(rows){return rows&&rows.length?'<table class="pub-table">'+rows.map(r=>'<tr><td class="k">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table>':'<div class="nodiff">无</div>';}
+function pubList(rows){return rows&&rows.length?'<ul class="pub-list">'+rows.map(r=>'<li><b>'+esc(r[0])+'：</b>'+esc(r[1])+'</li>').join('')+'</ul>':'<div class="nodiff">无</div>';}
+function detail(h){
+  const c=h.kind==='新增'?'new':h.kind==='下架'?'off':'mod';
+  const meta='<div class="detail-meta"><span class="op-badge" style="--oc:'+esc(h.opColor)+'"><i></i>'+esc(h.op)+'</span>'+
+    '<span class="pill">'+esc(h.province)+'</span><span class="pill">'+esc(h.date)+'</span>'+
+    '<span class="chg '+c+'">'+esc(h.kind)+'</span>'+
+    (h.code?'<span class="pill">编号 <span class="note-code">'+esc(h.code)+'</span></span>':'')+'</div>';
+  const ch=h.changes||[];
+  const cmp=ch.length?'<div class="pub-group-title">本次变更</div><table class="pub-table diff-table"><thead><tr><th>变更字段</th><th>变更前</th><th>变更后</th></tr></thead><tbody>'+ch.map(x=>'<tr><td class="k">'+esc(x.label)+'</td><td class="diff-before">'+esc(x.before)+'</td><td class="diff-after">'+esc(x.after)+'</td></tr>').join('')+'</tbody></table>':'<div class="nodiff">该项为详情调整，具体以运营商官网为准。</div>';
+  const f=h.full||{};
+  const svc=(f.service&&f.service.length)?'<div class="detail-note">'+f.service.map(p=>'<div class="para">'+(p.lead?'<span class="lead">'+esc(p.lead)+'</span>':'')+esc(p.text)+'</div>').join('')+'</div>':'<div class="nodiff">暂无其他服务内容说明。</div>';
+  return meta+cmp+
+    '<div class="pub-group-title">完整资费展示</div>'+
+    '<div class="pub-group-title">基础信息</div>'+pubTable(f.base)+
+    '<div class="pub-group-title">资费内容</div>'+pubTable(f.resource)+
+    '<div class="pub-group-title">业务规则</div>'+pubList(f.rules)+
+    (f.extra&&f.extra.length?'<div class="pub-group-title">补充信息</div>'+pubList(f.extra):'')+
+    '<div class="pub-group-title">其他服务内容</div>'+svc+
+    (f.note_full?'<div class="pub-group-title">完整说明</div><div class="detail-note">'+esc(f.note_full)+'</div>':'')+
+    '<div class="nodiff">数据来源：'+esc(f.source)+' · 采集日期 '+esc(f.date)+'</div>';
+}
+function draw(){
+  const kw=$('#q').value.trim().toLowerCase();
+  const list=ROWS.filter(h=>{
+    if(kind&&h.kind!==kind)return false;
+    if(zeroOnly&&!h.isZero)return false;
+    if(!kw)return true;
+    const hay=(h.name+' '+h.code+' '+h.summary+' '+h.province).toLowerCase();
+    return kw.split(/\\s+/).every(t=>hay.indexOf(t)>=0);
+  });
+  $('#cnt').textContent='显示 '+list.length+' / '+ROWS.length+' 条 · 点开一条看变更前后对比';
+  if(!list.length){$('#list').innerHTML='<div class="empty">没有匹配的资费变化</div>';return;}
+  $('#list').innerHTML=list.map(h=>{
+    const c=h.kind==='新增'?'b-new':h.kind==='下架'?'b-off':'b-mod';
+    return '<div class="item"><div class="row"><span class="badge '+c+'">'+esc(h.kind)+'</span>'+
+      '<div class="main"><div class="title">'+esc(h.name)+(h.isZero?' <span class="price zero">0元</span>':'')+'</div>'+
+      '<div class="meta">'+esc(h.province)+(h.code?' · '+esc(h.code):'')+' · '+esc(h.date)+'</div>'+
+      '<div class="summary">'+esc(h.summary)+'</div></div><span class="arw">▶</span></div>'+
+      '<div class="body">'+detail(h)+'</div></div>';
+  }).join('');
+  document.querySelectorAll('.item .row').forEach(r=>r.addEventListener('click',()=>r.parentNode.classList.toggle('open')));
+}
+$('#q').addEventListener('input',draw);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  kind=b.dataset.k;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));draw();
+}));
+$('#zBtn').addEventListener('click',()=>{zeroOnly=!zeroOnly;$('#zBtn').classList.toggle('on',zeroOnly);draw();});
+initSub();draw();
+</script></body></html>
