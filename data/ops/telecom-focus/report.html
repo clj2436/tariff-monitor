@@ -73,13 +73,13 @@ h1{font-size:19px;margin:0 0 3px;font-weight:700}
 <div class="foot">资费数据由自动任务定时抓取 · 实际资费以运营商官网为准</div>
 </div>
 <script>
-const ROWS=[{"kind":"修改","op":"中国电信","opColor":"#2f6fdb","province":"四川","name":"AI产品体验","code":"26SC100435","price":"0元","isZero":true,"date":"2026-11-30","summary":"语音 0.0 → 0 · 下架日期 2029-12-26 → 2027-12-30","changes":[{"label":"语音","before":"0.0","after":"0"},{"label":"下架日期","before":"2029-12-26","after":"2027-12-30"}],"full":{"base":[["方案编号","26SC100435"],["资费类型","营销活动"],["归属","个人"],["资费标准","0元/月"]],"resource":[["国内通话","0"],["国内通用流量","0 GB"],["定向流量","0"],["短信","0"]],"rules":[["适用范围","适用于订购了AI应用中心-高级版、视频彩铃AI制作高级包、通信助理数字人VIP包、通信助理数字人DIY包、通信助理数字人IP包、天翼云盘AI智享包、天翼词元29元等业务的用户"],["通用地区","四川"],["销售渠道","线上渠道"],["上架日期","2026-11-26"],["下架日期","2027-12-30"],["有效期","3个月，自订购生效之日起算，到期自动退订"],["在网要求","无"],["退订方式","如您需要变更、退订，请登录中国电信APP咨询办理"],["违约责任","无"]],"extra":[["其他说明","在促销期内所订购的对应月包AI应用中心-高级版、视频彩铃AI制作高级包、通信助理数字人VIP包、通信助理数字人DIY包、通信助理数字人IP包、天翼云盘AI智享包、天翼词元29元包销售品可享受0折，订购立即生效。"]],"service":[{"lead":"","text":"短信：0；"},{"lead":"","text":"定向流量：0；"},{"lead":"","text":"有效期：3个月，自订购生效之日起算，到期自动退订；"},{"lead":"","text":"销售渠道：线上渠道；"},{"lead":"","text":"上架日期：2026-11-26；"},{"lead":"","text":"下架日期：2027-12-30；"},{"lead":"","text":"退订方式：如您需要变更、退订，请登录中国电信APP咨询办理；"},{"lead":"","text":"责任义务：无；"},{"lead":"","text":"在网要求：无；"},{"lead":"","text":"其他说明：在促销期内所订购的对应月包AI应用中心-高级版、视频彩铃AI制作高级包、通信助理数字人VIP包、通信助理数字人DIY包、通信助理数字人IP包、天翼云盘AI智享包、天翼词元29元包销售品可享受0折，订购立即生效。；"},{"lead":"","text":"适用范围：适用于订购了AI应用中心-高级版、视频彩铃AI制作高级包、通信助理数字人VIP包、通信助理数字人DIY包、通信助理数字人IP包、天翼云盘AI智享包、天翼词元29元等业务的用户"}],"note_full":"","source":"中国电信官网","date":"2026-11-30"}}];
+const ROWS=[];
 const $=(s)=>document.querySelector(s);
 const esc=(s)=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let kind='',zeroOnly=false;
 function initSub(){
   const c={新增:0,修改:0,下架:0};ROWS.forEach(h=>c[h.kind]=(c[h.kind]||0)+1);
-  $('#sub').innerHTML='共 <b>'+ROWS.length+'</b> 条 · 新增 <b>'+c.新增+'</b> · 修改 <b>'+c.修改+'</b> · 下架 <b>'+c.下架+'</b> · 生成于 2026-11-30 10:00（北京时间）';
+  $('#sub').innerHTML='共 <b>'+ROWS.length+'</b> 条 · 新增 <b>'+c.新增+'</b> · 修改 <b>'+c.修改+'</b> · 下架 <b>'+c.下架+'</b> · 生成于 2026-11-30 13:51（北京时间）';
 }
 function pubTable(rows){return rows&&rows.length?'<table class="pub-table">'+rows.map(r=>'<tr><td class="k">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table>':'<div class="nodiff">无</div>';}
 function pubList(rows){return rows&&rows.length?'<ul class="pub-list">'+rows.map(r=>'<li><b>'+esc(r[0])+'：</b>'+esc(r[1])+'</li>').join('')+'</ul>':'<div class="nodiff">无</div>';}
