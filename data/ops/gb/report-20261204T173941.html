@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本轮资费变动 · 全部明细 · 其他·广电</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--card2:#fafbfc;--ink:#1f2937;--text:#1f2937;--muted:#6b7280;--line:#e5e7eb;--border:#e5e7eb;--blue:#2563eb;--blue-soft:#eff6ff;--red:#dc2626;--green:#059669;--down:#0f9d6e;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:800px;margin:0 auto;padding:20px 16px}
+h1{font-size:19px;margin:0 0 3px;font-weight:700}
+.sub{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+.sub b{color:var(--ink)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.bar input{flex:1;min-width:150px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:14px;background:var(--card);color:var(--ink)}
+.tabs{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:3px}
+.tab{border:0;background:transparent;color:var(--muted);padding:6px 11px;border-radius:6px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.tab.on{background:var(--blue);color:#fff}
+.zbtn{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:6px 11px;border-radius:9px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.zbtn:hover{border-color:var(--blue);color:var(--blue)}.zbtn.on{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.price{font-weight:750;font-size:13.5px;font-variant-numeric:tabular-nums}.price.zero{color:var(--down)}
+.cnt{color:var(--muted);font-size:12px;margin:0 0 10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:7px;overflow:hidden}
+.row{padding:11px 14px;cursor:pointer;display:flex;gap:9px;align-items:flex-start}
+.row:hover{background:#f9fafb}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap;margin-top:1px}
+.b-new{background:#dcfce7;color:var(--green)}.b-mod{background:#dbeafe;color:var(--blue)}.b-off{background:#fee2e2;color:var(--red)}
+.main{flex:1;min-width:0}
+.title{font-weight:600;font-size:14px;word-break:break-word}
+.meta{color:var(--muted);font-size:11.5px;margin-top:2px}
+.summary{color:#374151;font-size:12.5px;margin-top:4px;word-break:break-word}
+.arw{color:var(--muted);font-size:11px;transition:transform .2s;margin-top:3px}.item.open .arw{transform:rotate(90deg)}
+.body{display:none;padding:0 16px 16px;border-top:1px dashed var(--line)}
+.item.open .body{display:block}
+/* 以下详情样式与站点「查看」弹窗保持一致 */
+.pill{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--blue-soft);color:var(--blue)}
+.op-badge{display:inline-flex;align-items:center;gap:5px;background:var(--card2);color:var(--oc);padding:3px 8px;border-radius:5px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.op-badge i{width:6px;height:6px;border-radius:50%;background:var(--oc)}
+.chg{font-weight:700;font-size:11.5px;white-space:nowrap}
+.chg.new{color:var(--blue)}.chg.off{color:var(--muted)}.chg.mod{color:var(--warn)}
+.detail-meta{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 4px;font-size:11px;color:var(--muted)}
+.detail-meta .pill{font-size:10.5px}
+.note-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card2);border:1px solid var(--border);padding:1px 6px;border-radius:4px;font-size:11px;color:var(--blue)}
+.pub-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:9px;overflow:hidden;font-size:12.5px;margin-bottom:4px}
+.pub-table td{border:1px solid var(--border);padding:9px 13px;vertical-align:top;word-break:break-word}
+.pub-table td.k{width:120px;background:var(--card2);color:var(--muted);font-weight:600;white-space:nowrap}
+.pub-list{margin:0;padding:0;list-style:none}
+.pub-list li{position:relative;padding:7px 0 7px 15px;line-height:1.75;border-bottom:1px dashed var(--border);word-break:break-word}
+.pub-list li:last-child{border-bottom:0}
+.pub-list li::before{content:"";position:absolute;left:2px;top:15px;width:4px;height:4px;border-radius:50%;background:var(--blue)}
+.pub-list li b{color:var(--blue);font-weight:700}
+.pub-group-title{font-size:12px;font-weight:700;color:var(--text);padding:14px 2px 7px;display:flex;align-items:center;gap:7px}
+.pub-group-title::before{content:"";width:3px;height:13px;background:var(--blue);border-radius:2px}
+.diff-table th{text-align:left;color:var(--muted);font-size:11.5px;font-weight:600;padding:8px 13px;border:1px solid var(--border);background:var(--card2)}
+.diff-before{color:#b91c1c;background:rgba(239,68,68,.06);word-break:break-word}
+.diff-after{color:#15803d;background:rgba(34,197,94,.06);word-break:break-word}
+.detail-note{padding:14px 18px;background:var(--card2);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:12.5px;line-height:1.95;white-space:pre-wrap}
+.detail-note .para{padding:3px 0}
+.detail-note .para+.para{border-top:1px dashed var(--border);margin-top:4px;padding-top:10px}
+.detail-note .lead{font-weight:700;color:var(--blue)}
+.nodiff{color:var(--muted);font-size:12.5px;padding:8px 0}
+.empty{text-align:center;color:var(--muted);padding:36px 0}
+.foot{text-align:center;color:var(--muted);font-size:11.5px;margin:22px 0}
+@media(max-width:600px){.wrap{padding:14px 10px}h1{font-size:17px}.bar input{min-width:100%}}
+</style></head><body><div class="wrap">
+<h1>本轮资费变动</h1>
+<div class="sub" id="sub"></div>
+<div class="bar">
+<input type="search" id="q" placeholder="搜索名称 / 编号 / 变更内容">
+<div class="tabs">
+<button class="tab on" data-k="">全部</button><button class="tab" data-k="新增">新增</button><button class="tab" data-k="修改">修改</button><button class="tab" data-k="下架">下架</button>
+</div><button class="zbtn" id="zBtn" title="只看 0 元业务">零元业务</button></div>
+<div class="cnt" id="cnt"></div>
+<div id="list"></div>
+<div class="foot">资费数据由自动任务定时抓取 · 实际资费以运营商官网为准</div>
+</div>
+<script>
+const ROWS=[{"kind":"修改","op":"中国广电","opColor":"#7c3aed","province":"全国","name":"多打多送、多用多送用户回馈活动2.0","code":"25JT500134","price":"0元","isZero":true,"date":"2026-12-05","summary":"适用范围 除家庭无线宽带、物联网卡等以外的所有中国广电192用户均可参加活… → 除家庭无线宽带、物联网卡等以外的所有中国广电192用户均可参加活…","changes":[{"label":"适用范围","before":"除家庭无线宽带、物联网卡等以外的所有中国广电192用户均可参加活动，副卡可单独领取。","after":"除家庭无线宽带、物联网卡等以外的所有中国广电192用户均可参加活动，副卡可单独领取。（浙江地区不可参与）"}],"full":{"base":[["方案编号","25JT500134"],["资费类型","营销活动"],["归属","个人"],["资费标准","0元/月"]],"resource":[["国内通话","0"],["国内通用流量","0 GB"],["定向流量","0"],["短信","0"]],"rules":[["适用范围","除家庭无线宽带、物联网卡等以外的所有中国广电192用户均可参加活动，副卡可单独领取。（浙江地区不可参与）"],["通用地区","全国"],["销售渠道","线下及线上渠道"],["上架日期","2025-07-01"],["下架日期","2026-12-31"],["有效期","用户订购当月至活动有效期结束，到期自动退订。"],["退订方式","“语音多打多送，流量多用多送”活动可随时通过短信发送“TDDS2”到10099退订活动，也可登录“中国广电APP（或支付宝/微信小程序）-个人中心-已订业务”或到中国广电各营业厅门店办理退订，退订后立即生效。"],["违约责任","无。"]],"extra":[["其他说明","标准资费：0元/月。当月累计国内主叫语音通话达到一定时长即赠送国内语音包，每月最高可累计获赠100分钟；当月累计通用流量使用达到一定流量即赠送通用流量包，每月最高可累计获赠30GB。 | “语音多打多送，流量多用多送”活动期间，不影响其他涉及语音、流量赠送的营销活动、订购语音包、流量包活动，不与其他促销活动互斥。 | 活动到期自动退订"]],"service":[{"lead":"","text":"短信：0；"},{"lead":"","text":"定向流量：0；"},{"lead":"","text":"有效期：用户订购当月至活动有效期结束，到期自动退订。；"},{"lead":"","text":"销售渠道：线下及线上渠道；"},{"lead":"","text":"上架日期：2025-07-01；"},{"lead":"","text":"下架日期：2026-12-31；"},{"lead":"","text":"退订方式：“语音多打多送，流量多用多送”活动可随时通过短信发送“TDDS2”到10099退订活动，也可登录“中国广电APP（或支付宝/微信小程序）-个人中心-已订业务”或到中国广电各营业厅门店办理退订，退订后立即生效。；"},{"lead":"","text":"责任义务：无。；"},{"lead":"","text":"标准资费：0元/月。当月累计国内主叫语音通话达到一定时长即赠送国内语音包，每月最高可累计获赠100分钟；"},{"lead":"","text":"当月累计通用流量使用达到一定流量即赠送通用流量包，每月最高可累计获赠30GB。 | “语音多打多送，流量多用多送”活动期间，不影响其他涉及语音、流量赠送的营销活动、订购语音包、流量包活动，不与其他促销活动互斥。 | 活动到期自动退订；"},{"lead":"","text":"适用范围：除家庭无线宽带、物联网卡等以外的所有中国广电19…"}],"note_full":"短信：0；定向流量：0；有效期：用户订购当月至活动有效期结束，到期自动退订。；销售渠道：线下及线上渠道；上架日期：2025-07-01；下架日期：2026-12-31；退订方式：“语音多打多送，流量多用多送”活动可随时通过短信发送“TDDS2”到10099退订活动，也可登录“中国广电APP（或支付宝/微信小程序）-个人中心-已订业务”或到中国广电各营业厅门店办理退订，退订后立即生效。；责任义务：无。；标准资费：0元/月。当月累计国内主叫语音通话达到一定时长即赠送国内语音包，每月最高可累计获赠100分钟；当月累计通用流量使用达到一定流量即赠送通用流量包，每月最高可累计获赠30GB。 | “语音多打多送，流量多用多送”活动期间，不影响其他涉及语音、流量赠送的营销活动、订购语音包、流量包活动，不与其他促销活动互斥。 | 活动到期自动退订；适用范围：除家庭无线宽带、物联网卡等以外的所有中国广电192用户均可参加活动，副卡可单独领取。（浙江地区不可参与）","source":"中国广电官网","date":"2026-12-05"}},{"kind":"修改","op":"中国广电","opColor":"#7c3aed","province":"全国","name":"奔马卡回馈活动","code":"26JT500063","price":"0元","isZero":true,"date":"2026-12-05","summary":"其他说明 生效月起每月赠送通用流量140GB，赠送的流量可共享不可结转，连… → 生效月起每月赠送通用流量140GB，赠送的流量可共享不可结转，连…","changes":[{"label":"其他说明","before":"生效月起每月赠送通用流量140GB，赠送的流量可共享不可结转，连续赠送36个月；生效月次月起每月返10元赠金，连续返还36个月 | 1）奔马卡用户：必须参加过“…","after":"生效月起每月赠送通用流量140GB，赠送的流量可共享不可结转，连续赠送36个月；生效月次月起每月返10元话费，连续返还36个月 | 1）奔马卡用户：必须参加过“…"}],"full":{"base":[["方案编号","26JT500063"],["资费类型","营销活动"],["归属","个人"],["资费标准","0元/月"]],"resource":[["国内通话","0"],["国内通用流量","140 GB"],["定向流量","0"],["短信","0"]],"rules":[["适用范围","（1）仅限“奔马卡”、“奔马卡升级版”套餐订购（2）主副卡用户只能主卡订购（3）线下：广东省、辽宁省、内蒙古自治区、宁夏回族自治区、海南省、上海、西藏自治区不可订购；（4）浙江线上线下渠道均可订购； （5）黑龙江线上线下渠道均不可订购。"],["通用地区","全国"],["销售渠道","线上及线下渠道"],["上架日期","2026-07-10"],["下架日期","2026-12-31"],["有效期","36个月"],["退订方式","APP、营业厅"]],"extra":[["其他说明","生效月起每月赠送通用流量140GB，赠送的流量可共享不可结转，连续赠送36个月；生效月次月起每月返10元话费，连续返还36个月 | 1）奔马卡用户：必须参加过“奔马卡-首充有礼”或“奔马卡-首充有礼2.0”，才能参与该活动。 2）“奔马卡升级版”用户可直接办理。3）若用户当前主套餐为奔马卡或奔马卡升级版，订购活动后立即赠送140GB通用流量，次月起开始返还赠金；若用户当月由其他套餐变更为奔马卡或奔马卡升级版，变更月也可参与本活动，办理当月不赠送流量，次月起开始同步赠送流量和赠金。 | 与“奔马卡-复充有礼”、“奔马权益会员”、充返一期、二期互斥、用户回馈活动互斥 | 到期后自动失效"]],"service":[{"lead":"","text":"短信：0；"},{"lead":"","text":"定向流量：0；"},{"lead":"","text":"省内流量：0；"},{"lead":"","text":"有效期：36个月；"},{"lead":"","text":"销售渠道：线上及线下渠道；"},{"lead":"","text":"上架日期：2026-07-10；"},{"lead":"","text":"下架日期：2026-12-31；"},{"lead":"","text":"退订方式：APP、营业厅；"},{"lead":"","text":"其他说明：生效月起每月赠送通用流量140GB，赠送的流量可共享不可结转，连续赠送36个月；"},{"lead":"","text":"生效月次月起每月返10元话费，连续返还36个月 | 1）奔马卡用户：必须参加过“奔马卡-首充有礼”或“奔马卡-首充有礼2.0”，才能参与该活动。 2）“奔马卡升级版”用户可直接办理。3）若用户当前主套餐为奔马卡或奔马卡升级版，订购活动后立即赠送140GB通用流量，次月起开始返还赠金；"},{"lead":"","text":"若用户当月由其他套餐变更为奔马卡或奔马卡升级版，变更月也可参与本活动，办理当月不赠送流量，次月起开始同步赠送流量和赠金。 | 与“奔马卡-复充有礼”、“奔马权益会员”、充返一期、二期互斥、用户回馈活动互斥 | 到期后自动失效；"},{"lead":"","text":"适用范围：（1）仅限“奔马卡…"}],"note_full":"短信：0；定向流量：0；省内流量：0；有效期：36个月；销售渠道：线上及线下渠道；上架日期：2026-07-10；下架日期：2026-12-31；退订方式：APP、营业厅；其他说明：生效月起每月赠送通用流量140GB，赠送的流量可共享不可结转，连续赠送36个月；生效月次月起每月返10元话费，连续返还36个月 | 1）奔马卡用户：必须参加过“奔马卡-首充有礼”或“奔马卡-首充有礼2.0”，才能参与该活动。 2）“奔马卡升级版”用户可直接办理。3）若用户当前主套餐为奔马卡或奔马卡升级版，订购活动后立即赠送140GB通用流量，次月起开始返还赠金；若用户当月由其他套餐变更为奔马卡或奔马卡升级版，变更月也可参与本活动，办理当月不赠送流量，次月起开始同步赠送流量和赠金。 | 与“奔马卡-复充有礼”、“奔马权益会员”、充返一期、二期互斥、用户回馈活动互斥 | 到期后自动失效；适用范围：（1）仅限“奔马卡”、“奔马卡升级版”套餐订购（2）主副卡用户只能主卡订购（3）线下：广东省、辽宁省、内蒙古自治区、宁夏回族自治区、海南省、上海、西藏自治区不可订购；（4）浙江线上线下渠道均可订购； （5）黑龙江线上线下渠道均不可订购。","source":"中国广电官网","date":"2026-12-05"}}];
+const $=(s)=>document.querySelector(s);
+const esc=(s)=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let kind='',zeroOnly=false;
+function initSub(){
+  const c={新增:0,修改:0,下架:0};ROWS.forEach(h=>c[h.kind]=(c[h.kind]||0)+1);
+  $('#sub').innerHTML='共 <b>'+ROWS.length+'</b> 条 · 新增 <b>'+c.新增+'</b> · 修改 <b>'+c.修改+'</b> · 下架 <b>'+c.下架+'</b> · 生成于 2026-12-05 01:39（北京时间）';
+}
+function pubTable(rows){return rows&&rows.length?'<table class="pub-table">'+rows.map(r=>'<tr><td class="k">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table>':'<div class="nodiff">无</div>';}
+function pubList(rows){return rows&&rows.length?'<ul class="pub-list">'+rows.map(r=>'<li><b>'+esc(r[0])+'：</b>'+esc(r[1])+'</li>').join('')+'</ul>':'<div class="nodiff">无</div>';}
+function detail(h){
+  const c=h.kind==='新增'?'new':h.kind==='下架'?'off':'mod';
+  const meta='<div class="detail-meta"><span class="op-badge" style="--oc:'+esc(h.opColor)+'"><i></i>'+esc(h.op)+'</span>'+
+    '<span class="pill">'+esc(h.province)+'</span><span class="pill">'+esc(h.date)+'</span>'+
+    '<span class="chg '+c+'">'+esc(h.kind)+'</span>'+
+    (h.code?'<span class="pill">编号 <span class="note-code">'+esc(h.code)+'</span></span>':'')+'</div>';
+  const ch=h.changes||[];
+  const cmp=ch.length?'<div class="pub-group-title">本次变更</div><table class="pub-table diff-table"><thead><tr><th>变更字段</th><th>变更前</th><th>变更后</th></tr></thead><tbody>'+ch.map(x=>'<tr><td class="k">'+esc(x.label)+'</td><td class="diff-before">'+esc(x.before)+'</td><td class="diff-after">'+esc(x.after)+'</td></tr>').join('')+'</tbody></table>':'<div class="nodiff">该项为详情调整，具体以运营商官网为准。</div>';
+  const f=h.full||{};
+  const svc=(f.service&&f.service.length)?'<div class="detail-note">'+f.service.map(p=>'<div class="para">'+(p.lead?'<span class="lead">'+esc(p.lead)+'</span>':'')+esc(p.text)+'</div>').join('')+'</div>':'<div class="nodiff">暂无其他服务内容说明。</div>';
+  return meta+cmp+
+    '<div class="pub-group-title">完整资费展示</div>'+
+    '<div class="pub-group-title">基础信息</div>'+pubTable(f.base)+
+    '<div class="pub-group-title">资费内容</div>'+pubTable(f.resource)+
+    '<div class="pub-group-title">业务规则</div>'+pubList(f.rules)+
+    (f.extra&&f.extra.length?'<div class="pub-group-title">补充信息</div>'+pubList(f.extra):'')+
+    '<div class="pub-group-title">其他服务内容</div>'+svc+
+    (f.note_full?'<div class="pub-group-title">完整说明</div><div class="detail-note">'+esc(f.note_full)+'</div>':'')+
+    '<div class="nodiff">数据来源：'+esc(f.source)+' · 采集日期 '+esc(f.date)+'</div>';
+}
+function draw(){
+  const kw=$('#q').value.trim().toLowerCase();
+  const list=ROWS.filter(h=>{
+    if(kind&&h.kind!==kind)return false;
+    if(zeroOnly&&!h.isZero)return false;
+    if(!kw)return true;
+    const hay=(h.name+' '+h.code+' '+h.summary+' '+h.province).toLowerCase();
+    return kw.split(/\\s+/).every(t=>hay.indexOf(t)>=0);
+  });
+  $('#cnt').textContent='显示 '+list.length+' / '+ROWS.length+' 条 · 点开一条看变更前后对比';
+  if(!list.length){$('#list').innerHTML='<div class="empty">没有匹配的资费变化</div>';return;}
+  $('#list').innerHTML=list.map(h=>{
+    const c=h.kind==='新增'?'b-new':h.kind==='下架'?'b-off':'b-mod';
+    return '<div class="item"><div class="row"><span class="badge '+c+'">'+esc(h.kind)+'</span>'+
+      '<div class="main"><div class="title">'+esc(h.name)+(h.isZero?' <span class="price zero">0元</span>':'')+'</div>'+
+      '<div class="meta">'+esc(h.province)+(h.code?' · '+esc(h.code):'')+' · '+esc(h.date)+'</div>'+
+      '<div class="summary">'+esc(h.summary)+'</div></div><span class="arw">▶</span></div>'+
+      '<div class="body">'+detail(h)+'</div></div>';
+  }).join('');
+  document.querySelectorAll('.item .row').forEach(r=>r.addEventListener('click',()=>r.parentNode.classList.toggle('open')));
+}
+$('#q').addEventListener('input',draw);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  kind=b.dataset.k;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));draw();
+}));
+$('#zBtn').addEventListener('click',()=>{zeroOnly=!zeroOnly;$('#zBtn').classList.toggle('on',zeroOnly);draw();});
+initSub();draw();
+</script></body></html>
