@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本轮资费变动 · 全部明细 · ★重点·移动</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--card2:#fafbfc;--ink:#1f2937;--text:#1f2937;--muted:#6b7280;--line:#e5e7eb;--border:#e5e7eb;--blue:#2563eb;--blue-soft:#eff6ff;--red:#dc2626;--green:#059669;--down:#0f9d6e;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:800px;margin:0 auto;padding:20px 16px}
+h1{font-size:19px;margin:0 0 3px;font-weight:700}
+.sub{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+.sub b{color:var(--ink)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.bar input{flex:1;min-width:150px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:14px;background:var(--card);color:var(--ink)}
+.tabs{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:3px}
+.tab{border:0;background:transparent;color:var(--muted);padding:6px 11px;border-radius:6px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.tab.on{background:var(--blue);color:#fff}
+.zbtn{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:6px 11px;border-radius:9px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.zbtn:hover{border-color:var(--blue);color:var(--blue)}.zbtn.on{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.price{font-weight:750;font-size:13.5px;font-variant-numeric:tabular-nums}.price.zero{color:var(--down)}
+.cnt{color:var(--muted);font-size:12px;margin:0 0 10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:7px;overflow:hidden}
+.row{padding:11px 14px;cursor:pointer;display:flex;gap:9px;align-items:flex-start}
+.row:hover{background:#f9fafb}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap;margin-top:1px}
+.b-new{background:#dcfce7;color:var(--green)}.b-mod{background:#dbeafe;color:var(--blue)}.b-off{background:#fee2e2;color:var(--red)}
+.main{flex:1;min-width:0}
+.title{font-weight:600;font-size:14px;word-break:break-word}
+.meta{color:var(--muted);font-size:11.5px;margin-top:2px}
+.summary{color:#374151;font-size:12.5px;margin-top:4px;word-break:break-word}
+.arw{color:var(--muted);font-size:11px;transition:transform .2s;margin-top:3px}.item.open .arw{transform:rotate(90deg)}
+.body{display:none;padding:0 16px 16px;border-top:1px dashed var(--line)}
+.item.open .body{display:block}
+/* 以下详情样式与站点「查看」弹窗保持一致 */
+.pill{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--blue-soft);color:var(--blue)}
+.op-badge{display:inline-flex;align-items:center;gap:5px;background:var(--card2);color:var(--oc);padding:3px 8px;border-radius:5px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.op-badge i{width:6px;height:6px;border-radius:50%;background:var(--oc)}
+.chg{font-weight:700;font-size:11.5px;white-space:nowrap}
+.chg.new{color:var(--blue)}.chg.off{color:var(--muted)}.chg.mod{color:var(--warn)}
+.detail-meta{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 4px;font-size:11px;color:var(--muted)}
+.detail-meta .pill{font-size:10.5px}
+.note-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card2);border:1px solid var(--border);padding:1px 6px;border-radius:4px;font-size:11px;color:var(--blue)}
+.pub-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:9px;overflow:hidden;font-size:12.5px;margin-bottom:4px}
+.pub-table td{border:1px solid var(--border);padding:9px 13px;vertical-align:top;word-break:break-word}
+.pub-table td.k{width:120px;background:var(--card2);color:var(--muted);font-weight:600;white-space:nowrap}
+.pub-list{margin:0;padding:0;list-style:none}
+.pub-list li{position:relative;padding:7px 0 7px 15px;line-height:1.75;border-bottom:1px dashed var(--border);word-break:break-word}
+.pub-list li:last-child{border-bottom:0}
+.pub-list li::before{content:"";position:absolute;left:2px;top:15px;width:4px;height:4px;border-radius:50%;background:var(--blue)}
+.pub-list li b{color:var(--blue);font-weight:700}
+.pub-group-title{font-size:12px;font-weight:700;color:var(--text);padding:14px 2px 7px;display:flex;align-items:center;gap:7px}
+.pub-group-title::before{content:"";width:3px;height:13px;background:var(--blue);border-radius:2px}
+.diff-table th{text-align:left;color:var(--muted);font-size:11.5px;font-weight:600;padding:8px 13px;border:1px solid var(--border);background:var(--card2)}
+.diff-before{color:#b91c1c;background:rgba(239,68,68,.06);word-break:break-word}
+.diff-after{color:#15803d;background:rgba(34,197,94,.06);word-break:break-word}
+.detail-note{padding:14px 18px;background:var(--card2);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:12.5px;line-height:1.95;white-space:pre-wrap}
+.detail-note .para{padding:3px 0}
+.detail-note .para+.para{border-top:1px dashed var(--border);margin-top:4px;padding-top:10px}
+.detail-note .lead{font-weight:700;color:var(--blue)}
+.nodiff{color:var(--muted);font-size:12.5px;padding:8px 0}
+.empty{text-align:center;color:var(--muted);padding:36px 0}
+.foot{text-align:center;color:var(--muted);font-size:11.5px;margin:22px 0}
+@media(max-width:600px){.wrap{padding:14px 10px}h1{font-size:17px}.bar input{min-width:100%}}
+</style></head><body><div class="wrap">
+<h1>本轮资费变动</h1>
+<div class="sub" id="sub"></div>
+<div class="bar">
+<input type="search" id="q" placeholder="搜索名称 / 编号 / 变更内容">
+<div class="tabs">
+<button class="tab on" data-k="">全部</button><button class="tab" data-k="新增">新增</button><button class="tab" data-k="修改">修改</button><button class="tab" data-k="下架">下架</button>
+</div><button class="zbtn" id="zBtn" title="只看 0 元业务">零元业务</button></div>
+<div class="cnt" id="cnt"></div>
+<div id="list"></div>
+<div class="foot">资费数据由自动任务定时抓取 · 实际资费以运营商官网为准</div>
+</div>
+<script>
+const ROWS=[{"kind":"修改","op":"中国移动","opColor":"#0f9d6e","province":"四川","name":"川移超大流量卡合约（29.9元档）","code":"26SC201201","price":"¥3","isZero":false,"date":"2026-12-07","summary":"适用地区 8160、8130、8300、8390、8250、8320、83… → 8160、8130、8300、8390、8250、8320、83…","changes":[{"label":"适用地区","before":"8160、8130、8300、8390、8250、8320、8330、0281、8310、8170、8180、8260、8270、8350、0282、8120、…","after":"8160、8130、8300、8390、8250、8320、8330、0281、8310、8170、8180、8260、8270、8350、0282、8120、…"}],"full":{"base":[["方案编号","26SC201201"],["资费类型","套餐"],["归属","个人"],["资费标准","¥3/月"]],"resource":[["国内通话","0分钟"],["国内通用流量","170GB"],["定向流量","0GB"],["宽带","-"],["移动高清","-"]],"rules":[["适用范围","套餐为悦享29.9套餐（2025）（不含预约生效/失效）、未办理宽带套餐且未参与过话费存送、套餐打折、终端促销、套餐优惠、入网送语音/流量/权益/会员活动促销活动的四川移动手机客户，已办理川移超大流量包（29.9专属）等流量活动的客户无法办理；"],["通用地区","8160、8130、8300、8390、8250、8320、8330、0281、8310、8170、8180、8260、8270、8350、0282、8120、8360、8370"],["销售渠道","线下营业厅"],["上架日期","2026年10月30日"],["下架日期","2027年12月31日"],["有效期","72个月"],["在网要求","无"],["退订方式","可通过线下营业厅、10086热线查询办理"],["违约责任","无"]],"extra":[["权益","-"],["其他说明","活动到期后自动取消，同步取消川移超大流量包（170GB），次月起不再享受流量加享，套餐费按照当前生效套餐月租费收取。活动有效期内如需变更套餐，需先取消川移超大流量卡合约（29.9元档）活动，将同步取消取消川移超大流量包（170GB）"],["补充信息 1","0分钟"]],"service":[{"lead":"","text":"办理活动同步开通川移超大流量包（170GB），原价10元/月。活动立即生效，每月可享悦享套餐29.9档（2025）套餐费3元/月优惠，川移超大流量包（170GB）7元/月优惠。国内通用流量170G（不含港澳台），流量仅限当月有效，不可结转，不可共享"}],"note_full":"服务内容：办理活动同步开通川移超大流量包（170GB），原价10元/月。活动立即生效，每月可享悦享套餐29.9档（2025）套餐费3元/月优惠，川移超大流量包（170GB）7元/月优惠。国内通用流量170G（不含港澳台），流量仅限当月有效，不可结转，不可共享；定向流量：0GB；IPTV：-；有效期：72个月；销售渠道：线下营业厅；上架日期：2026年10月30日；下架日期：2027年12月31日；退订方式：可通过线下营业厅、10086热线查询办理；责任义务：无；在网要求：无；其他说明：活动到期后自动取消，同步取消川移超大流量包（170GB），次月起不再享受流量加享，套餐费按照当前生效套餐月租费收取。活动有效期内如需变更套餐，需先取消川移超大流量卡合约（29.9元档）活动，将同步取消取消川移超大流量包（170GB）；适用范围：套餐为悦享29.9套餐（2025）（不含预约生效/失效）、未办理宽带套餐且未参与过话费存送、套餐打折、终端促销、套餐优惠、入网送语音/流量/权益/会员活动促销活动的四川移动手机客户，已办理川移超大流量包（29.9专属）等流量活动的客户无法办理；","source":"中国移动官网","date":"2026-12-07"}},{"kind":"修改","op":"中国移动","opColor":"#0f9d6e","province":"四川","name":"跨省200M宽带产品","code":"25SC202541","price":"¥30","isZero":false,"date":"2026-12-07","summary":"下架日期 2026年12月31日 → 2026年12月8日","changes":[{"label":"下架日期","before":"2026年12月31日","after":"2026年12月8日"}],"full":{"base":[["方案编号","25SC202541"],["资费类型","套餐"],["归属","个人"],["资费标准","¥30/月"]],"resource":[["国内通话","0分钟"],["国内通用流量","0GB"],["定向流量","0GB"],["宽带","200M"],["移动高清","-"]],"rules":[["适用范围","四川移动客户"],["通用地区","0280、0281、0282、8160、8130、8120、8300、8380、8390、8250、8320、8330、8310、8170、8180、8350、8370、8360、8340、8260、8270"],["销售渠道","电子渠道"],["上架日期","2022年4月25日"],["下架日期","2026年12月8日"],["有效期","有效期3年，有效期满时未提出终止或变更，逐年延期"],["在网要求","无"],["退订方式","在网期内注销宽带，需按《家庭有线宽带业务服务协议》约定内容提前解约"],["违约责任","无"]],"extra":[["权益","-"],["其他说明","跨省宽带手机状态正常才能正常使用，不能办理移机。"],["补充信息 1","0分钟"]],"service":[{"lead":"","text":"流量优先级：畅享流量＞小时套餐＞闲时流量套餐＞节日类5GSA流量＞节日包流量＞多天流量套餐＞自然月5G SA流量＞自然月定向流量套餐(内容定向)＞国内通用流量＞尊享流量(含港澳台漫游优惠)＞套后国内通用流量"}],"note_full":"流量优先级：畅享流量＞小时套餐＞闲时流量套餐＞节日类5GSA流量＞节日包流量＞多天流量套餐＞自然月5G SA流量＞自然月定向流量套餐(内容定向)＞国内通用流量＞尊享流量(含港澳台漫游优惠)＞套后国内通用流量；定向流量：0GB；IPTV：-；有效期：有效期3年，有效期满时未提出终止或变更，逐年延期；销售渠道：电子渠道；上架日期：2022年4月25日；下架日期：2026年12月8日；退订方式：在网期内注销宽带，需按《家庭有线宽带业务服务协议》约定内容提前解约；责任义务：无；在网要求：无；其他说明：跨省宽带手机状态正常才能正常使用，不能办理移机。；适用范围：四川移动客户","source":"中国移动官网","date":"2026-12-07"}},{"kind":"修改","op":"中国移动","opColor":"#0f9d6e","province":"四川","name":"跨省1000M宽带产品","code":"25SC202544","price":"¥100","isZero":false,"date":"2026-12-07","summary":"下架日期 2026年12月31日 → 2026年12月8日","changes":[{"label":"下架日期","before":"2026年12月31日","after":"2026年12月8日"}],"full":{"base":[["方案编号","25SC202544"],["资费类型","套餐"],["归属","个人"],["资费标准","¥100/月"]],"resource":[["国内通话","0分钟"],["国内通用流量","0GB"],["定向流量","0GB"],["宽带","1000M"],["移动高清","-"]],"rules":[["适用范围","四川移动客户"],["通用地区","0280、0281、0282、8160、8130、8120、8300、8380、8390、8250、8320、8330、8310、8170、8180、8350、8370、8360、8340、8260、8270"],["销售渠道","电子渠道"],["上架日期","2022年4月25日"],["下架日期","2026年12月8日"],["有效期","有效期3年，有效期满时未提出终止或变更，逐年延期"],["在网要求","无"],["退订方式","在网期内注销宽带，需按《家庭有线宽带业务服务协议》约定内容提前解约"],["违约责任","无"]],"extra":[["权益","-"],["其他说明","跨省宽带手机状态正常才能正常使用，不能办理移机。"],["补充信息 1","0分钟"]],"service":[{"lead":"","text":"流量优先级：畅享流量＞小时套餐＞闲时流量套餐＞节日类5GSA流量＞节日包流量＞多天流量套餐＞自然月5G SA流量＞自然月定向流量套餐(内容定向)＞国内通用流量＞尊享流量(含港澳台漫游优惠)＞套后国内通用流量"}],"note_full":"流量优先级：畅享流量＞小时套餐＞闲时流量套餐＞节日类5GSA流量＞节日包流量＞多天流量套餐＞自然月5G SA流量＞自然月定向流量套餐(内容定向)＞国内通用流量＞尊享流量(含港澳台漫游优惠)＞套后国内通用流量；定向流量：0GB；IPTV：-；有效期：有效期3年，有效期满时未提出终止或变更，逐年延期；销售渠道：电子渠道；上架日期：2022年4月25日；下架日期：2026年12月8日；退订方式：在网期内注销宽带，需按《家庭有线宽带业务服务协议》约定内容提前解约；责任义务：无；在网要求：无；其他说明：跨省宽带手机状态正常才能正常使用，不能办理移机。；适用范围：四川移动客户","source":"中国移动官网","date":"2026-12-07"}},{"kind":"修改","op":"中国移动","opColor":"#0f9d6e","province":"四川","name":"跨省300M宽带产品","code":"25SC202542","price":"¥40","isZero":false,"date":"2026-12-07","summary":"下架日期 2026年12月31日 → 2026年12月8日","changes":[{"label":"下架日期","before":"2026年12月31日","after":"2026年12月8日"}],"full":{"base":[["方案编号","25SC202542"],["资费类型","套餐"],["归属","个人"],["资费标准","¥40/月"]],"resource":[["国内通话","0分钟"],["国内通用流量","0GB"],["定向流量","0GB"],["宽带","300M"],["移动高清","-"]],"rules":[["适用范围","四川移动客户"],["通用地区","0280、0281、0282、8160、8130、8120、8300、8380、8390、8250、8320、8330、8310、8170、8180、8350、8370、8360、8340、8260、8270"],["销售渠道","电子渠道"],["上架日期","2022年4月25日"],["下架日期","2026年12月8日"],["有效期","有效期3年，有效期满时未提出终止或变更，逐年延期"],["在网要求","无"],["退订方式","在网期内注销宽带，需按《家庭有线宽带业务服务协议》约定内容提前解约"],["违约责任","无"]],"extra":[["权益","-"],["其他说明","跨省宽带手机状态正常才能正常使用，不能办理移机。"],["补充信息 1","0分钟"]],"service":[{"lead":"","text":"流量优先级：畅享流量＞小时套餐＞闲时流量套餐＞节日类5GSA流量＞节日包流量＞多天流量套餐＞自然月5G SA流量＞自然月定向流量套餐(内容定向)＞国内通用流量＞尊享流量(含港澳台漫游优惠)＞套后国内通用流量"}],"note_full":"流量优先级：畅享流量＞小时套餐＞闲时流量套餐＞节日类5GSA流量＞节日包流量＞多天流量套餐＞自然月5G SA流量＞自然月定向流量套餐(内容定向)＞国内通用流量＞尊享流量(含港澳台漫游优惠)＞套后国内通用流量；定向流量：0GB；IPTV：-；有效期：有效期3年，有效期满时未提出终止或变更，逐年延期；销售渠道：电子渠道；上架日期：2022年4月25日；下架日期：2026年12月8日；退订方式：在网期内注销宽带，需按《家庭有线宽带业务服务协议》约定内容提前解约；责任义务：无；在网要求：无；其他说明：跨省宽带手机状态正常才能正常使用，不能办理移机。；适用范围：四川移动客户","source":"中国移动官网","date":"2026-12-07"}},{"kind":"修改","op":"中国移动","opColor":"#0f9d6e","province":"四川","name":"跨省500M宽带产品","code":"25SC202543","price":"¥60","isZero":false,"date":"2026-12-07","summary":"下架日期 2026年12月31日 → 2026年12月8日","changes":[{"label":"下架日期","before":"2026年12月31日","after":"2026年12月8日"}],"full":{"base":[["方案编号","25SC202543"],["资费类型","套餐"],["归属","个人"],["资费标准","¥60/月"]],"resource":[["国内通话","0分钟"],["国内通用流量","0GB"],["定向流量","0GB"],["宽带","500M"],["移动高清","-"]],"rules":[["适用范围","四川移动客户"],["通用地区","0280、0281、0282、8160、8130、8120、8300、8380、8390、8250、8320、8330、8310、8170、8180、8350、8370、8360、8340、8260、8270"],["销售渠道","电子渠道"],["上架日期","2022年4月25日"],["下架日期","2026年12月8日"],["有效期","有效期3年，有效期满时未提出终止或变更，逐年延期"],["在网要求","无"],["退订方式","在网期内注销宽带，需按《家庭有线宽带业务服务协议》约定内容提前解约"],["违约责任","无"]],"extra":[["权益","-"],["其他说明","跨省宽带手机状态正常才能正常使用，不能办理移机。"],["补充信息 1","0分钟"]],"service":[{"lead":"","text":"流量优先级：畅享流量＞小时套餐＞闲时流量套餐＞节日类5GSA流量＞节日包流量＞多天流量套餐＞自然月5G SA流量＞自然月定向流量套餐(内容定向)＞国内通用流量＞尊享流量(含港澳台漫游优惠)＞套后国内通用流量"}],"note_full":"流量优先级：畅享流量＞小时套餐＞闲时流量套餐＞节日类5GSA流量＞节日包流量＞多天流量套餐＞自然月5G SA流量＞自然月定向流量套餐(内容定向)＞国内通用流量＞尊享流量(含港澳台漫游优惠)＞套后国内通用流量；定向流量：0GB；IPTV：-；有效期：有效期3年，有效期满时未提出终止或变更，逐年延期；销售渠道：电子渠道；上架日期：2022年4月25日；下架日期：2026年12月8日；退订方式：在网期内注销宽带，需按《家庭有线宽带业务服务协议》约定内容提前解约；责任义务：无；在网要求：无；其他说明：跨省宽带手机状态正常才能正常使用，不能办理移机。；适用范围：四川移动客户","source":"中国移动官网","date":"2026-12-07"}},{"kind":"修改","op":"中国移动","opColor":"#0f9d6e","province":"四川","name":"跨省100M宽带产品","code":"25SC202540","price":"¥30","isZero":false,"date":"2026-12-07","summary":"下架日期 2026年12月31日 → 2026年12月8日","changes":[{"label":"下架日期","before":"2026年12月31日","after":"2026年12月8日"}],"full":{"base":[["方案编号","25SC202540"],["资费类型","套餐"],["归属","个人"],["资费标准","¥30/月"]],"resource":[["国内通话","0分钟"],["国内通用流量","0GB"],["定向流量","0GB"],["宽带","100M"],["移动高清","-"]],"rules":[["适用范围","四川移动客户"],["通用地区","0280、0281、0282、8160、8130、8120、8300、8380、8390、8250、8320、8330、8310、8170、8180、8350、8370、8360、8340、8260、8270"],["销售渠道","电子渠道"],["上架日期","2022年4月25日"],["下架日期","2026年12月8日"],["有效期","有效期3年，有效期满时未提出终止或变更，逐年延期"],["在网要求","无"],["退订方式","在网期内注销宽带，需按《家庭有线宽带业务服务协议》约定内容提前解约"],["违约责任","无"]],"extra":[["权益","-"],["其他说明","跨省宽带手机状态正常才能正常使用，不能办理移机。"],["补充信息 1","0分钟"]],"service":[{"lead":"","text":"流量优先级：畅享流量＞小时套餐＞闲时流量套餐＞节日类5GSA流量＞节日包流量＞多天流量套餐＞自然月5G SA流量＞自然月定向流量套餐(内容定向)＞国内通用流量＞尊享流量(含港澳台漫游优惠)＞套后国内通用流量"}],"note_full":"流量优先级：畅享流量＞小时套餐＞闲时流量套餐＞节日类5GSA流量＞节日包流量＞多天流量套餐＞自然月5G SA流量＞自然月定向流量套餐(内容定向)＞国内通用流量＞尊享流量(含港澳台漫游优惠)＞套后国内通用流量；定向流量：0GB；IPTV：-；有效期：有效期3年，有效期满时未提出终止或变更，逐年延期；销售渠道：电子渠道；上架日期：2022年4月25日；下架日期：2026年12月8日；退订方式：在网期内注销宽带，需按《家庭有线宽带业务服务协议》约定内容提前解约；责任义务：无；在网要求：无；其他说明：跨省宽带手机状态正常才能正常使用，不能办理移机。；适用范围：四川移动客户","source":"中国移动官网","date":"2026-12-07"}},{"kind":"新增","op":"中国移动","opColor":"#0f9d6e","province":"四川","name":"乐山2026存30送240（24个月）","code":"26SC201466","price":"¥30","isZero":false,"date":"2026-12-07","summary":"新上架 · ¥30/月 · 0GB","changes":[],"full":{"base":[["方案编号","26SC201466"],["资费类型","营销活动"],["归属","个人"],["资费标准","¥30/月"]],"resource":[["国内通话","0分钟"],["国内通用流量","0GB"],["定向流量","0GB"],["宽带","-"],["移动高清","-"]],"rules":[["适用范围","四川乐山客户"],["通用地区","8330"],["销售渠道","线下营业厅"],["上架日期","2026年12月8日"],["下架日期","2026年12月31日"],["有效期","24个月"],["在网要求","无"],["退订方式","线上及线下渠道，直接退订营销活动"],["违约责任","无"]],"extra":[["权益","-"],["超出资费说明","不涉及"],["其他说明","无"],["补充信息 1","0分钟"]],"service":[{"lead":"","text":"预存本金30元，立刻到账。加享240元话费从活动参加当月起分24个月，每月到账10元，加享话费仅限当月使用，不可打印发票、不可累计AI豆、不可用于小额支付、不可购买权益产品。活动有效期24个月，到期自动结束。若需提前取消活动，可至营业厅或致电10086进行办理，办理后从次月开始不再享受话费赠送"}],"note_full":"服务内容：预存本金30元，立刻到账。加享240元话费从活动参加当月起分24个月，每月到账10元，加享话费仅限当月使用，不可打印发票、不可累计AI豆、不可用于小额支付、不可购买权益产品。活动有效期24个月，到期自动结束。若需提前取消活动，可至营业厅或致电10086进行办理，办理后从次月开始不再享受话费赠送；定向流量：0GB；IPTV：-；有效期：24个月；销售渠道：线下营业厅；上架日期：2026年12月8日；下架日期：2026年12月31日；退订方式：线上及线下渠道，直接退订营销活动；责任义务：无；在网要求：无；其他说明：无；适用范围：四川乐山客户；额外费用：不涉及","source":"中国移动官网","date":"2026-12-07"}},{"kind":"新增","op":"中国移动","opColor":"#0f9d6e","province":"四川","name":"乐山2026存50送360（24个月）","code":"26SC201467","price":"¥50","isZero":false,"date":"2026-12-07","summary":"新上架 · ¥50/月 · 0GB","changes":[],"full":{"base":[["方案编号","26SC201467"],["资费类型","营销活动"],["归属","个人"],["资费标准","¥50/月"]],"resource":[["国内通话","0分钟"],["国内通用流量","0GB"],["定向流量","0GB"],["宽带","-"],["移动高清","-"]],"rules":[["适用范围","四川乐山客户"],["通用地区","8330"],["销售渠道","线下营业厅"],["上架日期","2026年12月9日"],["下架日期","2026年12月31日"],["有效期","24个月"],["在网要求","无"],["退订方式","线上及线下渠道，直接退订营销活动"],["违约责任","无"]],"extra":[["权益","-"],["超出资费说明","不涉及"],["其他说明","无"],["补充信息 1","0分钟"]],"service":[{"lead":"","text":"预存本金50元，立刻到账。加享360元话费从活动参加当月起分24个月，每月到账15元，加享话费仅限当月使用，不可打印发票、不可累计AI豆、不可用于小额支付、不可购买权益产品。活动有效期24个月，到期自动结束。若需提前取消活动，可至营业厅或致电10086进行办理，办理后从次月开始不再享受话费赠送"}],"note_full":"服务内容：预存本金50元，立刻到账。加享360元话费从活动参加当月起分24个月，每月到账15元，加享话费仅限当月使用，不可打印发票、不可累计AI豆、不可用于小额支付、不可购买权益产品。活动有效期24个月，到期自动结束。若需提前取消活动，可至营业厅或致电10086进行办理，办理后从次月开始不再享受话费赠送；定向流量：0GB；IPTV：-；有效期：24个月；销售渠道：线下营业厅；上架日期：2026年12月9日；下架日期：2026年12月31日；退订方式：线上及线下渠道，直接退订营销活动；责任义务：无；在网要求：无；其他说明：无；适用范围：四川乐山客户；额外费用：不涉及","source":"中国移动官网","date":"2026-12-07"}},{"kind":"新增","op":"中国移动","opColor":"#0f9d6e","province":"四川","name":"生活卡轻享版合账加享活动（2026流量版）","code":"26SC201468","price":"¥27","isZero":false,"date":"2026-12-07","summary":"新上架 · ¥27/月 · 60GB","changes":[],"full":{"base":[["方案编号","26SC201468"],["资费类型","营销活动"],["归属","个人"],["资费标准","¥27/月"]],"resource":[["国内通话","0分钟"],["国内通用流量","60GB"],["定向流量","0GB"]],"rules":[["适用范围","生活卡轻享版（2026流量版）套餐且与四川移动手机号码合账消费的客户，预约转出生活卡轻享版（2026流量版）套餐的客户无法办理"],["通用地区","四川"],["销售渠道","线下营业厅"],["上架日期","2026年12月8日"],["下架日期","2027年12月31日"],["有效期","72个月，到期自动取消"],["在网要求","无"],["退订方式","可通过线下营业厅、10086热线查询办理"],["违约责任","无"]],"extra":[["超出资费说明","按主资费套餐套外收费标准执行"],["其他说明","有效期内如需办理过户、变更主资费、退出G3合账，需到移动营业厅或拨打10086提前取消活动"],["补充信息 1","0分钟"]],"service":[{"lead":"","text":"本产品所含流量为同步开通的神州行生活卡轻享版合账加享包（2026流量版），60GB国内通用流量（不含港澳台地区，仅限当月使用，不可共享）；"},{"lead":"","text":"同时享套餐月租费27元优惠，即套餐月租费优惠后12元/月。"}],"note_full":"服务内容：本产品所含流量为同步开通的神州行生活卡轻享版合账加享包（2026流量版），60GB国内通用流量（不含港澳台地区，仅限当月使用，不可共享）；同时享套餐月租费27元优惠，即套餐月租费优惠后12元/月。；定向流量：0GB；有效期：72个月，到期自动取消；销售渠道：线下营业厅；上架日期：2026年12月8日；下架日期：2027年12月31日；退订方式：可通过线下营业厅、10086热线查询办理；责任义务：无；在网要求：无；其他说明：有效期内如需办理过户、变更主资费、退出G3合账，需到移动营业厅或拨打10086提前取消活动；适用范围：生活卡轻享版（2026流量版）套餐且与四川移动手机号码合账消费的客户，预约转出生活卡轻享版（2026流量版）套餐的客户无法办理；额外费用：按主资费套餐套外收费标准执行","source":"中国移动官网","date":"2026-12-07"}},{"kind":"新增","op":"中国移动","opColor":"#0f9d6e","province":"四川","name":"生活卡畅享版合账加享活动（2026流量版）","code":"26SC201469","price":"¥27","isZero":false,"date":"2026-12-07","summary":"新上架 · ¥27/月 · 90GB","changes":[],"full":{"base":[["方案编号","26SC201469"],["资费类型","营销活动"],["归属","个人"],["资费标准","¥27/月"]],"resource":[["国内通话","0分钟"],["国内通用流量","90GB"],["定向流量","0GB"]],"rules":[["适用范围","生活卡畅享版（2026流量版）套餐且与四川移动手机号码合账消费的客户，预约转出生活卡畅享版（2026流量版）套餐的客户无法办理"],["通用地区","四川"],["销售渠道","线下营业厅"],["上架日期","2026年12月8日"],["下架日期","2027年12月31日"],["有效期","72个月，到期自动取消"],["在网要求","无"],["退订方式","可通过线下营业厅、10086热线查询办理"],["违约责任","无"]],"extra":[["超出资费说明","按主资费套餐套外收费标准执行"],["其他说明","有效期内如需办理过户、变更主资费、退出G3合账，需到移动营业厅或拨打10086提前取消活动"],["补充信息 1","0分钟"]],"service":[{"lead":"","text":"本产品所含流量为同步开通的神州行生活卡畅享版合账加享包（2026流量版），90GB国内通用流量（不含港澳台地区，仅限当月使用，不可共享）；"},{"lead":"","text":"同时享套餐月租费27元优惠，即套餐月租费优惠后22元/月。"}],"note_full":"服务内容：本产品所含流量为同步开通的神州行生活卡畅享版合账加享包（2026流量版），90GB国内通用流量（不含港澳台地区，仅限当月使用，不可共享）；同时享套餐月租费27元优惠，即套餐月租费优惠后22元/月。；定向流量：0GB；有效期：72个月，到期自动取消；销售渠道：线下营业厅；上架日期：2026年12月8日；下架日期：2027年12月31日；退订方式：可通过线下营业厅、10086热线查询办理；责任义务：无；在网要求：无；其他说明：有效期内如需办理过户、变更主资费、退出G3合账，需到移动营业厅或拨打10086提前取消活动；适用范围：生活卡畅享版（2026流量版）套餐且与四川移动手机号码合账消费的客户，预约转出生活卡畅享版（2026流量版）套餐的客户无法办理；额外费用：按主资费套餐套外收费标准执行","source":"中国移动官网","date":"2026-12-07"}},{"kind":"新增","op":"中国移动","opColor":"#0f9d6e","province":"四川","name":"生活卡尊享版合账加享活动（2026流量版）","code":"26SC201470","price":"¥27","isZero":false,"date":"2026-12-07","summary":"新上架 · ¥27/月 · 120GB","changes":[],"full":{"base":[["方案编号","26SC201470"],["资费类型","营销活动"],["归属","个人"],["资费标准","¥27/月"]],"resource":[["国内通话","0分钟"],["国内通用流量","120GB"],["定向流量","0GB"]],"rules":[["适用范围","生活卡尊享版（2026流量版）套餐且与四川移动手机号码合账消费的客户，预约转出生活卡尊享版（2026流量版）套餐的客户无法办理"],["通用地区","四川"],["销售渠道","线下营业厅"],["上架日期","2026年12月8日"],["下架日期","2027年12月31日"],["有效期","72个月，到期自动取消"],["在网要求","无"],["退订方式","可通过线下营业厅、10086热线查询办理"],["违约责任","无"]],"extra":[["超出资费说明","按主资费套餐套外收费标准执行"],["其他说明","有效期内如需办理过户、变更主资费、退出G3合账，需到移动营业厅或拨打10086提前取消活动"],["补充信息 1","0分钟"]],"service":[{"lead":"","text":"本产品所含流量为同步开通的神州行生活卡尊享版合账加享包（2026流量版），120GB国内通用流量（不含港澳台地区，仅限当月使用，不可共享）；"},{"lead":"","text":"同时享套餐月租费27元优惠，即套餐月租费优惠后32元/月。"}],"note_full":"服务内容：本产品所含流量为同步开通的神州行生活卡尊享版合账加享包（2026流量版），120GB国内通用流量（不含港澳台地区，仅限当月使用，不可共享）；同时享套餐月租费27元优惠，即套餐月租费优惠后32元/月。；定向流量：0GB；有效期：72个月，到期自动取消；销售渠道：线下营业厅；上架日期：2026年12月8日；下架日期：2027年12月31日；退订方式：可通过线下营业厅、10086热线查询办理；责任义务：无；在网要求：无；其他说明：有效期内如需办理过户、变更主资费、退出G3合账，需到移动营业厅或拨打10086提前取消活动；适用范围：生活卡尊享版（2026流量版）套餐且与四川移动手机号码合账消费的客户，预约转出生活卡尊享版（2026流量版）套餐的客户无法办理；额外费用：按主资费套餐套外收费标准执行","source":"中国移动官网","date":"2026-12-07"}}];
+const $=(s)=>document.querySelector(s);
+const esc=(s)=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let kind='',zeroOnly=false;
+function initSub(){
+  const c={新增:0,修改:0,下架:0};ROWS.forEach(h=>c[h.kind]=(c[h.kind]||0)+1);
+  $('#sub').innerHTML='共 <b>'+ROWS.length+'</b> 条 · 新增 <b>'+c.新增+'</b> · 修改 <b>'+c.修改+'</b> · 下架 <b>'+c.下架+'</b> · 生成于 2026-12-07 18:01（北京时间）';
+}
+function pubTable(rows){return rows&&rows.length?'<table class="pub-table">'+rows.map(r=>'<tr><td class="k">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table>':'<div class="nodiff">无</div>';}
+function pubList(rows){return rows&&rows.length?'<ul class="pub-list">'+rows.map(r=>'<li><b>'+esc(r[0])+'：</b>'+esc(r[1])+'</li>').join('')+'</ul>':'<div class="nodiff">无</div>';}
+function detail(h){
+  const c=h.kind==='新增'?'new':h.kind==='下架'?'off':'mod';
+  const meta='<div class="detail-meta"><span class="op-badge" style="--oc:'+esc(h.opColor)+'"><i></i>'+esc(h.op)+'</span>'+
+    '<span class="pill">'+esc(h.province)+'</span><span class="pill">'+esc(h.date)+'</span>'+
+    '<span class="chg '+c+'">'+esc(h.kind)+'</span>'+
+    (h.code?'<span class="pill">编号 <span class="note-code">'+esc(h.code)+'</span></span>':'')+'</div>';
+  const ch=h.changes||[];
+  const cmp=ch.length?'<div class="pub-group-title">本次变更</div><table class="pub-table diff-table"><thead><tr><th>变更字段</th><th>变更前</th><th>变更后</th></tr></thead><tbody>'+ch.map(x=>'<tr><td class="k">'+esc(x.label)+'</td><td class="diff-before">'+esc(x.before)+'</td><td class="diff-after">'+esc(x.after)+'</td></tr>').join('')+'</tbody></table>':'<div class="nodiff">该项为详情调整，具体以运营商官网为准。</div>';
+  const f=h.full||{};
+  const svc=(f.service&&f.service.length)?'<div class="detail-note">'+f.service.map(p=>'<div class="para">'+(p.lead?'<span class="lead">'+esc(p.lead)+'</span>':'')+esc(p.text)+'</div>').join('')+'</div>':'<div class="nodiff">暂无其他服务内容说明。</div>';
+  return meta+cmp+
+    '<div class="pub-group-title">完整资费展示</div>'+
+    '<div class="pub-group-title">基础信息</div>'+pubTable(f.base)+
+    '<div class="pub-group-title">资费内容</div>'+pubTable(f.resource)+
+    '<div class="pub-group-title">业务规则</div>'+pubList(f.rules)+
+    (f.extra&&f.extra.length?'<div class="pub-group-title">补充信息</div>'+pubList(f.extra):'')+
+    '<div class="pub-group-title">其他服务内容</div>'+svc+
+    (f.note_full?'<div class="pub-group-title">完整说明</div><div class="detail-note">'+esc(f.note_full)+'</div>':'')+
+    '<div class="nodiff">数据来源：'+esc(f.source)+' · 采集日期 '+esc(f.date)+'</div>';
+}
+function draw(){
+  const kw=$('#q').value.trim().toLowerCase();
+  const list=ROWS.filter(h=>{
+    if(kind&&h.kind!==kind)return false;
+    if(zeroOnly&&!h.isZero)return false;
+    if(!kw)return true;
+    const hay=(h.name+' '+h.code+' '+h.summary+' '+h.province).toLowerCase();
+    return kw.split(/\\s+/).every(t=>hay.indexOf(t)>=0);
+  });
+  $('#cnt').textContent='显示 '+list.length+' / '+ROWS.length+' 条 · 点开一条看变更前后对比';
+  if(!list.length){$('#list').innerHTML='<div class="empty">没有匹配的资费变化</div>';return;}
+  $('#list').innerHTML=list.map(h=>{
+    const c=h.kind==='新增'?'b-new':h.kind==='下架'?'b-off':'b-mod';
+    return '<div class="item"><div class="row"><span class="badge '+c+'">'+esc(h.kind)+'</span>'+
+      '<div class="main"><div class="title">'+esc(h.name)+(h.isZero?' <span class="price zero">0元</span>':'')+'</div>'+
+      '<div class="meta">'+esc(h.province)+(h.code?' · '+esc(h.code):'')+' · '+esc(h.date)+'</div>'+
+      '<div class="summary">'+esc(h.summary)+'</div></div><span class="arw">▶</span></div>'+
+      '<div class="body">'+detail(h)+'</div></div>';
+  }).join('');
+  document.querySelectorAll('.item .row').forEach(r=>r.addEventListener('click',()=>r.parentNode.classList.toggle('open')));
+}
+$('#q').addEventListener('input',draw);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  kind=b.dataset.k;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));draw();
+}));
+$('#zBtn').addEventListener('click',()=>{zeroOnly=!zeroOnly;$('#zBtn').classList.toggle('on',zeroOnly);draw();});
+initSub();draw();
+</script></body></html>
