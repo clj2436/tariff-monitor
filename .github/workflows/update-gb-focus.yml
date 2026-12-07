@@ -1,8 +1,8 @@
 name: 抓取广电重点省份资费
 
-# 重点专项：抓 江西 / 吉林 / 贵州 / 四川 / 山西 五省广电资费。
+# 广电专项：抓 江西 / 吉林 / 贵州 / 四川 / 山西 五省广电资费。
 # 独立目录 / 独立预算 / 独立 diff / 独立钉钉推送 / 独立提交，不受全量广电 workflow 的护栏影响。
-# 推送范围固定为这五省（重点源），全量广电 workflow 会排除这五省（其他源），两路不重复。
+# 重点范围收缩后本源改走「其他」路线（标签 其他·广电专项）；全量广电 workflow 仍排除这五省，避免双推。
 on:
   schedule:
     - cron: '55 0,4,8,12,16,20 * * *'   # 北京时间 00:55 起每 4 小时一次（00/04/08/12/16/20），与全量错峰 50 分钟
@@ -75,7 +75,7 @@ jobs:
           python3 scripts/build_report.py \
             --input data/ops/gb-focus/current_changes.json \
             --out data/ops/gb-focus/report.html \
-            --tag '★重点·广电'
+            --tag '其他·广电专项'
           STAMP=$(date -u +%Y%m%dT%H%M%S)
           if [ -f data/ops/gb-focus/report.html ]; then
             cp data/ops/gb-focus/report.html "data/ops/gb-focus/report-$STAMP.html"
@@ -121,13 +121,13 @@ jobs:
         run: |
           python3 scripts/purge_cdn.py --op gb-focus
 
-      - name: 推送重点变化到钉钉
+      - name: 推送变化到钉钉（其他路线）
         continue-on-error: true
         env:
           NOTIFY_CHANNELS: ${{ vars.NOTIFY_CHANNELS || 'dingtalk' }}
           WATCH_RULES: 'gb:江西|吉林|贵州|四川|山西'
-          DINGTALK_WEBHOOK_FOCUS: ${{ secrets.DINGTALK_WEBHOOK_FOCUS }}
-          DINGTALK_SECRET_FOCUS: ${{ secrets.DINGTALK_SECRET_FOCUS }}
+          DINGTALK_WEBHOOK_OTHER: ${{ secrets.DINGTALK_WEBHOOK_OTHER }}
+          DINGTALK_SECRET_OTHER: ${{ secrets.DINGTALK_SECRET_OTHER }}
           DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
           DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
@@ -153,5 +153,5 @@ jobs:
             --input data/ops/gb-focus/current_changes.json \
             --report-url "$REPORT_URL" \
             --state data/ops/gb-focus/.notify_state.json \
-            --bot focus \
-            --tag '★重点·广电'
+            --bot other \
+            --tag '其他·广电专项'

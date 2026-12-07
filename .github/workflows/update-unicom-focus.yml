@@ -1,8 +1,8 @@
 name: 抓取联通重点省份资费
 
-# 重点专项：抓 江西 / 吉林 / 贵州 / 山西 四省联通资费（四川联通另有独立专项）。
+# 联通专项：抓 江西 / 吉林 / 贵州 / 山西 四省联通资费（四川联通另有独立专项走★重点路线）。
 # 独立目录 / 独立预算 / 独立 diff / 独立钉钉推送 / 独立提交，不受全量联通 workflow 的护栏影响。
-# 推送范围固定为这四省（重点源），全量联通 workflow 会排除这四省+四川（其他源），两路不重复。
+# 重点范围收缩后本源改走「其他」路线（标签 其他·联通专项）；全量联通 workflow 仍排除这四省+四川，避免双推。
 on:
   schedule:
     - cron: '45 0,4,8,12,16,20 * * *'   # 北京时间 00:45 起每 4 小时一次（00/04/08/12/16/20），与全量错峰 40 分钟
@@ -86,7 +86,7 @@ jobs:
           python3 scripts/build_report.py \
             --input data/ops/unicom-focus/current_changes.json \
             --out data/ops/unicom-focus/report.html \
-            --tag '★重点·联通'
+            --tag '其他·联通专项'
           STAMP=$(date -u +%Y%m%dT%H%M%S)
           if [ -f data/ops/unicom-focus/report.html ]; then
             cp data/ops/unicom-focus/report.html "data/ops/unicom-focus/report-$STAMP.html"
@@ -132,13 +132,13 @@ jobs:
         run: |
           python3 scripts/purge_cdn.py --op unicom-focus
 
-      - name: 推送重点变化到钉钉
+      - name: 推送变化到钉钉（其他路线）
         continue-on-error: true
         env:
           NOTIFY_CHANNELS: ${{ vars.NOTIFY_CHANNELS || 'dingtalk' }}
           WATCH_RULES: 'unicom:江西|吉林|贵州|山西'
-          DINGTALK_WEBHOOK_FOCUS: ${{ secrets.DINGTALK_WEBHOOK_FOCUS }}
-          DINGTALK_SECRET_FOCUS: ${{ secrets.DINGTALK_SECRET_FOCUS }}
+          DINGTALK_WEBHOOK_OTHER: ${{ secrets.DINGTALK_WEBHOOK_OTHER }}
+          DINGTALK_SECRET_OTHER: ${{ secrets.DINGTALK_SECRET_OTHER }}
           DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
           DINGTALK_SECRET: ${{ secrets.DINGTALK_SECRET }}
           FEISHU_WEBHOOK: ${{ secrets.FEISHU_WEBHOOK }}
@@ -164,5 +164,5 @@ jobs:
             --input data/ops/unicom-focus/current_changes.json \
             --report-url "$REPORT_URL" \
             --state data/ops/unicom-focus/.notify_state.json \
-            --bot focus \
-            --tag '★重点·联通'
+            --bot other \
+            --tag '其他·联通专项'

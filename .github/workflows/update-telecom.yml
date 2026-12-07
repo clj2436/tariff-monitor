@@ -142,7 +142,7 @@ jobs:
           echo "[报告] 报告页地址：$REPORT_URL"
           python3 scripts/notify_dingtalk.py \
             --force-rules 'telecom:*' \
-            --exclude-rules 'telecom:新疆|吉林|江西|贵州|四川|山西' \
+            --exclude-rules 'telecom:新疆|吉林' \
             --input data/ops/telecom/current_changes.json \
             --report-url "$REPORT_URL" \
             --state data/ops/telecom/.notify_state.json \

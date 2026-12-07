@@ -1,12 +1,18 @@
 name: 抓取电信重点省份资费
 
-# 重点专项：抓 新疆 / 吉林 / 江西 / 贵州 / 四川 / 山西 六省电信资费。
+# 重点专项：抓 新疆 / 吉林 两省电信资费（★重点路线）。
 # 独立目录 / 独立预算 / 独立 diff / 独立钉钉推送 / 独立提交，不受全量电信 workflow 的护栏影响。
-# 推送范围固定为这六省（重点源），全量电信 workflow 会排除这六省（其他源），两路不重复。
+# 推送范围固定为这两省（重点源），全量电信 workflow 会排除这两省（其他源），两路不重复。
+# 范围收缩时手动触发 rebuild=true 重建基线，避免旧省份（江西/贵州/四川/山西）被判下架刷屏。
 on:
   schedule:
     - cron: '35 0,4,8,12,16,20 * * *'   # 北京时间 00:35 起每 4 小时一次（00/04/08/12/16/20），与全量错峰 30 分钟
   workflow_dispatch:            # 手动触发
+    inputs:
+      rebuild:
+        description: '重建基线：跳过采样护栏与旧省份下架判定，补漏数据直接落盘、不记变化、不刷钉钉'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -38,13 +44,15 @@ jobs:
         env:
           TELECOM_WORKERS: ${{ vars.TELECOM_WORKERS || '4' }}
           GLOBAL_TIME_BUDGET_MIN: ${{ vars.FOCUS_TIME_BUDGET_MIN || '45' }}
-          BASELINE_PROVINCES: '新疆,吉林,江西,贵州,四川,山西'
+          BASELINE_PROVINCES: '新疆,吉林'
         run: |
+          REBUILD_FLAG=""
+          if [ "${{ inputs.rebuild }}" = "true" ]; then REBUILD_FLAG="--rebuild"; fi
           python3 scripts/build_data.py \
             --carriers telecom \
-            --sections xinjiang,jilin,jiangxi,guizhou,sichuan,shanxi \
+            --sections xinjiang,jilin \
             --out data/ops/telecom-focus \
-            --baseline-if-empty --baseline-provinces '新疆,吉林,江西,贵州,四川,山西'
+            --baseline-if-empty --baseline-provinces '新疆,吉林' $REBUILD_FLAG
 
       - name: 校验专项数据
         run: |
@@ -126,7 +134,7 @@ jobs:
         continue-on-error: true
         env:
           NOTIFY_CHANNELS: ${{ vars.NOTIFY_CHANNELS || 'dingtalk' }}
-          WATCH_RULES: 'telecom:新疆|吉林|江西|贵州|四川|山西'
+          WATCH_RULES: 'telecom:新疆|吉林'
           DINGTALK_WEBHOOK_FOCUS: ${{ secrets.DINGTALK_WEBHOOK_FOCUS }}
           DINGTALK_SECRET_FOCUS: ${{ secrets.DINGTALK_SECRET_FOCUS }}
           DINGTALK_WEBHOOK: ${{ secrets.DINGTALK_WEBHOOK }}
@@ -150,7 +158,7 @@ jobs:
           fi
           echo "[报告] 报告页地址：$REPORT_URL"
           python3 scripts/notify_dingtalk.py \
-            --force-rules 'telecom:新疆|吉林|江西|贵州|四川|山西' \
+            --force-rules 'telecom:新疆|吉林' \
             --input data/ops/telecom-focus/current_changes.json \
             --report-url "$REPORT_URL" \
             --state data/ops/telecom-focus/.notify_state.json \

@@ -203,7 +203,7 @@ jobs:
           echo "[报告] 报告页地址：$REPORT_URL"
           python3 scripts/notify_dingtalk.py \
             --force-rules 'mobile:*' \
-            --exclude-rules 'mobile:江西|山西|贵州|吉林|四川' \
+            --exclude-rules 'mobile:山西|江西|贵州' \
             --input data/ops/mobile/current_changes.json \
             --report-url "$REPORT_URL" \
             --state data/ops/mobile/.notify_state.json \

@@ -420,7 +420,7 @@ const PROVINCES=['全国','北京','天津','河北','山西','内蒙古','辽�
 const TYPES=['套餐','加装包','营销活动'];
 // 订阅规则：以仓库 data/watch_config.json 为准（启动时异步覆盖），localStorage 只作离线兜底。
 // 密码/Token 永不落盘。结构 {mobile:['江西'], telecom:['新疆'], ...}
-const DEFAULT_SUB_RULES={mobile:['江西','山西','贵州','吉林','四川'],telecom:['新疆','吉林','江西','贵州','四川','山西'],unicom:['四川','江西','吉林','贵州','山西'],gb:['江西','吉林','贵州','四川','山西']};
+const DEFAULT_SUB_RULES={mobile:['山西','江西','贵州'],telecom:['新疆','吉林'],unicom:['四川']};
 function loadSubRules(){
   try{
     const r=JSON.parse(localStorage.getItem('tariff_sub_rules')||'null');
@@ -1222,7 +1222,7 @@ function renderSubscribe(){
     '<div class="sub-wrap">'+
     '<div class="card sub-sec">'+
       '<h4>① 关注的运营商与省份</h4>'+
-      '<p class="sub-hint" style="color:var(--warn)">推送已分两路：<b>重点组合</b>（江西/吉林/贵州/四川/山西全省、新疆电信）由专项自动推送（标签「★重点」）；<b>其他省份</b>由全量自动推送（标签「其他·X」）。两路均固定，下面的省份勾选仅作范围记录，不再改变实际推送对象；<b>消息上限 / 站点地址在下方机器人参数中配置</b>。</p>'+
+      '<p class="sub-hint" style="color:var(--warn)">推送已分两路：<b>重点组合</b>（山西移动、江西移动、贵州移动、新疆电信、吉林电信、四川联通）由专项自动推送（标签「★重点」）；<b>其他组合</b>由全量与保留专项自动推送（标签「其他·X」）。两路均固定，下面的省份勾选仅作范围记录，不再改变实际推送对象；<b>消息上限 / 站点地址在下方机器人参数中配置</b>。</p>'+
       '<p class="sub-hint">勾选记录你关心的地区（新增 / 修改 / 下架）。可跨运营商、多选省份。</p>'+
       '<div class="sub-summary">当前关注：<b>'+subSummaryText()+'</b><br>共 '+subCount()+' 个关注项</div>'+
       opBlocks+
@@ -1334,7 +1334,7 @@ function renderAbout(){
     '<h3>数据来源</h3><p>真实数据以中国移动、中国联通、中国电信、中国广电官网公开资费专区为准。</p>'+
     '<h3>省份切换</h3><p>「省份资费」页可自助选择省份；变化历史同样按省份标注。默认江西。</p>'+
     '<h3>更新方式</h3><p>各运营商由独立 workflow 每日三次（北京时间 00:05 / 08:05 / 16:05）抓取；重点省份专项每 4 小时一次（00/04/08/12/16/20 点，00:25～00:55 错峰），四川联通专项 00:15 起每 4 小时。也可在 Actions 页手动触发。抓取后统一字段、按稳定业务编号做 diff（价格/流量变动记为「修改」而非新增+下架），结果 commit 回仓库。页面刷新即读最新数据。</p>'+
-    '<h3>重点保障</h3><p>江西、吉林、贵州、四川、山西全省（四家运营商），以及新疆电信为重点关注范围，各自独立专项抓取（不受全量超时影响）；四川联通另有独立专项。资费变化以「★重点」标签单独推送，其他省份以「其他·运营商」标签推送，两路互不重复。</p>'+
+    '<h3>重点保障</h3><p>重点范围为 6 个组合：<b>山西移动、江西移动、贵州移动、新疆电信、吉林电信、四川联通</b>，各自独立专项抓取（不受全量超时影响）。这 6 项的变化以「★重点」标签单独推送。原联通专项（江西/吉林/贵州/山西）与广电专项（江西/吉林/贵州/四川/山西）保留抓取与展示，但推送改走「其他」路线，标签「其他·X」，与全量源互斥、不重复推送。</p>'+
     '<h3>变动提醒</h3><p>在「订阅推送」页勾选关注的运营商与省份（可多选、跨运营商）；机器人配置在 ③ 输入密码点「读取配置」即可查看当前设置并直接修改、保存。GitHub PAT 与密码都只存在你部署的 Worker 服务端，页面不接触 PAT。推送分两路、各用一个钉钉群机器人：<b>★重点</b>写入 <code>DINGTALK_WEBHOOK_FOCUS</code>/<code>DINGTALK_SECRET_FOCUS</code>，<b>其他·X</b>写入 <code>DINGTALK_WEBHOOK_OTHER</code>/<code>DINGTALK_SECRET_OTHER</code>；也可只填通用 <code>DINGTALK_WEBHOOK</code>/<code>DINGTALK_SECRET</code> 让两路共用一群。命中新增、修改或下架时自动推送；遇钉钉限流会自动退避重试，相同变更不重复推送。</p>'+
     '<h3>数据口径</h3><p>以官网「适用地区」「适用范围」字段为准，仅供参考。分类维度为 <code>套餐 / 加装包 / 营销活动</code> × <code>个人 / 政企</code>。</p>'+
     '<h3>功能</h3><p>省份切换与搜索、六类筛选、按价格 / 最新排序、字段级检索、CSV 导出、收藏关注（保存在本机浏览器）、变化历史追踪、钉钉订阅推送配置、深色模式。</p>'+
@@ -1713,7 +1713,7 @@ function histKey(h){
 // 缓存改用 IndexedDB：全量数据约 130MB，localStorage 仅 5~10MB，根本写不进去，
 // 导致每次打开都要全量重下。IndexedDB 容量足、异步写不卡主线程；写入合并见 scheduleCache。
 const CACHE_DB='tariff_cache_db', CACHE_STORE='kv', CACHE_KEY='meta';
-const CACHE_VER=13;           // 结构或逻辑变更时递增，自动作废旧缓存（v13：首屏只等主源消除专项源闪现，后台立即并行预拉全部源）
+const CACHE_VER=15;           // 结构或逻辑变更时递增，自动作废旧缓存（v15：重点范围收缩为6组合；修复变化历史被单轮海量下架灌满）
 const CACHE_TTL=12*3600*1000; // 12 小时
 let _cacheDb=null;
 const OPS=['mobile','telecom','unicom','gb','unicom-sichuan','mobile-focus','telecom-focus','unicom-focus','gb-focus'];
@@ -1836,7 +1836,7 @@ function applyData(label){
   else{tag.style.background='#fef3c7';tag.style.color='#92400e';}
   const updOps=OPS.filter(op=>opState[op]&&opState[op].meta&&opState[op].meta.timestamp)
     .map(op=>opName(op)+' '+(opState[op].meta.date||'')).join(' · ');
-  $('notice').textContent='数据由 GitHub Actions 分运营商独立抓取生成（含江西/吉林/贵州/四川/山西/新疆重点专项）· '+updOps+' · 实际资费以运营商官网与营业厅公示为准。';
+  $('notice').textContent='数据由 GitHub Actions 分运营商独立抓取生成（重点：山西移动/江西移动/贵州移动/新疆电信/吉林电信/四川联通）· '+updOps+' · 实际资费以运营商官网与营业厅公示为准。';
   $('sync').textContent=(label&&label!=='真实数据'?'实时 · ':'更新于 ')+(meta.date||'--');
   render();
 }

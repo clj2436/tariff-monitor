@@ -437,6 +437,58 @@ def diff_rows(prev, cur):
     return changes
 
 
+def cap_history(prev_hist, changes, limit=150):
+    """把存量历史与本轮变化压到 limit 条，且保证三类变化都有代表。
+
+    旧实现 (prev_hist + changes)[-150:] 按时间顺序截取，而 diff_rows 的产出
+    顺序固定为「新增 → 修改 → 下架」。当某一轮出现海量下架（采样噪声常见），
+    末尾 150 条会全是下架，新增/修改被整批挤出窗口——网页「变化历史」页因此
+    只剩下架，按 kind 统计也严重失真（mobile 曾 150 条全下架、真实本轮却有
+    1454 条变化）。
+
+    新策略：
+    1. 先去掉与前一轮完全相同的记录（按业务身份+日期+类型+旧值指纹），避免
+       同一变化在多轮重复累积，把窗口挤爆；
+    2. 按日期倒序（新的在前）；
+    3. 每种 kind 先各保底 quota 条，再用剩余名额按时间补齐，保证任一时刻
+       历史里都能看到新增/修改/下架三类，而不再被单一类型刷屏。
+    """
+    def fp(h):
+        return (str(h.get("op") or ""), str(h.get("code") or ""),
+                str(h.get("province") or ""), str(h.get("name") or ""),
+                str(h.get("kind") or ""), str(h.get("date") or ""),
+                json.dumps(h.get("old") or "", ensure_ascii=False, sort_keys=True))
+
+    merged, seen = [], set()
+    for h in list(prev_hist or []) + list(changes or []):
+        k = fp(h)
+        if k in seen:
+            continue
+        seen.add(k)
+        merged.append(h)
+    # 新记录在前、旧记录在后；同日期内保持原有顺序
+    merged.sort(key=lambda h: str(h.get("date") or ""), reverse=True)
+
+    quota = max(1, limit // 6)          # 每类保底 25 条（limit=150）
+    picked, used = [], set()
+    for kind in ("新增", "修改", "下架"):
+        n = 0
+        for i, h in enumerate(merged):
+            if i in used or h.get("kind") != kind:
+                continue
+            picked.append((i, h)); used.add(i); n += 1
+            if n >= quota:
+                break
+    # 剩余名额按时间顺序补齐（跳过已选）
+    for i, h in enumerate(merged):
+        if len(picked) >= limit:
+            break
+        if i not in used:
+            picked.append((i, h)); used.add(i)
+    picked.sort(key=lambda x: x[0])     # 还原时间倒序
+    return [h for _, h in picked[:limit]]
+
+
 def guard_sampling_noise(prev_rows, fresh_rows):
     """按板块识别「接口随机子集采样」噪声，只屏蔽异常板块，不牺牲其他板块灵敏度。
 
@@ -608,7 +660,7 @@ def main():
                 print("[基线省份] %s：剔除 %d 条首轮新增（数据已落盘，不计变化；后续新增正常推送）"
                       % ("、".join(sorted(first_time)), before - len(changes)))
 
-    hist = (prev_hist + changes)[-150:]
+    hist = cap_history(prev_hist, changes)
 
     ops_present = sorted({d.get("op") for d in rows if d.get("op")})
     meta = {
