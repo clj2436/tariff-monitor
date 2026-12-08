@@ -559,7 +559,14 @@ function applyTheme(){document.body.classList.toggle('dark',state.dark);$('theme
 /* ---------- 导航 ---------- */
 const TABS=[['overview','数据总览'],['national','全国资费'],['province','省份资费'],['search','字段检索'],['history','变化历史'],['subscribe','订阅推送'],['about','关于本页']];
 function renderNav(){$('nav').innerHTML=TABS.map(([k,l])=>'<button class="nav-btn'+(state.tab===k?' on':'')+'" data-tab="'+k+'">'+l+'</button>').join('');
-  $('nav').querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{state.tab=b.dataset.tab;state.page=1;saveSel();renderNav();render();}));}
+  let _histPrevProv=null;
+  $('nav').querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
+    const to=b.dataset.tab, from=state.tab;
+    // 变化历史默认看全部省份：继承省份页筛选会让多数运营商的历史显得空白。
+    if(to==='history'&&from!=='history'){_histPrevProv=state.prov;state.prov='all';}
+    else if(from==='history'&&to!=='history'&&_histPrevProv){state.prov=_histPrevProv;_histPrevProv=null;}
+    state.tab=to;state.page=1;saveSel();renderNav();render();
+  }));}
 
 /* ---------- 数据查询 ---------- */
 function currentRows(){
@@ -1713,7 +1720,7 @@ function histKey(h){
 // 缓存改用 IndexedDB：全量数据约 130MB，localStorage 仅 5~10MB，根本写不进去，
 // 导致每次打开都要全量重下。IndexedDB 容量足、异步写不卡主线程；写入合并见 scheduleCache。
 const CACHE_DB='tariff_cache_db', CACHE_STORE='kv', CACHE_KEY='meta';
-const CACHE_VER=15;           // 结构或逻辑变更时递增，自动作废旧缓存（v15：重点范围收缩为6组合；修复变化历史被单轮海量下架灌满）
+const CACHE_VER=16;           // 结构或逻辑变更时递增，自动作废旧缓存（v16：变化历史默认全部省份，避免继承省份筛选显示空白）
 const CACHE_TTL=12*3600*1000; // 12 小时
 let _cacheDb=null;
 const OPS=['mobile','telecom','unicom','gb','unicom-sichuan','mobile-focus','telecom-focus','unicom-focus','gb-focus'];
