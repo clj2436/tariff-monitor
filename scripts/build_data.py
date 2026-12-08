@@ -662,11 +662,21 @@ def main():
 
     hist = cap_history(prev_hist, changes)
 
+    # 内容版本号 rev：仅当本轮有真实变化时才 +1，空跑（changes=0）保持不变。
+    # 前端缓存签名改用 count|rev，避免 workflow 定时空跑（时间戳更新但内容没变）
+    # 击穿缓存、整源重下几十 MB。
+    prev_meta = load_json(os.path.join(args.out, "latest.json")) or {}
+    try:
+        prev_rev = int(prev_meta.get("rev", 0) or 0)
+    except (TypeError, ValueError):
+        prev_rev = 0
+    rev = prev_rev + (1 if changes else 0)
+
     ops_present = sorted({d.get("op") for d in rows if d.get("op")})
     meta = {
         "timestamp": NOW, "date": TODAY, "count": len(rows),
         "by_op": {op: sum(1 for d in rows if d["op"] == op) for op in ops_present},
-        "by_province": {}, "changes": len(changes),
+        "by_province": {}, "changes": len(changes), "rev": rev,
     }
     for d in rows:
         k = d.get("province") or "全国"

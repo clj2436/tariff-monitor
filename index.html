@@ -1724,8 +1724,8 @@ function histKey(h){
 // 缓存改用 IndexedDB：全量数据约 130MB，localStorage 仅 5~10MB，根本写不进去，
 // 导致每次打开都要全量重下。IndexedDB 容量足、异步写不卡主线程；写入合并见 scheduleCache。
 const CACHE_DB='tariff_cache_db', CACHE_STORE='kv', CACHE_KEY='meta';
-const CACHE_VER=16;           // 结构或逻辑变更时递增，自动作废旧缓存（v16：变化历史默认全部省份，避免继承省份筛选显示空白）
-const CACHE_TTL=12*3600*1000; // 12 小时
+const CACHE_VER=17;           // 结构或逻辑变更时递增，自动作废旧缓存（v17：签名改内容版本号 rev + 停后台全量预拉 + 缓存有效期延长）
+const CACHE_TTL=7*24*3600*1000; // 7 天：新鲜度由签名 rev 保证，空跑不再击穿缓存，可放心延长
 let _cacheDb=null;
 const OPS=['mobile','telecom','unicom','gb','unicom-sichuan','mobile-focus','telecom-focus','unicom-focus','gb-focus'];
 const FOCUS_OPS=['unicom-sichuan','mobile-focus','telecom-focus','unicom-focus','gb-focus']; // 专项源：与全量源重复时专项优先
@@ -1757,7 +1757,16 @@ function fetchJSON(url,ms){
       .then(resolve).catch(reject).finally(()=>clearTimeout(timer));
   });
 }
-function opSig(meta){return String(meta&&meta.timestamp||'')+'|'+(meta&&meta.count||0);}
+// 签名用「内容版本号 rev」而非抓取时间戳：workflow 每 4~8 小时跑一次，空跑时
+// 内容没变，rev 由构建脚本保持不变，缓存不被击穿、不会整源重下几十 MB。
+// rev 只在有真实变化时才 +1，稳定且单调。
+// 兼容旧数据：latest.json 尚无 rev 字段时，回退到 count|date（每天最多重拉一次，
+// 待 workflow 重跑写入 rev 后自动切到稳定签名）。
+function opSig(meta){
+  if(!meta) return '';
+  if(meta.rev!==undefined&&meta.rev!==null) return 'r'+meta.rev;
+  return 'o'+(meta.count||0)+'|'+(meta.date||'');
+}
 function openCacheDB(){
   if(_cacheDb) return Promise.resolve(_cacheDb);
   return new Promise((resolve,reject)=>{
@@ -1914,7 +1923,7 @@ function startPolling(){
   if(opTimer) return;
   opTimer=setInterval(async()=>{
     try{
-      // 只探测已加载的源 + 当前运营商的源：未加载的源由 preloadRest 负责，避免轮询把全部 9 源都拉下来
+      // 只探测已加载的源 + 当前运营商的源；其他未加载的源按需拉取，避免轮询把全部 9 源都拉下来
       const watch=OPS.filter(op=>opState[op]||sourcesForOp(state.op).indexOf(op)>=0);
       const changed=await probeOps(false,watch);
       // 之前失败的源即使签名相同也重新拉一次，确保从旧快照中恢复（仅限 watch 内）
@@ -1955,18 +1964,15 @@ async function ensureSources(list,label){
 // 首屏与切换只需保证【主源】就绪。主源本身含全部资费，是完整列表；
 // 专项源是体积更小的补充/覆盖，交给后台静默补齐，避免它先到先渲染导致"先出现专项源"。
 function ensureOp(op,label){return ensureSources([op],label);}
-// 后台预加载其余全部源（主源优先、专项源随后）：不阻塞首屏，
-// 主源就绪后立即启动，用户切换运营商时数据早已到位，不会再触发重新拉取。
+// 后台只预拉【专项源】，不再预拉其他运营商的大主源。
+// 原实现把其余 8 个源全拉下来（合计约 241MB），持续抢占带宽和主线程，
+// 是"打开慢、切页卡"的主因。专项源体积很小（合计约 33MB），且承载重点省份
+// 的优先覆盖数据，必须保留预拉；其他运营商主源改为切换时按需拉取（见 1406 行）。
 async function preloadRest(){
-  const rest=OPS.filter(op=>!opState[op]);
-  if(!rest.length) return;
-  // 主源与专项源并行拉取，尽快补齐全部数据，缩短切换等待窗口。
-  await Promise.all([
-    ensureSources(rest.filter(op=>FOCUS_OPS.indexOf(op)<0),null),  // 其他运营商主源
-    ensureSources(rest.filter(op=>FOCUS_OPS.indexOf(op)>=0),null)  // 专项源
-  ]);
-  // 专项源的"优先覆盖"需要一次合并才生效。此时主源数据已完整，静默重渲染
-  // 应用覆盖即可，不会出现 0 条或"先出现专项源"的闪现。
+  const focus=FOCUS_OPS.filter(op=>!opState[op]);
+  if(!focus.length) return;
+  await ensureSources(focus,null);
+  // 专项源的"优先覆盖"需要一次合并才生效，静默重渲染应用覆盖。
   if(DATA.length){try{applyData(null);}catch(e){}}
 }
 async function loadData(){
