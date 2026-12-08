@@ -73,13 +73,13 @@ h1{font-size:19px;margin:0 0 3px;font-weight:700}
 <div class="foot">资费数据由自动任务定时抓取 · 实际资费以运营商官网为准</div>
 </div>
 <script>
-const ROWS=[{"kind":"修改","op":"中国电信","opColor":"#2f6fdb","province":"新疆","name":"全屋WiFi11元礼包（WiFi7）","code":"26XJ100799","price":"¥11","isZero":false,"date":"2026-12-08","summary":"其他说明 礼包包含WiFi6路由器1台，小翼管家安装调测服务。 → 礼包包含WiFi7路由器1台，小翼管家安装调测服务。","changes":[{"label":"其他说明","before":"礼包包含WiFi6路由器1台，小翼管家安装调测服务。","after":"礼包包含WiFi7路由器1台，小翼管家安装调测服务。"}],"full":{"base":[["方案编号","26XJ100799"],["资费类型","营销活动"],["归属","个人"],["资费标准","¥11/月"]],"resource":[],"rules":[["适用范围","新疆电信宽带用户"],["通用地区","新疆"],["销售渠道","线下渠道"],["上架日期","2026-09-30"],["下架日期","2029-12-31"],["有效期","36个月,到期自动续订"],["在网要求","36个月"],["退订方式","确保终端齐全、未损坏，线下退订或提供7天上门预约服务"],["违约责任","礼包有效期内，客户单方面原因提前解约时，应进行赔付。违约金参考公式：违约金 = 10元 x 客户未履约月份数，月付型智家业务设备所有权归电信公司所有。"]],"extra":[["其他说明","礼包包含WiFi7路由器1台，小翼管家安装调测服务。"]],"service":[{"lead":"","text":"有效期：36个月,到期自动续订；"},{"lead":"","text":"销售渠道：线下渠道；"},{"lead":"","text":"上架日期：2026-09-30；"},{"lead":"","text":"下架日期：2029-12-31；"},{"lead":"","text":"退订方式：确保终端齐全、未损坏，线下退订或提供7天上门预约服务；"},{"lead":"","text":"责任义务：礼包有效期内，客户单方面原因提前解约时，应进行赔付。违约金参考公式：违约金 = 10元 x 客户未履约月份数，月付型智家业务设备所有权归电信公司所有。；"},{"lead":"","text":"在网要求：36个月；"},{"lead":"","text":"其他说明：礼包包含WiFi7路由器1台，小翼管家安装调测服务。；"},{"lead":"","text":"适用范围：新疆电信宽带用户"}],"note_full":"","source":"中国电信官网","date":"2026-12-08"}}];
+const ROWS=[];
 const $=(s)=>document.querySelector(s);
 const esc=(s)=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let kind='',zeroOnly=false;
 function initSub(){
   const c={新增:0,修改:0,下架:0};ROWS.forEach(h=>c[h.kind]=(c[h.kind]||0)+1);
-  $('#sub').innerHTML='共 <b>'+ROWS.length+'</b> 条 · 新增 <b>'+c.新增+'</b> · 修改 <b>'+c.修改+'</b> · 下架 <b>'+c.下架+'</b> · 生成于 2026-12-08 17:47（北京时间）';
+  $('#sub').innerHTML='共 <b>'+ROWS.length+'</b> 条 · 新增 <b>'+c.新增+'</b> · 修改 <b>'+c.修改+'</b> · 下架 <b>'+c.下架+'</b> · 生成于 2026-12-08 21:53（北京时间）';
 }
 function pubTable(rows){return rows&&rows.length?'<table class="pub-table">'+rows.map(r=>'<tr><td class="k">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table>':'<div class="nodiff">无</div>';}
 function pubList(rows){return rows&&rows.length?'<ul class="pub-list">'+rows.map(r=>'<li><b>'+esc(r[0])+'：</b>'+esc(r[1])+'</li>').join('')+'</ul>':'<div class="nodiff">无</div>';}
