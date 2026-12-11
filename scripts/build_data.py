@@ -541,6 +541,59 @@ def guard_sampling_noise(prev_rows, fresh_rows):
     return final, noisy
 
 
+def stabilize_presence(prev_rows, fresh_rows, state, confirm_rounds=2):
+    """跨轮存在性稳定器：根治「反复上下架」推送。
+
+    背景（2026-12-11）：四家运营商的抓取都不是严格分页——联通虽有费用分段
+    扫描，但每轮受时间预算/接口抖动影响，覆盖度仍会波动（四川联通实测同日
+    六轮 count 在 2396~2742 之间横跳）。于是「本轮没抓到」常常只是采样漏抓，
+    而非真下架；下一轮抓到又被判「新增」，形成同一批资费反复上下架刷屏。
+
+    做法：维护每个稳定编号的「连续缺失轮数」。
+      - 本轮抓到 → 计数清零，用本轮新数据；
+      - 上轮有、本轮无 → 计数 +1：
+          · 未达阈值 → 保留上轮条目在快照里（不记下架、不推送），下次抓到时
+            与快照比对无差异，「新增」也一并消除；
+          · 达到阈值 → 认定真下架，移出快照，diff 正常记一次下架。
+    真下架只延迟 confirm_rounds 轮（默认 2 轮）确认，换来抖动零推送。
+    对新增完全不影响：本轮新抓到的条目照常当轮记新增、当轮推送。
+
+    返回 (稳定后的 rows, 新的 state)。state 落盘在 out/presence_state.json。
+    """
+    from collections import defaultdict
+
+    fresh_by, prev_by = defaultdict(list), defaultdict(list)
+    for d in fresh_rows:
+        fresh_by[stable_key(d)].append(d)
+    for d in prev_rows:
+        prev_by[stable_key(d)].append(d)
+
+    new_state, stable = {}, []
+    kept, dropped = 0, 0
+
+    # 上轮有、本轮无：累计缺失；未达阈值先保留旧条目（排在前面，让本轮新数据覆盖）
+    for k, lst in prev_by.items():
+        if k in fresh_by:
+            continue
+        miss = int(state.get(k, 0) or 0) + 1
+        new_state[k] = miss
+        if miss < confirm_rounds:
+            stable.extend(lst)
+            kept += 1
+        else:
+            dropped += 1
+
+    # 本轮抓到的：新数据排后面，去重时优先；缺失计数清零
+    for k, lst in fresh_by.items():
+        stable.extend(lst)
+        new_state[k] = 0
+
+    if kept or dropped:
+        print("[存在稳定器] 单轮缺失保留 %d 组；连续缺失≥%d轮确认下架 %d 组"
+              % (kept, confirm_rounds, dropped))
+    return stable, new_state
+
+
 def load_json(path):
     if not os.path.exists(path):
         return None
@@ -624,6 +677,20 @@ def main():
     prev_rows = load_json(os.path.join(args.out, "items.json")) or []
     prev_hist = load_json(os.path.join(args.out, "history.json")) or []
 
+    # 跨轮存在性稳定器：单轮抓不到只记一笔缺失、保留旧条目，连续 N 轮缺失
+    # 才确认下架。根治全量策略执行波动导致的「反复上下架」假推送。
+    # rebuild 时清空计数（重建基线），不做稳定化。
+    presence_path = os.path.join(args.out, "presence_state.json")
+    if args.rebuild:
+        presence_state = {}
+    else:
+        presence_state = load_json(presence_path) or {}
+        if prev_rows:
+            confirm_rounds = int(os.getenv("PRESENCE_CONFIRM_ROUNDS") or "2")
+            if confirm_rounds < 1:
+                confirm_rounds = 2
+            rows, presence_state = stabilize_presence(prev_rows, rows, presence_state, confirm_rounds)
+
     # 采样噪声护栏：逐板块判断本轮样本是否可信。噪声板块保留上轮快照，
     # 干净板块照常用本轮数据 —— 只牺牲异常板块，其余板块灵敏度完全不变。
     # 判据复用 pipeline 展示层的 NOISE_RATIO / NOISE_MIN_ABS，避免两层标准打架。
@@ -684,6 +751,8 @@ def main():
 
     save_json(os.path.join(args.out, "items.json"), rows)
     save_json(os.path.join(args.out, "history.json"), hist)
+    # 存在性计数落盘：下一轮据此判断「连续缺失」还是「单轮抖动」
+    save_json(presence_path, presence_state)
     # 本轮 diff 单独落盘：history.json 会累积，无法区分「这次新发生的变化」
     save_json(os.path.join(args.out, "current_changes.json"), changes)
     save_json(os.path.join(args.out, "latest.json"), meta)

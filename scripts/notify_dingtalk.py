@@ -247,6 +247,46 @@ try:
     _SEND_GAP = max(0.0, float(os.environ.get("DINGTALK_SEND_GAP", "1.0") or 1.0))
 except ValueError:
     _SEND_GAP = 1.0
+def _wait_report_url(url, timeout=150, interval=5):
+    """推送前等待报告页在源站/CDN 上真正可访问。
+
+    报告页用带时间戳的新文件名（report-<STAMP>.html），git push 后 GitHub
+    源站全球传播 + CF 首次回源需要几十秒；purge_cdn 只清固定文件名、清不到
+    时间戳快照。若 push 完立即发钉钉，用户马上点链接就是 404。这里在推送前
+    轮询探测直到 200 或超时，确保消息送达时链接已可打开。
+    探测失败不阻断推送（只是链接可能短暂 404），故任何异常都返回。
+    """
+    if not url:
+        return
+    deadline = time.time() + max(0, timeout)
+    attempt = 0
+    while time.time() < deadline:
+        attempt += 1
+        try:
+            req = urllib.request.Request(url, method="GET",
+                                         headers={"User-Agent": "tariff-report-probe/1.0",
+                                                  "Range": "bytes=0-0"})
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                code = resp.getcode()
+                if code == 200:
+                    print("[报告] 链接已就绪（探测 %d 次，%.0fs）" % (attempt, timeout - (deadline - time.time())))
+                    return
+                # 206 = Range 部分内容，同样说明文件已可访问
+                if code == 206:
+                    print("[报告] 链接已就绪（探测 %d 次，HTTP 206）" % attempt)
+                    return
+        except urllib.error.HTTPError as e:
+            if e.code not in (404, 403, 500, 502, 503, 504):
+                print("[报告] 探测遇到 HTTP %d，停止等待" % e.code)
+                return
+        except Exception:
+            pass
+        if attempt % 3 == 1:  # 每 3 次打印一次，避免刷日志
+            print("[报告] 等待链接生效 ...（第 %d 次探测）" % attempt)
+        time.sleep(interval)
+    print("[报告] 等待 %.0fs 后链接仍未就绪，仍继续推送" % timeout)
+
+
 _last_send_at = 0.0
 
 
@@ -786,6 +826,16 @@ def main():
             print("[报告] 已生成 %s（%d 条）→ %s" % (report_path, len(hit), report_url))
         except Exception as e:
             print("[报告] 生成失败（不影响推送）：%s" % e, file=sys.stderr)
+
+    # 报告页是刚 push 的新文件，等源站/CDN 传播完成再推送，避免用户点开 404。
+    # 超时可配 REPORT_WAIT_TIMEOUT（秒），设 0 关闭等待；dry-run 预览不等。
+    if report_url and not args.dry_run:
+        try:
+            wait_timeout = int(os.environ.get("REPORT_WAIT_TIMEOUT", "150"))
+        except (TypeError, ValueError):
+            wait_timeout = 150
+        if wait_timeout > 0:
+            _wait_report_url(report_url, timeout=wait_timeout)
 
     text = build_markdown(hit, rules, site_url, max_items, tag=args.tag, report_url=report_url)
 
