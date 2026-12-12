@@ -560,7 +560,7 @@ function renderNatTable(){
   let html='<div style="overflow:auto"><table><thead><tr><th>运营商</th><th style="text-align:right">累计轮次</th><th style="text-align:right">本轮变更</th><th style="text-align:right">窗口修改</th><th style="text-align:right">覆盖省份</th><th style="text-align:right">存量</th></tr></thead><tbody>';
   ops.forEach(op=>{
     const o=NAT[op];
-    html+=`<tr><td style="font-weight:700;color:${o.meta.color}">${o.meta.name}</td><td class="num"><b>${o.rev}</b></td><td class="num">${fmt(o.changes)}</td><td class="num">${o.mods}</td><td class="num">${o.provs.length}</td><td class="num">${fmt(o.count)}</td></tr>`;
+    html+=`<tr><td style="font-weight:700;color:${o.meta.color};white-space:nowrap">${o.meta.name}</td><td class="num"><b>${o.rev}</b></td><td class="num">${fmt(o.changes)}</td><td class="num">${o.mods}</td><td class="num">${o.provs.length}</td><td class="num">${fmt(o.count)}</td></tr>`;
   });
   html+='</tbody></table></div>';
   $('natTable').innerHTML=html;
