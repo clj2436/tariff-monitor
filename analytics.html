@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>资费变更分析 · 省份 × 运营商修改频率</title>
+<title>资费变更分析 · 全国运营商改勤对比</title>
 <style>
 :root{
   --bg:#f4f6fa; --card:#ffffff; --card2:#fafbfc; --text:#1f2937; --muted:#6b7280;
@@ -46,7 +46,6 @@ button{cursor:pointer}
 .hero p{margin:6px 0 0;font-size:12.5px;opacity:.9;position:relative;z-index:1}
 .hero .stamp{position:absolute;right:22px;bottom:18px;font-size:11.5px;opacity:.85;z-index:1}
 
-/* 筛选器：聚焦 省份×运营商 */
 .focus-panel{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px;margin-bottom:16px}
 .focus-panel .fp-title{font-size:13px;font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:8px}
 .focus-row{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
@@ -62,6 +61,7 @@ select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.14)}
 .kpi::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--accent,var(--blue))}
 .kpi-label{color:var(--muted);font-size:12px}
 .kpi-val{font-size:26px;font-weight:750;margin:6px 0 2px;line-height:1.1;letter-spacing:-.4px;font-variant-numeric:tabular-nums}
+.kpi-val.name{font-size:21px}
 .kpi-foot{color:var(--muted);font-size:11px}
 
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px;min-width:0}
@@ -97,11 +97,22 @@ svg text{font-family:inherit}
 .donut-legend div:last-child{border-bottom:0}
 .donut-legend b{font-variant-numeric:tabular-nums}
 
+/* 全国对比：堆叠构成条 */
+.stack-row{display:grid;grid-template-columns:78px 1fr;gap:10px;align-items:center;margin-bottom:11px;font-size:12px}
+.stack-track{display:flex;height:19px;border-radius:5px;overflow:hidden;background:var(--border2)}
+.stack-seg{height:100%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:700;min-width:0;transition:width .4s}
+/* 全国对比：热力表 */
+.heat-tbl{width:100%;border-collapse:collapse;font-size:11.5px}
+.heat-tbl th,.heat-tbl td{padding:6px 5px;text-align:center;border:1px solid var(--border2)}
+.heat-tbl th{font-size:10.5px;white-space:nowrap}
+.heat-tbl td{font-variant-numeric:tabular-nums;font-weight:600}
+
 table{width:100%;border-collapse:collapse;font-size:12px}
 th{text-align:left;font-size:11px;font-weight:600;color:var(--muted);padding:8px 10px;background:var(--card2);border-bottom:1px solid var(--border);white-space:nowrap}
 td{padding:8px 10px;border-bottom:1px solid var(--border2);vertical-align:middle}
 tbody tr:last-child td{border-bottom:0}
 tbody tr:hover{background:var(--card2)}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
 .code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--blue);font-size:11px}
 .kind-tag{padding:2px 7px;border-radius:5px;font-size:10.5px;font-weight:700;white-space:nowrap}
 .kind-tag.新增{background:rgba(15,157,110,.12);color:var(--add)}
@@ -125,7 +136,7 @@ tbody tr:hover{background:var(--card2)}
   <div class="topbar">
     <div class="brand">
       <div class="logo">📊</div>
-      <div><h1>资费变更分析</h1><div class="sub">聚焦省份 × 运营商的修改频率与趋势</div></div>
+      <div><h1>资费变更分析</h1><div class="sub">全国运营商改勤对比 · 省份聚焦</div></div>
     </div>
     <div class="tools">
       <button class="btn" id="themeBtn">🌙 深色</button>
@@ -134,14 +145,15 @@ tbody tr:hover{background:var(--card2)}
   </div>
 
   <div class="mainnav">
-    <button class="nav-btn on">变更分析</button>
+    <button class="nav-btn on" id="tabNation">全国运营商对比</button>
+    <button class="nav-btn" id="tabFocus">省份 × 运营商聚焦</button>
     <a class="nav-btn" href="index.html">数据一览</a>
     <a class="nav-btn" href="archive.html">永久档案 ↗</a>
   </div>
 
   <div class="hero">
-    <h2>这块区域的资费，最近改得有多勤？</h2>
-    <p>选定运营商与省份，看它的资费修改频率走势、哪些套餐被反复调整、以及每一次变更明细。</p>
+    <h2 id="heroTitle">哪家运营商改得最勤？</h2>
+    <p id="heroDesc">四大运营商全国口径横向对比：累计变更轮次、本轮变更量、变更构成与省份热力，谁在频繁调整资费一目了然。</p>
     <div class="stamp" id="stamp">更新于 —</div>
   </div>
 
@@ -158,90 +170,166 @@ tbody tr:hover{background:var(--card2)}
   </div>
 
   <div id="content" class="hidden">
-    <div class="focus-panel">
-      <h3 class="fp-title">🎯 分析范围</h3>
-      <div class="focus-row">
-        <div class="field">
-          <label for="opSel">运营商</label>
-          <select id="opSel"></select>
+
+    <!-- ============ 全国运营商对比 ============ -->
+    <div id="nationView">
+      <div class="focus-panel">
+        <h3 class="fp-title">🏆 改勤口径</h3>
+        <div class="focus-row">
+          <div class="field">
+            <label for="natMetric">主排序口径</label>
+            <select id="natMetric">
+              <option value="rev">累计有效变更轮次（推荐）</option>
+              <option value="changes">本轮变更数</option>
+              <option value="mods">窗口内修改次数</option>
+            </select>
+          </div>
+          <div class="focus-summary" id="natSummary"></div>
         </div>
-        <div class="field">
-          <label for="provSel">省份 / 地区</label>
-          <select id="provSel"></select>
+      </div>
+
+      <div class="kpi-grid" id="natKpis"></div>
+
+      <div class="grid g-2-1">
+        <div class="card">
+          <div class="card-head">
+            <div><h3 class="card-title">🏆 改勤排行</h3><div class="card-desc" id="rankDesc"></div></div>
+            <span class="pill" id="rankPill">—</span>
+          </div>
+          <div id="rankChart"></div>
         </div>
-        <div class="field">
-          <label for="daysSel">时间范围</label>
-          <select id="daysSel">
-            <option value="7">最近 7 天</option>
-            <option value="14" selected>最近 14 天</option>
-            <option value="30">最近 30 天</option>
-            <option value="0">全部历史</option>
-          </select>
+        <div class="card">
+          <div class="card-head">
+            <div><h3 class="card-title">📇 多口径对照</h3><div class="card-desc">四家运营商各维度真实数据</div></div>
+          </div>
+          <div id="natTable"></div>
         </div>
-        <div class="focus-summary" id="scopeHint"></div>
+      </div>
+
+      <div class="grid g-2-1">
+        <div class="card">
+          <div class="card-head">
+            <div><h3 class="card-title">📈 每日变更趋势对比</h3><div class="card-desc">四家叠加，看谁在持续改、谁在集中改</div></div>
+          </div>
+          <div id="natTrend"></div>
+          <div class="legend" id="natTrendLegend"></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div><h3 class="card-title">🧩 变更构成对比</h3><div class="card-desc">新增 / 修改 / 下架占比（窗口样本）</div></div>
+          </div>
+          <div id="natKind"></div>
+        </div>
+      </div>
+
+      <div class="grid g-2-1">
+        <div class="card">
+          <div class="card-head">
+            <div><h3 class="card-title">🗺️ 省份 × 运营商变更热力</h3><div class="card-desc">变更记录最多的省份 Top 12</div></div>
+          </div>
+          <div id="natHeat"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3 class="card-title">🔁 反复修改 TOP</h3><div class="card-desc">全国范围被反复调整的资费</div></div></div>
+          <div id="natRepeat"></div>
+        </div>
+      </div>
+
+      <div class="note" id="natNote">
+        <b>口径说明：</b>全国对比只取四大运营商的「全国全量」抓取源，不含重点省份专项源，避免同一资费被重复统计。<br>
+        <b>主口径「累计有效变更轮次」(rev)：</b>每轮抓取只有真实发生变化才 +1，空跑不计数，且不受历史窗口 150 条截断影响，是衡量「改得勤」最稳定的指标。<br>
+        <b>辅助口径：</b>「本轮变更数」是最近一次快照（可能为 0）；「窗口修改 / 构成」基于每源最近约 150 条历史，且新增/修改/下架做过保底均衡，占比与次数仅作结构参考，不等于真实改勤排名。<br>
+        <b>趋势 / 热力：</b>按变更记录的日期与省份聚合；改得越勤的运营商，150 条窗口覆盖的天数越短，折线起点差异反映窗口覆盖而非「谁先开始改」。所有数字均为真实抓取，无示例值。
       </div>
     </div>
 
-    <div class="kpi-grid" id="kpis"></div>
+    <!-- ============ 省份 × 运营商聚焦 ============ -->
+    <div id="focusView" class="hidden">
+      <div class="focus-panel">
+        <h3 class="fp-title">🎯 分析范围</h3>
+        <div class="focus-row">
+          <div class="field">
+            <label for="opSel">运营商</label>
+            <select id="opSel"></select>
+          </div>
+          <div class="field">
+            <label for="provSel">省份 / 地区</label>
+            <select id="provSel"></select>
+          </div>
+          <div class="field">
+            <label for="daysSel">时间范围</label>
+            <select id="daysSel">
+              <option value="7">最近 7 天</option>
+              <option value="14" selected>最近 14 天</option>
+              <option value="30">最近 30 天</option>
+              <option value="0">全部历史</option>
+            </select>
+          </div>
+          <div class="focus-summary" id="scopeHint"></div>
+        </div>
+      </div>
 
-    <div class="grid g-2-1">
-      <div class="card">
-        <div class="card-head">
-          <div><h3 class="card-title">📈 修改频率趋势</h3><div class="card-desc">每日修改次数折线 + 3 日均线，看修改节奏在加快还是放缓</div></div>
-          <span class="pill" id="trendPill">—</span>
-        </div>
-        <div id="trendChart"></div>
-        <div class="legend">
-          <span><i style="background:var(--mod)"></i>每日修改</span>
-          <span><i style="background:var(--blue)"></i>3日均线</span>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-head">
-          <div><h3 class="card-title">🍩 变更构成</h3><div class="card-desc">修改 / 新增 / 下架占比</div></div>
-        </div>
-        <div id="kindChart"></div>
-      </div>
-    </div>
+      <div class="kpi-grid" id="kpis"></div>
 
-    <div class="grid g-3">
-      <div class="card">
-        <div class="card-head"><div><h3 class="card-title">📶 三类变更对比</h3><div class="card-desc">按日新增 / 修改 / 下架次数</div></div></div>
-        <div id="compareChart"></div>
-        <div class="legend">
-          <span><i style="background:var(--add)"></i>新增</span>
-          <span><i style="background:var(--mod)"></i>修改</span>
-          <span><i style="background:var(--off)"></i>下架</span>
+      <div class="grid g-2-1">
+        <div class="card">
+          <div class="card-head">
+            <div><h3 class="card-title">📈 修改频率趋势</h3><div class="card-desc">每日修改次数折线 + 3 日均线，看修改节奏在加快还是放缓</div></div>
+            <span class="pill" id="trendPill">—</span>
+          </div>
+          <div id="trendChart"></div>
+          <div class="legend">
+            <span><i style="background:var(--mod)"></i>每日修改</span>
+            <span><i style="background:var(--blue)"></i>3日均线</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <div><h3 class="card-title">🍩 变更构成</h3><div class="card-desc">修改 / 新增 / 下架占比</div></div>
+          </div>
+          <div id="kindChart"></div>
         </div>
       </div>
-      <div class="card">
-        <div class="card-head"><div><h3 class="card-title">🔁 反复修改的资费</h3><div class="card-desc">同一编号被修改次数 TOP 8</div></div></div>
-        <div id="repeatChart"></div>
-      </div>
-      <div class="card">
-        <div class="card-head"><div><h3 class="card-title">🗓️ 修改活跃日</h3><div class="card-desc">哪几天修改最集中</div></div></div>
-        <div id="activeDayChart"></div>
-      </div>
-    </div>
 
-    <div class="grid g-1">
-      <div class="card">
-        <div class="card-head">
-          <div><h3 class="card-title">📋 变更明细</h3><div class="card-desc">该范围近期逐条变更记录，最新在前</div></div>
-          <span class="pill" id="detailPill">— 条</span>
+      <div class="grid g-3">
+        <div class="card">
+          <div class="card-head"><div><h3 class="card-title">📶 三类变更对比</h3><div class="card-desc">按日新增 / 修改 / 下架次数</div></div></div>
+          <div id="compareChart"></div>
+          <div class="legend">
+            <span><i style="background:var(--add)"></i>新增</span>
+            <span><i style="background:var(--mod)"></i>修改</span>
+            <span><i style="background:var(--off)"></i>下架</span>
+          </div>
         </div>
-        <div class="tbl-wrap">
-          <table>
-            <thead><tr><th>日期</th><th>类型</th><th>资费名称</th><th>编号</th><th>月费</th><th>用户类型</th></tr></thead>
-            <tbody id="detailBody"></tbody>
-          </table>
+        <div class="card">
+          <div class="card-head"><div><h3 class="card-title">🔁 反复修改的资费</h3><div class="card-desc">同一编号被修改次数 TOP 8</div></div></div>
+          <div id="repeatChart"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h3 class="card-title">🗓️ 修改活跃日</h3><div class="card-desc">哪几天修改最集中</div></div></div>
+          <div id="activeDayChart"></div>
         </div>
       </div>
-    </div>
 
-    <div class="note">
-      <b>数据口径：</b>合并 9 个数据源的变更记录，按「运营商+省份+编号+日期+类型」去重（全量源与专项源重叠时以全量源为准），避免同一变更被重复统计。<br>
-      <b>说明：</b>"修改频率"按天统计修改次数，均线为 3 日移动平均；变更历史为最近一批记录（每源约 150 条），时间范围受实际记录跨度限制。此前少量反复增删的噪声记录可能仍在历史中，新抓取会逐步用稳定判定替换。所有数字均为真实抓取数据，无示例值。
+      <div class="grid g-1">
+        <div class="card">
+          <div class="card-head">
+            <div><h3 class="card-title">📋 变更明细</h3><div class="card-desc">该范围近期逐条变更记录，最新在前</div></div>
+            <span class="pill" id="detailPill">— 条</span>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>日期</th><th>类型</th><th>资费名称</th><th>编号</th><th>月费</th><th>用户类型</th></tr></thead>
+              <tbody id="detailBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="note">
+        <b>数据口径：</b>合并 9 个数据源的变更记录，按「运营商+省份+编号+日期+类型」去重（全量源与专项源重叠时以全量源为准），避免同一变更被重复统计。<br>
+        <b>说明：</b>"修改频率"按天统计修改次数，均线为 3 日移动平均；变更历史为最近一批记录（每源约 150 条），时间范围受实际记录跨度限制。此前少量反复增删的噪声记录可能仍在历史中，新抓取会逐步用稳定判定替换。所有数字均为真实抓取数据，无示例值。
+      </div>
     </div>
   </div>
 </div>
@@ -255,6 +343,7 @@ const OPS_META = {
   telecom:{name:'中国电信',color:'#2f6fdb'},
   gb:{name:'中国广电',color:'#7c3aed'}
 };
+const FULL_SOURCES = ['mobile','telecom','unicom','gb']; // 全国全量源：四家口径一致、公平可比
 const ALL_OP_SOURCES = ['mobile','telecom','unicom','gb','mobile-focus','telecom-focus','unicom-focus','unicom-sichuan','gb-focus'];
 const KIND_HEX = {新增:'#0f9d6e', 修改:'#e0a020', 下架:'#e11d2a'};
 const KIND_VAR = {新增:'var(--add)', 修改:'var(--mod)', 下架:'var(--off)'};
@@ -339,8 +428,10 @@ function hbarChart(el, rows, colorOf){
 }
 
 /* ---------- 数据层 ---------- */
-let RAW=[]; // 去重后的全部变更记录 [{op,province,code,date,kind,name,price,owner,...}]
-let META=[]; // 各源 latest
+let RAW=[];   // 9 源去重后的全部变更记录（省份聚焦用）
+let META=[];  // 各源 latest
+let NAT={};   // 四大全量源聚合（全国对比用）
+let VIEW='nation';
 
 function dedupAndNormalize(results){
   // 全量源优先：排序让全量源排前，去重时先命中
@@ -356,6 +447,43 @@ function dedupAndNormalize(results){
   }));
   return out;
 }
+
+// 全国对比：只用四大全量源，按运营商聚合出各维度指标
+function buildNation(results){
+  const out={};
+  FULL_SOURCES.forEach(src=>{
+    const r=results.find(x=>x.op===src)||{latest:{},hist:[]};
+    const latest=r.latest||{}, hist=Array.isArray(r.hist)?r.hist:[];
+    // 同源内去重（身份+日期+类型）
+    const seen=new Set(), rows=[];
+    hist.forEach(h=>{
+      const key=[h.op||src,h.province||'未知',h.code||'',h.date||'',h.kind||''].join('|');
+      if(seen.has(key))return;
+      seen.add(key);
+      rows.push({op:src,province:h.province||'未知',code:h.code||'',date:h.date||'',kind:h.kind||'',name:h.name||'',price:h.price});
+    });
+    const by={}; rows.forEach(x=>{if(x.date)by[x.date]=(by[x.date]||0)+1;});
+    const dates=Object.keys(by).sort();
+    const kinds={新增:0,修改:0,下架:0};
+    const provCount={};
+    rows.forEach(x=>{
+      if(KIND_HEX[x.kind]!==undefined)kinds[x.kind]++;
+      if(x.province&&x.province!=='未知')provCount[x.province]=(provCount[x.province]||0)+1;
+    });
+    out[src]={
+      src, meta:OPS_META[src],
+      rev:Number(latest.rev||0),
+      changes:Number(latest.changes||0),
+      count:Number(latest.count||0),
+      timestamp:latest.timestamp||'',
+      rows, dates, daily:dates.map(d=>by[d]), kinds, provCount,
+      provs:Object.keys(provCount),
+      mods:kinds['修改']
+    };
+  });
+  return out;
+}
+
 function availableOps(){
   const s=new Set(RAW.map(r=>r.op).filter(o=>OPS_META[o]));
   return Object.keys(OPS_META).filter(o=>s.has(o));
@@ -396,7 +524,105 @@ function movingAvg(arr,win){
   });
 }
 
-/* ---------- 渲染 ---------- */
+/* ---------- 全国对比：渲染 ---------- */
+const METRIC_META={
+  rev:{unit:'轮',desc:'按累计有效变更轮次：只有真实变化才计数，空跑不计，最稳定（推荐）'},
+  changes:{unit:'条',desc:'按本轮抓取到的变更数：最近一次快照，波动较大'},
+  mods:{unit:'次',desc:'按历史窗口内「修改」次数：约150条样本且做过均衡，仅供参考'}
+};
+function renderNatKpis(){
+  const ops=Object.keys(NAT);
+  const byRev=ops.slice().sort((a,b)=>NAT[b].rev-NAT[a].rev)[0];
+  const totalRev=ops.reduce((s,op)=>s+NAT[op].rev,0);
+  const totalChg=ops.reduce((s,op)=>s+NAT[op].changes,0);
+  const totalStock=ops.reduce((s,op)=>s+NAT[op].count,0);
+  const cards=[
+    {label:'改得最勤',val:NAT[byRev].meta.name,cls:'name',foot:'累计 '+NAT[byRev].rev+' 轮有效变更',accent:NAT[byRev].meta.color},
+    {label:'累计变更轮次',val:fmt(totalRev),foot:'四家合计',accent:'var(--mod)'},
+    {label:'本轮变更总数',val:fmt(totalChg),foot:'最近一次抓取',accent:'var(--up)'},
+    {label:'全国存量资费',val:fmt(totalStock),foot:'四家在架套餐合计',accent:'var(--blue)'}
+  ];
+  $('natKpis').innerHTML=cards.map(c=>`<div class="kpi" style="--accent:${c.accent}"><div class="kpi-label">${c.label}</div><div class="kpi-val ${c.cls||''}">${c.val}</div><div class="kpi-foot">${c.foot}</div></div>`).join('');
+}
+function natVal(op){
+  const m=$('natMetric').value||'rev';
+  return m==='rev'?NAT[op].rev:m==='changes'?NAT[op].changes:NAT[op].mods;
+}
+function renderNatRank(){
+  const m=$('natMetric').value||'rev', meta=METRIC_META[m]||METRIC_META.rev;
+  const ops=Object.keys(NAT).sort((a,b)=>natVal(b)-natVal(a));
+  $('rankDesc').textContent=meta.desc;
+  $('rankPill').textContent='单位：'+meta.unit;
+  hbarChart($('rankChart'),ops.map(op=>({name:NAT[op].meta.name,value:natVal(op),color:NAT[op].meta.color})),r=>r.color);
+}
+function renderNatTable(){
+  const ops=Object.keys(NAT);
+  let html='<div style="overflow:auto"><table><thead><tr><th>运营商</th><th style="text-align:right">累计轮次</th><th style="text-align:right">本轮变更</th><th style="text-align:right">窗口修改</th><th style="text-align:right">覆盖省份</th><th style="text-align:right">存量</th></tr></thead><tbody>';
+  ops.forEach(op=>{
+    const o=NAT[op];
+    html+=`<tr><td style="font-weight:700;color:${o.meta.color}">${o.meta.name}</td><td class="num"><b>${o.rev}</b></td><td class="num">${fmt(o.changes)}</td><td class="num">${o.mods}</td><td class="num">${o.provs.length}</td><td class="num">${fmt(o.count)}</td></tr>`;
+  });
+  html+='</tbody></table></div>';
+  $('natTable').innerHTML=html;
+}
+function renderNatTrend(){
+  const ops=Object.keys(NAT);
+  const allDates=[...new Set(ops.flatMap(op=>NAT[op].dates))].sort();
+  if(!allDates.length){$('natTrend').innerHTML='<div class="state" style="padding:24px">暂无数据</div>';$('natTrendLegend').innerHTML='';return;}
+  const series=ops.map(op=>{
+    const o=NAT[op], map={};
+    o.dates.forEach((d,i)=>map[d]=o.daily[i]);
+    return {name:o.meta.name,color:o.meta.color,data:allDates.map(d=>map[d]||0),dots:allDates.length<=12};
+  });
+  lineChart($('natTrend'),series,allDates);
+  $('natTrendLegend').innerHTML=ops.map(op=>`<span><i style="background:${NAT[op].meta.color}"></i>${NAT[op].meta.name}</span>`).join('');
+}
+function renderNatKind(){
+  const ops=Object.keys(NAT);
+  $('natKind').innerHTML=ops.map(op=>{
+    const o=NAT[op], k=o.kinds, total=k.新增+k.修改+k.下架||1;
+    const seg=(name,color)=>`<div class="stack-seg" style="width:${(k[name]/total*100).toFixed(1)}%;background:${color}" title="${name} ${k[name]} 条">${k[name]/total>0.16?k[name]:''}</div>`;
+    return `<div class="stack-row"><div class="hbar-name" style="color:${o.meta.color};font-weight:700">${o.meta.name}</div><div class="stack-track">${seg('新增',KIND_HEX.新增)}${seg('修改',KIND_HEX.修改)}${seg('下架',KIND_HEX.下架)}</div></div>`;
+  }).join('')+`<div class="legend"><span><i style="background:var(--add)"></i>新增</span><span><i style="background:var(--mod)"></i>修改</span><span><i style="background:var(--off)"></i>下架</span></div>`;
+}
+function renderNatHeat(){
+  const ops=Object.keys(NAT);
+  const provSet=new Set(); ops.forEach(op=>NAT[op].provs.forEach(p=>provSet.add(p)));
+  const provs=[...provSet];
+  const totals={}; provs.forEach(p=>totals[p]=ops.reduce((s,op)=>s+(NAT[op].provCount[p]||0),0));
+  const top=provs.sort((a,b)=>totals[b]-totals[a]).slice(0,12);
+  if(!top.length){$('natHeat').innerHTML='<div class="state" style="padding:24px">暂无数据</div>';return;}
+  const max=Math.max(1,...top.map(p=>totals[p]));
+  let html='<div style="overflow:auto"><table class="heat-tbl"><thead><tr><th>省份</th>'+ops.map(op=>`<th style="color:${NAT[op].meta.color}">${NAT[op].meta.name.replace('中国','')}</th>`).join('')+'<th>合计</th></tr></thead><tbody>';
+  top.forEach(p=>{
+    html+=`<tr><td style="text-align:left;font-weight:600">${esc(p)}</td>`;
+    ops.forEach(op=>{
+      const v=NAT[op].provCount[p]||0;
+      const a=v?0.12+0.78*v/max:0;
+      html+=`<td style="background:rgba(37,99,235,${a.toFixed(2)});color:${v>max*0.5?'#fff':'var(--text)'}">${v||'·'}</td>`;
+    });
+    html+=`<td style="font-weight:700">${totals[p]}</td></tr>`;
+  });
+  html+='</tbody></table></div>';
+  $('natHeat').innerHTML=html;
+}
+function renderNatRepeat(){
+  const mc={};
+  Object.keys(NAT).forEach(op=>NAT[op].rows.filter(r=>r.kind==='修改').forEach(r=>{
+    const key=op+'|'+(r.code||r.name);
+    if(!mc[key])mc[key]={name:r.name,code:r.code,color:NAT[op].meta.color,n:0};
+    mc[key].n++;
+  }));
+  const top=Object.values(mc).sort((a,b)=>b.n-a.n).slice(0,8).map(x=>({name:(x.name+' '+(x.code||'')).slice(0,24),value:x.n,color:x.color}));
+  hbarChart($('natRepeat'),top,r=>r.color);
+}
+function renderNation(){
+  let ts=''; FULL_SOURCES.forEach(op=>{const t=NAT[op]&&NAT[op].timestamp;if(t&&t>ts)ts=t;});
+  $('natSummary').innerHTML=`<b style="color:var(--text)">四大运营商 · 全国全量口径</b><br>数据更新 ${ts?esc(ts):'—'}`;
+  renderNatKpis(); renderNatRank(); renderNatTable(); renderNatTrend(); renderNatKind(); renderNatHeat(); renderNatRepeat();
+}
+
+/* ---------- 省份聚焦：渲染 ---------- */
 function renderKpis(rows){
   const mods=rows.filter(r=>r.kind==='修改').length;
   const codes=new Set(rows.filter(r=>r.kind==='修改').map(r=>r.code).filter(Boolean));
@@ -413,7 +639,6 @@ function renderKpis(rows){
 }
 function renderCharts(rows){
   const s=dailySeries(rows);
-  // 主趋势：修改 + 3日均线
   const series=[
     {name:'每日修改',color:KIND_VAR.修改,data:s.mod,width:2.2,opacity:.85},
     {name:'3日均线',color:'var(--blue)',data:movingAvg(s.mod,3),width:2.8}
@@ -421,14 +646,11 @@ function renderCharts(rows){
   lineChart($('trendChart'),series,s.dates);
   $('trendPill').textContent=s.dates.length+' 天';
 
-  // 变更构成
   const kinds=['修改','新增','下架'].map(k=>({name:k,value:rows.filter(r=>r.kind===k).length,color:KIND_HEX[k]}));
   donutChart($('kindChart'),kinds,'次变更',fmt(rows.length));
 
-  // 三类按日对比
   lineChart($('compareChart'),['新增','修改','下架'].map(k=>({name:k,color:KIND_HEX[k],data:s.dates.map((d,i)=>k==='新增'?s.add[i]:k==='修改'?s.mod[i]:s.off[i])})),s.dates);
 
-  // 反复修改 TOP
   const mc={};
   rows.filter(r=>r.kind==='修改').forEach(r=>{
     const k=r.code||r.name; if(!k)return;
@@ -438,11 +660,9 @@ function renderCharts(rows){
   const top=Object.values(mc).sort((a,b)=>b.n-a.n).slice(0,8).map(x=>({name:(x.name+' ('+x.code+')').slice(0,26),value:x.n}));
   hbarChart($('repeatChart'),top,()=>KIND_VAR.修改);
 
-  // 修改活跃日
   const byDate=s.dates.map((d,i)=>({name:d.slice(5),value:s.mod[i]})).filter(x=>x.value>0).sort((a,b)=>b.value-a.value).slice(0,6);
   hbarChart($('activeDayChart'),byDate,()=>'var(--blue)');
 
-  // 明细表
   const sorted=[...rows].sort((a,b)=> (b.date||'').localeCompare(a.date||''));
   const shown=sorted.slice(0,60);
   $('detailPill').textContent=fmt(sorted.length)+' 条';
@@ -466,7 +686,6 @@ function renderScope(){
 function initSelectors(){
   const ops=availableOps();
   $('opSel').innerHTML=ops.map(o=>`<option value="${o}">${OPS_META[o].name}</option>`).join('');
-  // 默认选有"修改"记录最多的运营商
   const modCount=o=>RAW.filter(r=>r.op===o&&r.kind==='修改').length;
   const best=ops.slice().sort((a,b)=>modCount(b)-modCount(a))[0];
   if(best)$('opSel').value=best;
@@ -476,7 +695,6 @@ function fillProvinces(){
   const op=$('opSel').value;
   const provs=availableProvinces(op);
   $('provSel').innerHTML='<option value="__all__">全部省份</option>'+provs.map(p=>`<option value="${esc(p)}">${esc(p)}</option>`).join('');
-  // 默认选该运营商修改记录最多的省份
   const cnt=p=>RAW.filter(r=>r.op===op&&r.province===p&&r.kind==='修改').length;
   const best=provs.slice().sort((a,b)=>cnt(b)-cnt(a))[0];
   $('provSel').value=best||'__all__';
@@ -484,6 +702,20 @@ function fillProvinces(){
 function renderAll(){
   const rows=scopeRows();
   renderScope(); renderKpis(rows); renderCharts(rows);
+}
+
+/* ---------- 视图切换 ---------- */
+function switchView(v){
+  VIEW=v;
+  $('tabNation').classList.toggle('on',v==='nation');
+  $('tabFocus').classList.toggle('on',v==='focus');
+  $('nationView').classList.toggle('hidden',v!=='nation');
+  $('focusView').classList.toggle('hidden',v!=='focus');
+  $('heroTitle').textContent=v==='nation'?'哪家运营商改得最勤？':'这块区域的资费，最近改得有多勤？';
+  $('heroDesc').textContent=v==='nation'
+    ?'四大运营商全国口径横向对比：累计变更轮次、本轮变更量、变更构成与省份热力，谁在频繁调整资费一目了然。'
+    :'选定运营商与省份，看它的资费修改频率走势、哪些套餐被反复调整、以及每一次变更明细。';
+  if(v==='nation')renderNation(); else renderAll();
 }
 
 /* ---------- 启动 ---------- */
@@ -498,12 +730,14 @@ async function load(){
     }));
     META=results.map(r=>r.latest);
     RAW=dedupAndNormalize(results);
+    NAT=buildNation(results);
     if(!RAW.length) throw new Error('没有读取到任何变更记录');
     let ts=''; META.forEach(m=>{const t=m&&m.timestamp;if(t&&t>ts)ts=t;});
     $('stamp').textContent=ts?('更新于 '+ts):'';
     $('loading').classList.add('hidden');
     $('content').classList.remove('hidden');
     initSelectors();
+    renderNation();
     renderAll();
   }catch(e){
     $('loading').classList.add('hidden');
@@ -522,8 +756,11 @@ $('themeBtn').addEventListener('click',()=>{
   const dark=localStorage.getItem('tariff_dark')==='1';
   localStorage.setItem('tariff_dark',dark?'0':'1');
   applyTheme();
-  if(!$('content').classList.contains('hidden')) renderAll();
+  if(!$('content').classList.contains('hidden')){ if(VIEW==='nation')renderNation(); else renderAll(); }
 });
+$('tabNation').addEventListener('click',()=>switchView('nation'));
+$('tabFocus').addEventListener('click',()=>switchView('focus'));
+$('natMetric').addEventListener('change',renderNatRank);
 $('opSel').addEventListener('change',()=>{fillProvinces();renderAll();});
 $('provSel').addEventListener('change',renderAll);
 $('daysSel').addEventListener('change',renderAll);
