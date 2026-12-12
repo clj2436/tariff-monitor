@@ -561,6 +561,7 @@ function applyTheme(){document.body.classList.toggle('dark',state.dark);$('theme
 /* ---------- 导航 ---------- */
 const TABS=[['overview','数据总览'],['national','全国资费'],['province','省份资费'],['search','字段检索'],['history','变化历史'],['subscribe','订阅推送'],['about','关于本页']];
 function renderNav(){$('nav').innerHTML=TABS.map(([k,l])=>'<button class="nav-btn'+(state.tab===k?' on':'')+'" data-tab="'+k+'">'+l+'</button>').join('')+
+  '<a class="nav-btn" href="analytics.html" title="资费趋势、分布与结构分析">数据分析</a>'+
   '<a class="nav-btn nav-ext" href="archive.html" title="已下架资费的永久加密档案（需密码）">永久档案 ↗</a>';
   let _histPrevProv=null;
   $('nav').querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
