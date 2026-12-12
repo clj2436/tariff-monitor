@@ -514,6 +514,11 @@ async function doUnlock(){
     await loadAll();
     $('#appLock').style.display='none';$('#appMain').style.display='';
     try{sessionStorage.setItem('ar_pwd',pwd)}catch(e){}
+    // 支持从分析页带 ?kw= 跳转：解锁后自动填入搜索词
+    try{
+      const kw=new URLSearchParams(location.search).get('kw');
+      if(kw){$('#fKw').value=kw;state.kw=kw;refresh();}
+    }catch(e){}
   }catch(e){
     $('#lockErr').textContent=(e&&e.message==='密码错误')?'密码错误，请重试':('解密失败：'+(e&&e.message||e));
   }finally{$('#unlockBtn').disabled=false;$('#unlockBtn').textContent='解锁档案'}

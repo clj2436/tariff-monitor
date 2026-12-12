@@ -107,6 +107,43 @@ svg text{font-family:inherit}
 .heat-tbl th{font-size:10.5px;white-space:nowrap}
 .heat-tbl td{font-variant-numeric:tabular-nums;font-weight:600}
 
+/* 反复改动资费：卡片 + 改动详情 */
+.rp-filter{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rp-card{background:var(--card);border:1px solid var(--border);border-radius:11px;margin-bottom:11px;overflow:hidden;box-shadow:var(--shadow)}
+.rp-card-head{display:flex;align-items:flex-start;gap:12px;padding:13px 15px;cursor:pointer;transition:.15s}
+.rp-card-head:hover{background:var(--card2)}
+.rp-rank{width:30px;height:30px;border-radius:8px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.rp-main{flex:1;min-width:0}
+.rp-name{font-size:13.5px;font-weight:700;line-height:1.35;word-break:break-all}
+.rp-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;font-size:11px;color:var(--muted);align-items:center}
+.rp-op{padding:2px 7px;border-radius:5px;font-weight:700;font-size:10.5px;color:#fff}
+.rp-tag{background:var(--card2);border:1px solid var(--border);padding:1px 6px;border-radius:5px}
+.rp-count{background:rgba(225,29,42,.1);color:var(--off);padding:2px 8px;border-radius:6px;font-weight:700;font-size:11px;white-space:nowrap}
+.rp-caret{color:var(--muted);font-size:13px;flex:none;transition:transform .2s;margin-top:6px}
+.rp-card.open .rp-caret{transform:rotate(90deg)}
+.rp-summary{display:flex;gap:16px;flex-wrap:wrap;padding:0 15px 11px 57px;font-size:11.5px;color:var(--muted)}
+.rp-summary b{color:var(--text)}
+.rp-body{display:none;border-top:1px solid var(--border2);padding:13px 15px 15px 57px;background:var(--card2)}
+.rp-card.open .rp-body{display:block}
+.rp-timeline{position:relative;padding-left:4px}
+.rp-change{border-left:2px solid var(--border);padding:0 0 14px 16px;position:relative}
+.rp-change:last-child{border-left-color:transparent;padding-bottom:0}
+.rp-change::before{content:"";position:absolute;left:-5px;top:3px;width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px var(--card)}
+.rp-change-date{font-size:11.5px;font-weight:700;color:var(--text);margin-bottom:7px;display:flex;align-items:center;gap:8px}
+.rp-diff{display:grid;grid-template-columns:80px 1fr;gap:6px 10px;font-size:11.5px;margin-bottom:6px;align-items:start}
+.rp-diff-field{color:var(--muted);font-weight:600;padding-top:2px}
+.rp-diff-vals{display:flex;gap:8px;flex-wrap:wrap;min-width:0}
+.rp-diff-pre,.rp-diff-post{flex:1 1 180px;min-width:0;background:var(--card);border:1px solid var(--border2);border-radius:6px;padding:5px 8px;word-break:break-all;line-height:1.5}
+.rp-diff-pre .lbl,.rp-diff-post .lbl{display:block;font-size:9.5px;font-weight:700;margin-bottom:2px;opacity:.75}
+.rp-diff-pre .lbl{color:var(--off)}
+.rp-diff-post .lbl{color:var(--add)}
+.rp-diff-pre .txt{color:var(--muted)}
+.rp-diff-post .txt{color:var(--text)}
+.rp-archive{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:10.5px;font-weight:700;color:var(--blue);padding:2px 8px;border:1px solid var(--border);border-radius:6px}
+.rp-archive:hover{border-color:var(--blue)}
+.rp-empty{padding:40px 16px;text-align:center;color:var(--muted)}
+.rp-note{font-size:11px;color:var(--muted);line-height:1.7;margin-bottom:12px;padding:10px 12px;background:var(--blue-soft);border-radius:8px}
+
 table{width:100%;border-collapse:collapse;font-size:12px}
 th{text-align:left;font-size:11px;font-weight:600;color:var(--muted);padding:8px 10px;background:var(--card2);border-bottom:1px solid var(--border);white-space:nowrap}
 td{padding:8px 10px;border-bottom:1px solid var(--border2);vertical-align:middle}
@@ -146,6 +183,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
 
   <div class="mainnav">
     <button class="nav-btn on" id="tabNation">全国运营商对比</button>
+    <button class="nav-btn" id="tabRepeat">反复改动资费</button>
     <button class="nav-btn" id="tabFocus">省份 × 运营商聚焦</button>
     <a class="nav-btn" href="index.html">数据一览</a>
     <a class="nav-btn" href="archive.html">永久档案 ↗</a>
@@ -244,6 +282,45 @@ td.num{text-align:right;font-variant-numeric:tabular-nums}
     </div>
 
     <!-- ============ 省份 × 运营商聚焦 ============ -->
+    <!-- ============ 反复改动资费 ============ -->
+    <div id="repeatView" class="hidden">
+      <div class="focus-panel">
+        <h3 class="fp-title">🔁 筛选改动记录</h3>
+        <div class="focus-row">
+          <div class="field">
+            <label for="rpOpSel">运营商</label>
+            <select id="rpOpSel">
+              <option value="__all__">全部运营商</option>
+              <option value="mobile">中国移动</option>
+              <option value="telecom">中国电信</option>
+              <option value="unicom">中国联通</option>
+              <option value="gb">中国广电</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rpMinSel">改动次数</label>
+            <select id="rpMinSel">
+              <option value="2">仅反复改动（≥2次）</option>
+              <option value="1" selected>所有改动过的资费（≥1次）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rpSortSel">排序</label>
+            <select id="rpSortSel">
+              <option value="count" selected>按改动次数</option>
+              <option value="recent">按最近改动日期</option>
+            </select>
+          </div>
+          <div class="focus-summary" id="rpSummary"></div>
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="rpKpis"></div>
+
+      <div class="rp-note" id="rpNote"></div>
+      <div id="rpList"></div>
+    </div>
+
     <div id="focusView" class="hidden">
       <div class="focus-panel">
         <h3 class="fp-title">🎯 分析范围</h3>
@@ -428,9 +505,10 @@ function hbarChart(el, rows, colorOf){
 }
 
 /* ---------- 数据层 ---------- */
-let RAW=[];   // 9 源去重后的全部变更记录（省份聚焦用）
-let META=[];  // 各源 latest
-let NAT={};   // 四大全量源聚合（全国对比用）
+let RAW=[];     // 9 源去重后的全部变更记录（省份聚焦用）
+let META=[];    // 各源 latest
+let NAT={};     // 四大全量源聚合（全国对比用）
+let MODS=[];    // 9 源去重后的「修改」记录，保留 old/details 完整字段（反复改动用）
 let VIEW='nation';
 
 function dedupAndNormalize(results){
@@ -482,6 +560,54 @@ function buildNation(results){
     };
   });
   return out;
+}
+
+// 反复改动：收集 9 源全部「修改」记录，保留 old/details 完整字段，同源同身份同日期去重（全量源优先）
+function buildMods(results){
+  const fullRank={mobile:0,telecom:0,unicom:0,gb:0};
+  const ordered=[...results].sort((a,b)=>(fullRank[a.op]!==undefined?0:1)-(fullRank[b.op]!==undefined?0:1));
+  const seen=new Set(), out=[];
+  ordered.forEach(d=>(d.hist||[]).forEach(h=>{
+    if(h.kind!=='修改')return;
+    const op=h.op||d.op, prov=h.province||'未知', code=h.code||'', date=h.date||'';
+    const key=[op,prov,code,date].join('|');
+    if(seen.has(key))return;
+    seen.add(key);
+    out.push({
+      op, province:prov, code, date, name:h.name||'', price:h.price,
+      data:h.data||'', voice:h.voice||'', broadband:h.broadband||'', type:h.type||'', owner:h.owner||'',
+      old:h.old||{}, cur:{name:h.name||'', price:h.price, data:h.data||'', voice:h.voice||'',
+        broadband:h.broadband||'', type:h.type||'', owner:h.owner||'', note_full:h.note_full||'', details:h.details||{}}
+    });
+  }));
+  return out;
+}
+const FIELD_LABEL={
+  name:'资费名称', price:'月费', data:'流量', voice:'语音', broadband:'宽带', type:'类型', owner:'用户类型',
+  note_full:'资费说明', province:'省份', code:'编号',
+  'details.scope':'适用范围','details.region':'适用地区','details.channel':'销售渠道',
+  'details.onDate':'上架日期','details.offDate':'下架日期','details.validPeriod':'有效期',
+  'details.inNetReq':'在网要求','details.unsubscribe':'退订方式','details.responsibility':'责任义务',
+  'details.sms':'短信','details.orient':'定向流量','details.regionData':'省内流量','details.iptv':'IPTV',
+  'details.rights':'权益','details.service':'服务内容','details.extraFees':'额外费用','details.otherNotes':'其他说明'
+};
+function fieldLabel(k){
+  if(FIELD_LABEL[k])return FIELD_LABEL[k];
+  if(k.startsWith('details.'))return k.slice(8);
+  return k;
+}
+// 取某字段「改后」的值
+function curValue(rec,k){
+  if(k==='name'||k==='price'||k==='data'||k==='voice'||k==='broadband'||k==='type'||k==='owner'||k==='note_full')
+    return rec.cur[k];
+  if(k.startsWith('details.'))return rec.cur.details[k.slice(8)];
+  return '';
+}
+function fmtDiffVal(v,k){
+  if(v===null||v===undefined||v==='')return '—';
+  let s=String(v).replace(/\s+/g,' ').trim();
+  if(k==='price')return '¥'+s;
+  return s.length>240?s.slice(0,240)+'…':s;
 }
 
 function availableOps(){
@@ -622,6 +748,117 @@ function renderNation(){
   renderNatKpis(); renderNatRank(); renderNatTable(); renderNatTrend(); renderNatKind(); renderNatHeat(); renderNatRepeat();
 }
 
+/* ---------- 反复改动资费：渲染 ---------- */
+// 按 运营商+省份+编号 聚合修改记录
+function groupMods(){
+  const map=new Map();
+  MODS.forEach(r=>{
+    const key=[r.op,r.province,r.code||r.name].join('|');
+    let g=map.get(key);
+    if(!g){g={op:r.op,province:r.province,code:r.code,name:r.name,price:r.price,
+      type:r.type,broadband:r.broadband,items:[],dates:[]};map.set(key,g);}
+    g.items.push(r);
+    g.dates.push(r.date);
+  });
+  return Array.from(map.values()).map(g=>{
+    g.items.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+    g.dates=g.items.map(x=>x.date);
+    g.count=g.items.length;
+    g.last=g.dates[0]||'';
+    // 名称取最近一次
+    g.name=g.items[0].name||g.name;
+    return g;
+  });
+}
+let RP_TIMELINES=[];
+function renderRepeat(){
+  const op=$('rpOpSel').value, min=parseInt($('rpMinSel').value,10)||1, sort=$('rpSortSel').value;
+  let groups=groupMods().filter(g=>(op==='__all__'||g.op===op)&&g.count>=min);
+  groups.sort((a,b)=>sort==='recent'
+    ? (b.last||'').localeCompare(a.last||'')||b.count-a.count
+    : b.count-a.count||(b.last||'').localeCompare(a.last||''));
+
+  const totalMods=groups.reduce((s,g)=>s+g.count,0);
+  const repeated=groups.filter(g=>g.count>=2).length;
+  const ops=new Set(groups.map(g=>g.op));
+  const cards=[
+    {label:'改动资费数',val:fmt(groups.length),foot:'当前筛选范围内',accent:'var(--blue)'},
+    {label:'反复改动资费',val:fmt(repeated),foot:'同一资费改了 2 次以上',accent:'var(--off)'},
+    {label:'累计改动次数',val:fmt(totalMods),foot:'字段级修改记录',accent:'var(--mod)'},
+    {label:'涉及运营商',val:fmt(ops.size),foot:'四家运营商',accent:'var(--gb)'}
+  ];
+  $('rpKpis').innerHTML=cards.map(c=>`<div class="kpi" style="--accent:${c.accent}"><div class="kpi-label">${c.label}</div><div class="kpi-val">${c.val}</div><div class="kpi-foot">${c.foot}</div></div>`).join('');
+  $('rpSummary').innerHTML=`<b style="color:var(--text)">${op==='__all__'?'全部运营商':(OPS_META[op]?OPS_META[op].name:op)}</b><br>${fmt(groups.length)} 个资费 · ${fmt(totalMods)} 次改动`;
+  $('rpNote').innerHTML=`<b>说明：</b>改动来自 9 个数据源的变更历史，按「运营商 + 省份 + 编号 + 日期」去重（同一天全量源与专项源重复只算一次）。历史每源保留最近约 150 条，因此这里列出的是<b>窗口内实际改动过的资费</b>；点开卡片可看每次改动的字段级「改前 → 改后」。想看某资费上架以来的完整历史，点「档案原文 ↗」跳转到永久档案（需输入访问密码）。`;
+
+  if(!groups.length){
+    $('rpList').innerHTML='<div class="rp-empty">当前筛选范围内没有改动记录，试试切换运营商或改动次数。</div>';
+    return;
+  }
+  RP_TIMELINES=[];
+  $('rpList').innerHTML=groups.map((g,idx)=>{
+    const color=OPS_META[g.op]?OPS_META[g.op].color:'#888';
+    const opName=OPS_META[g.op]?OPS_META[g.op].name:g.op;
+    const archiveUrl='archive.html?kw='+encodeURIComponent(g.code||g.name);
+    RP_TIMELINES[idx]=buildTimeline(g,archiveUrl);
+    return `<div class="rp-card" data-idx="${idx}">
+      <div class="rp-card-head" onclick="toggleRpCard(this.parentNode)">
+        <div class="rp-rank">${idx+1}</div>
+        <div class="rp-main">
+          <div class="rp-name">${esc(g.name||'(未命名)')}</div>
+          <div class="rp-meta">
+            <span class="rp-op" style="background:${color}">${esc(opName)}</span>
+            <span class="rp-tag">${esc(g.province)}</span>
+            ${g.code?`<span class="code">${esc(g.code)}</span>`:''}
+            <span class="rp-count">改了 ${g.count} 次</span>
+            <span>最近 ${esc(g.last)}</span>
+            <a class="rp-archive" href="${archiveUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">档案原文 ↗</a>
+          </div>
+        </div>
+        <div class="rp-caret">▶</div>
+      </div>
+      <div class="rp-summary">
+        <span>月费 <b>${g.price==null?'—':fmt(g.price)}</b></span>
+        <span>类型 <b>${esc(g.type||'—')}</b></span>
+        <span>最近流量 <b>${esc(g.items[0].data||'—')}</b></span>
+      </div>
+      <div class="rp-body"><div class="rp-timeline"></div></div>
+    </div>`;
+  }).join('');
+}
+// 懒渲染：展开卡片时才把时间线 HTML 注入 DOM，避免初始生成上百 KB 隐藏节点
+function buildTimeline(g,archiveUrl){
+  return g.items.map(r=>{
+    const keys=Object.keys(r.old||{}).filter(k=>fmtDiffVal(r.old[k],k)!==fmtDiffVal(curValue(r,k),k));
+    let body;
+    if(!keys.length){
+      body='<div style="color:var(--muted);font-size:11.5px">该次修改的字段详情未随历史留存，可到永久档案查看完整记录。</div>';
+    }else{
+      body=keys.slice(0,12).map(k=>`<div class="rp-diff">
+        <div class="rp-diff-field">${esc(fieldLabel(k))}</div>
+        <div class="rp-diff-vals">
+          <div class="rp-diff-pre"><span class="lbl">改前</span><span class="txt">${esc(fmtDiffVal(r.old[k],k))}</span></div>
+          <div class="rp-diff-post"><span class="lbl">改后</span><span class="txt">${esc(fmtDiffVal(curValue(r,k),k))}</span></div>
+        </div>
+      </div>`).join('');
+      if(keys.length>12)body+=`<div style="color:var(--muted);font-size:11px;margin-top:4px">…另有 ${keys.length-12} 处字段改动，点「档案原文」看全部。</div>`;
+    }
+    return `<div class="rp-change">
+      <div class="rp-change-date">${esc(r.date||'—')} · 本次改动 ${keys.length} 处
+        <a class="rp-archive" href="${archiveUrl}" target="_blank" rel="noopener">档案原文 ↗</a>
+      </div>${body}
+    </div>`;
+  }).join('');
+}
+function toggleRpCard(card){
+  const open=card.classList.toggle('open');
+  if(open){
+    const tl=card.querySelector('.rp-timeline');
+    if(tl&&!tl.dataset.loaded){tl.innerHTML=RP_TIMELINES[Number(card.getAttribute('data-idx'))]||'';tl.dataset.loaded='1';}
+  }
+}
+
+
 /* ---------- 省份聚焦：渲染 ---------- */
 function renderKpis(rows){
   const mods=rows.filter(r=>r.kind==='修改').length;
@@ -705,17 +942,25 @@ function renderAll(){
 }
 
 /* ---------- 视图切换 ---------- */
+const HERO={
+  nation:['哪家运营商改得最勤？','四大运营商全国口径横向对比：累计变更轮次、本轮变更量、变更构成与省份热力，谁在频繁调整资费一目了然。'],
+  repeat:['哪些资费被反复改动？','按运营商筛选，逐次查看每个资费改了哪些字段、改前 → 改后的具体内容，并可跳转永久档案看完整历史。'],
+  focus:['这块区域的资费，最近改得有多勤？','选定运营商与省份，看它的资费修改频率走势、哪些套餐被反复调整、以及每一次变更明细。']
+};
 function switchView(v){
   VIEW=v;
   $('tabNation').classList.toggle('on',v==='nation');
+  $('tabRepeat').classList.toggle('on',v==='repeat');
   $('tabFocus').classList.toggle('on',v==='focus');
   $('nationView').classList.toggle('hidden',v!=='nation');
+  $('repeatView').classList.toggle('hidden',v!=='repeat');
   $('focusView').classList.toggle('hidden',v!=='focus');
-  $('heroTitle').textContent=v==='nation'?'哪家运营商改得最勤？':'这块区域的资费，最近改得有多勤？';
-  $('heroDesc').textContent=v==='nation'
-    ?'四大运营商全国口径横向对比：累计变更轮次、本轮变更量、变更构成与省份热力，谁在频繁调整资费一目了然。'
-    :'选定运营商与省份，看它的资费修改频率走势、哪些套餐被反复调整、以及每一次变更明细。';
-  if(v==='nation')renderNation(); else renderAll();
+  $('heroTitle').textContent=HERO[v][0];
+  $('heroDesc').textContent=HERO[v][1];
+  if(v==='nation')renderNation(); else if(v==='repeat')renderRepeat(); else renderAll();
+}
+function renderCurrent(){
+  if(VIEW==='nation')renderNation(); else if(VIEW==='repeat')renderRepeat(); else renderAll();
 }
 
 /* ---------- 启动 ---------- */
@@ -731,6 +976,7 @@ async function load(){
     META=results.map(r=>r.latest);
     RAW=dedupAndNormalize(results);
     NAT=buildNation(results);
+    MODS=buildMods(results);
     if(!RAW.length) throw new Error('没有读取到任何变更记录');
     let ts=''; META.forEach(m=>{const t=m&&m.timestamp;if(t&&t>ts)ts=t;});
     $('stamp').textContent=ts?('更新于 '+ts):'';
@@ -756,11 +1002,15 @@ $('themeBtn').addEventListener('click',()=>{
   const dark=localStorage.getItem('tariff_dark')==='1';
   localStorage.setItem('tariff_dark',dark?'0':'1');
   applyTheme();
-  if(!$('content').classList.contains('hidden')){ if(VIEW==='nation')renderNation(); else renderAll(); }
+  if(!$('content').classList.contains('hidden')) renderCurrent();
 });
 $('tabNation').addEventListener('click',()=>switchView('nation'));
+$('tabRepeat').addEventListener('click',()=>switchView('repeat'));
 $('tabFocus').addEventListener('click',()=>switchView('focus'));
 $('natMetric').addEventListener('change',renderNatRank);
+$('rpOpSel').addEventListener('change',renderRepeat);
+$('rpMinSel').addEventListener('change',renderRepeat);
+$('rpSortSel').addEventListener('change',renderRepeat);
 $('opSel').addEventListener('change',()=>{fillProvinces();renderAll();});
 $('provSel').addEventListener('change',renderAll);
 $('daysSel').addEventListener('change',renderAll);
