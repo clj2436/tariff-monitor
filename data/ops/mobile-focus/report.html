@@ -73,13 +73,13 @@ h1{font-size:19px;margin:0 0 3px;font-weight:700}
 <div class="foot">资费数据由自动任务定时抓取 · 实际资费以运营商官网为准</div>
 </div>
 <script>
-const ROWS=[{"kind":"新增","op":"中国移动","opColor":"#0f9d6e","province":"山西","name":"军荣卡家庭版","code":"26SX203856","price":"0元","isZero":true,"date":"2026-12-16","summary":"新上架 · 0元/月 · —","changes":[],"full":{"base":[["方案编号","26SX203856"],["资费类型","营销活动"],["归属","政企"],["资费标准","0元/月"]],"resource":[],"rules":[["适用范围","99元畅享套餐（2026版），退伍军人及家属"],["通用地区","山西"],["销售渠道","线下"],["上架日期","2026年5月8日"],["下架日期","2026年12月31日"],["有效期","36月"],["在网要求","无"],["退订方式","线上和线下渠道"],["违约责任","无"]],"extra":[],"service":[{"lead":"","text":"参加活动后，可获得每月100分钟语音通话，网内通话5000分钟，260G专属流量，1500条短信，宽带升级1000M，办理4张副卡，有效期36个月，到期后优惠自动失效。"}],"note_full":"服务内容：参加活动后，可获得每月100分钟语音通话，网内通话5000分钟，260G专属流量，1500条短信，宽带升级1000M，办理4张副卡，有效期36个月，到期后优惠自动失效。；有效期：36月；销售渠道：线下；上架日期：2026年5月8日；下架日期：2026年12月31日；退订方式：线上和线下渠道；责任义务：无；在网要求：无；适用范围：99元畅享套餐（2026版），退伍军人及家属","source":"中国移动官网","date":"2026-12-16"}}];
+const ROWS=[];
 const $=(s)=>document.querySelector(s);
 const esc=(s)=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let kind='',zeroOnly=false;
 function initSub(){
   const c={新增:0,修改:0,下架:0};ROWS.forEach(h=>c[h.kind]=(c[h.kind]||0)+1);
-  $('#sub').innerHTML='共 <b>'+ROWS.length+'</b> 条 · 新增 <b>'+c.新增+'</b> · 修改 <b>'+c.修改+'</b> · 下架 <b>'+c.下架+'</b> · 生成于 2026-12-16 05:46（北京时间）';
+  $('#sub').innerHTML='共 <b>'+ROWS.length+'</b> 条 · 新增 <b>'+c.新增+'</b> · 修改 <b>'+c.修改+'</b> · 下架 <b>'+c.下架+'</b> · 生成于 2026-12-16 09:43（北京时间）';
 }
 function pubTable(rows){return rows&&rows.length?'<table class="pub-table">'+rows.map(r=>'<tr><td class="k">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table>':'<div class="nodiff">无</div>';}
 function pubList(rows){return rows&&rows.length?'<ul class="pub-list">'+rows.map(r=>'<li><b>'+esc(r[0])+'：</b>'+esc(r[1])+'</li>').join('')+'</ul>':'<div class="nodiff">无</div>';}
