@@ -73,13 +73,13 @@ h1{font-size:19px;margin:0 0 3px;font-weight:700}
 <div class="foot">资费数据由自动任务定时抓取 · 实际资费以运营商官网为准</div>
 </div>
 <script>
-const ROWS=[{"kind":"下架","op":"中国移动","opColor":"#0f9d6e","province":"贵州","name":"20元校园资费活动","code":"26GZ202312","price":"¥20","isZero":false,"date":"2026-12-17","summary":"已下架 · 原 ¥20/月","changes":[],"full":{"base":[["方案编号","26GZ202312"],["资费类型","营销活动"],["归属","个人"],["资费标准","¥20/月"]],"resource":[["国内通话","100分钟"],["国内通用流量","50GB"],["定向流量","30GB"]],"rules":[["适用范围","年龄25岁以下的贵州范围内实名制未停机的办理过芒果卡流量版59元档的高校在校学生客户"],["通用地区","贵州"],["销售渠道","高校周边线下移动营业厅"],["上架日期","2026年10月28日"],["下架日期","2026年12月31日"],["有效期","48个月"],["在网要求","无"],["退订方式","营业厅、中国移动APP、10086"],["违约责任","无"]],"extra":[["补充信息 1","100分钟"]],"service":[{"lead":"","text":"此活动为芒果卡流量版59元档打折到20的活动，办理此活动后，芒果卡套餐仅收取20元/月，上述50G通用流量指芒果卡资费本身包含的20G通用流量和30G活动加赠的通用流量"}],"note_full":"服务内容：此活动为芒果卡流量版59元档打折到20的活动，办理此活动后，芒果卡套餐仅收取20元/月，上述50G通用流量指芒果卡资费本身包含的20G通用流量和30G活动加赠的通用流量；定向流量：30GB；有效期：48个月；销售渠道：高校周边线下移动营业厅；上架日期：2026年10月28日；下架日期：2026年12月31日；退订方式：营业厅、中国移动APP、10086；责任义务：无；在网要求：无；适用范围：年龄25岁以下的贵州范围内实名制未停机的办理过芒果卡流量版59元档的高校在校学生客户；100分钟","source":"中国移动官网","date":"2026-12-17"}}];
+const ROWS=[];
 const $=(s)=>document.querySelector(s);
 const esc=(s)=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let kind='',zeroOnly=false;
 function initSub(){
   const c={新增:0,修改:0,下架:0};ROWS.forEach(h=>c[h.kind]=(c[h.kind]||0)+1);
-  $('#sub').innerHTML='共 <b>'+ROWS.length+'</b> 条 · 新增 <b>'+c.新增+'</b> · 修改 <b>'+c.修改+'</b> · 下架 <b>'+c.下架+'</b> · 生成于 2026-12-17 01:16（北京时间）';
+  $('#sub').innerHTML='共 <b>'+ROWS.length+'</b> 条 · 新增 <b>'+c.新增+'</b> · 修改 <b>'+c.修改+'</b> · 下架 <b>'+c.下架+'</b> · 生成于 2026-12-17 05:08（北京时间）';
 }
 function pubTable(rows){return rows&&rows.length?'<table class="pub-table">'+rows.map(r=>'<tr><td class="k">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table>':'<div class="nodiff">无</div>';}
 function pubList(rows){return rows&&rows.length?'<ul class="pub-list">'+rows.map(r=>'<li><b>'+esc(r[0])+'：</b>'+esc(r[1])+'</li>').join('')+'</ul>':'<div class="nodiff">无</div>';}
