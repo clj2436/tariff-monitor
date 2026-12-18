@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>本轮资费变动 · 全部明细 · 其他·电信</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--card2:#fafbfc;--ink:#1f2937;--text:#1f2937;--muted:#6b7280;--line:#e5e7eb;--border:#e5e7eb;--blue:#2563eb;--blue-soft:#eff6ff;--red:#dc2626;--green:#059669;--down:#0f9d6e;--warn:#b45309}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:800px;margin:0 auto;padding:20px 16px}
+h1{font-size:19px;margin:0 0 3px;font-weight:700}
+.sub{color:var(--muted);font-size:12.5px;margin-bottom:14px}
+.sub b{color:var(--ink)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.bar input{flex:1;min-width:150px;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:14px;background:var(--card);color:var(--ink)}
+.tabs{display:flex;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:3px}
+.tab{border:0;background:transparent;color:var(--muted);padding:6px 11px;border-radius:6px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.tab.on{background:var(--blue);color:#fff}
+.zbtn{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:6px 11px;border-radius:9px;cursor:pointer;font-size:12.5px;white-space:nowrap}
+.zbtn:hover{border-color:var(--blue);color:var(--blue)}.zbtn.on{background:var(--blue-soft);border-color:var(--blue);color:var(--blue)}
+.price{font-weight:750;font-size:13.5px;font-variant-numeric:tabular-nums}.price.zero{color:var(--down)}
+.cnt{color:var(--muted);font-size:12px;margin:0 0 10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:7px;overflow:hidden}
+.row{padding:11px 14px;cursor:pointer;display:flex;gap:9px;align-items:flex-start}
+.row:hover{background:#f9fafb}
+.badge{font-size:11px;padding:2px 8px;border-radius:999px;font-weight:600;white-space:nowrap;margin-top:1px}
+.b-new{background:#dcfce7;color:var(--green)}.b-mod{background:#dbeafe;color:var(--blue)}.b-off{background:#fee2e2;color:var(--red)}
+.main{flex:1;min-width:0}
+.title{font-weight:600;font-size:14px;word-break:break-word}
+.meta{color:var(--muted);font-size:11.5px;margin-top:2px}
+.summary{color:#374151;font-size:12.5px;margin-top:4px;word-break:break-word}
+.arw{color:var(--muted);font-size:11px;transition:transform .2s;margin-top:3px}.item.open .arw{transform:rotate(90deg)}
+.body{display:none;padding:0 16px 16px;border-top:1px dashed var(--line)}
+.item.open .body{display:block}
+/* 以下详情样式与站点「查看」弹窗保持一致 */
+.pill{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:5px;background:var(--blue-soft);color:var(--blue)}
+.op-badge{display:inline-flex;align-items:center;gap:5px;background:var(--card2);color:var(--oc);padding:3px 8px;border-radius:5px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.op-badge i{width:6px;height:6px;border-radius:50%;background:var(--oc)}
+.chg{font-weight:700;font-size:11.5px;white-space:nowrap}
+.chg.new{color:var(--blue)}.chg.off{color:var(--muted)}.chg.mod{color:var(--warn)}
+.detail-meta{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 4px;font-size:11px;color:var(--muted)}
+.detail-meta .pill{font-size:10.5px}
+.note-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--card2);border:1px solid var(--border);padding:1px 6px;border-radius:4px;font-size:11px;color:var(--blue)}
+.pub-table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:9px;overflow:hidden;font-size:12.5px;margin-bottom:4px}
+.pub-table td{border:1px solid var(--border);padding:9px 13px;vertical-align:top;word-break:break-word}
+.pub-table td.k{width:120px;background:var(--card2);color:var(--muted);font-weight:600;white-space:nowrap}
+.pub-list{margin:0;padding:0;list-style:none}
+.pub-list li{position:relative;padding:7px 0 7px 15px;line-height:1.75;border-bottom:1px dashed var(--border);word-break:break-word}
+.pub-list li:last-child{border-bottom:0}
+.pub-list li::before{content:"";position:absolute;left:2px;top:15px;width:4px;height:4px;border-radius:50%;background:var(--blue)}
+.pub-list li b{color:var(--blue);font-weight:700}
+.pub-group-title{font-size:12px;font-weight:700;color:var(--text);padding:14px 2px 7px;display:flex;align-items:center;gap:7px}
+.pub-group-title::before{content:"";width:3px;height:13px;background:var(--blue);border-radius:2px}
+.diff-table th{text-align:left;color:var(--muted);font-size:11.5px;font-weight:600;padding:8px 13px;border:1px solid var(--border);background:var(--card2)}
+.diff-before{color:#b91c1c;background:rgba(239,68,68,.06);word-break:break-word}
+.diff-after{color:#15803d;background:rgba(34,197,94,.06);word-break:break-word}
+.detail-note{padding:14px 18px;background:var(--card2);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:12.5px;line-height:1.95;white-space:pre-wrap}
+.detail-note .para{padding:3px 0}
+.detail-note .para+.para{border-top:1px dashed var(--border);margin-top:4px;padding-top:10px}
+.detail-note .lead{font-weight:700;color:var(--blue)}
+.nodiff{color:var(--muted);font-size:12.5px;padding:8px 0}
+.empty{text-align:center;color:var(--muted);padding:36px 0}
+.foot{text-align:center;color:var(--muted);font-size:11.5px;margin:22px 0}
+@media(max-width:600px){.wrap{padding:14px 10px}h1{font-size:17px}.bar input{min-width:100%}}
+</style></head><body><div class="wrap">
+<h1>本轮资费变动</h1>
+<div class="sub" id="sub"></div>
+<div class="bar">
+<input type="search" id="q" placeholder="搜索名称 / 编号 / 变更内容">
+<div class="tabs">
+<button class="tab on" data-k="">全部</button><button class="tab" data-k="新增">新增</button><button class="tab" data-k="修改">修改</button><button class="tab" data-k="下架">下架</button>
+</div><button class="zbtn" id="zBtn" title="只看 0 元业务">零元业务</button></div>
+<div class="cnt" id="cnt"></div>
+<div id="list"></div>
+<div class="foot">资费数据由自动任务定时抓取 · 实际资费以运营商官网为准</div>
+</div>
+<script>
+const ROWS=[{"kind":"新增","op":"中国电信","opColor":"#2f6fdb","province":"天津","name":"星级用户终端权益1800元","code":"26TJ100147","price":"—","isZero":false,"date":"2026-12-18","summary":"新上架 · —/月 · —","changes":[],"full":{"base":[["方案编号","26TJ100147"],["资费类型","营销活动"],["归属","个人"]],"resource":[],"rules":[["适用范围","适用于199元及以上档位橙分期到期且转入5G-A光宽融合199元及以上档位套餐或5G畅享199元及以上档位加价升融套餐主卡用户办理"],["通用地区","天津"],["销售渠道","线下及线上渠道"],["上架日期","2026-12-18"],["下架日期","2026-12-31"],["有效期","36个月"],["在网要求","36个月"],["退订方式","可通过中国电信APP、线下营业厅、10000号等渠道咨询办理"],["违约责任","协议期内，若您因故不能正常履行本协议，可向中国电信提出变更（如：过户、主动停机、主动销号、停机保号、换号、修改账户信息、携号转网等）或解除协议的申请，但您须向中国电信支付剩余终端购机优惠金额及违约金。同时，本协议自动终止。剩余终端购机优惠金额=（终端购机优惠金额（1800元）/协议月份数）*（协议月份数-已履约月份数）；违约金=剩余终端购机优惠金额*30%；须支付金额合计=剩余终端购机优惠金额+违约金。"]],"extra":[["其他说明","1、办理1800元以上的手机或泛智能终端，可享1800元终端直降优惠；2、合约期内每月从套餐费出账50元作为终端购机优惠金额；3、欠费被动停机满3个月，中国电信有权销号处理，剩余预存费用作为违约金一次性扣除；4、手机售后问题可至厂商授权售后服务中心检测维修。"]],"service":[{"lead":"","text":"有效期：36个月；销售渠道：线下及线上渠道；上架日期：2026-12-18；下架日期：2026-12-31；退订方式：可通过中国电信APP、线下营业厅、10000号等渠道咨询办理；责任义务：协议期内，若您因故不能正常履行本协议，可向中国电信提出变更（如：过户、主动停机、主动销号、停机保号、换号、修改账户信息、携号转网等）或解除协议的申请，但您须向中国电信支付剩余终端购机优惠金额及违约金。同时，本协议自动终止。剩余终端购机优惠金额=（终端购机优惠金额（1800元）/协议月份数）*（协议月份数-已履约月份数）；违约金=剩余终端购机优惠金额*30%；须支付金额合计=剩余终端购机优惠金额+违约金。；在网要求：36个月；其他说明：1、办理1800元以上的手机或泛智能终端，可享1800元终端直降优惠"},{"lead":"","text":"；2、合约期内每月从套餐费出账50元作为终端购机优惠金额"},{"lead":"","text":"；3、欠费被动停机满3个月，中国电信有权销号处理…"}],"note_full":"有效期：36个月；销售渠道：线下及线上渠道；上架日期：2026-12-18；下架日期：2026-12-31；退订方式：可通过中国电信APP、线下营业厅、10000号等渠道咨询办理；责任义务：协议期内，若您因故不能正常履行本协议，可向中国电信提出变更（如：过户、主动停机、主动销号、停机保号、换号、修改账户信息、携号转网等）或解除协议的申请，但您须向中国电信支付剩余终端购机优惠金额及违约金。同时，本协议自动终止。剩余终端购机优惠金额=（终端购机优惠金额（1800元）/协议月份数）*（协议月份数-已履约月份数）；违约金=剩余终端购机优惠金额*30%；须支付金额合计=剩余终端购机优惠金额+违约金。；在网要求：36个月；其他说明：1、办理1800元以上的手机或泛智能终端，可享1800元终端直降优惠；2、合约期内每月从套餐费出账50元作为终端购机优惠金额；3、欠费被动停机满3个月，中国电信有权销号处理，剩余预存费用作为违约金一次性扣除；4、手机售后问题可至厂商授权售后服务中心检测维修。；适用范围：适用于199元及以上档位橙分期到期且转入5G-A光宽融合199元及以上档位套餐或5G畅享199元及以上档位加价升融套餐主卡用户办理","source":"中国电信官网","date":"2026-12-18"}},{"kind":"下架","op":"中国电信","opColor":"#2f6fdb","province":"上海","name":"AI产品体验","code":"24SH100351","price":"—","isZero":false,"date":"2026-12-18","summary":"已下架 · 原 —/月","changes":[],"full":{"base":[["方案编号","24SH100351"],["资费类型","营销活动"],["归属","个人"]],"resource":[],"rules":[["适用范围","仅限订购“通信助理数字人DIY包”或“天翼云盘AI智享包”或“视频彩铃AI制作高级包”或“通信助理数字人IP包”或“通信助理数字人VIP包”或“AI应用中心-高级版”或“天翼词元包”的客户参加"],["通用地区","上海"],["销售渠道","线上渠道及营业厅"],["上架日期","2024-06-21"],["下架日期","2027-12-31"],["有效期","有效期为业务完工当月及次月起2个月"],["在网要求","无"],["退订方式","到期自动退订"],["违约责任","无"]],"extra":[["其他说明","1、有效期内可享减免“通信助理数字人DIY包”、“天翼云盘AI智享包”、“视频彩铃AI制作高级包”、“通信助理数字人IP包”、“通信助理数字人VIP包”、“AI应用中心-高级版”、“天翼词元包”月基本费。 2、其他未注明的资费，按照中国电信上海公司现行有效的标准资费计收。 3、详细资费、业务规则等可详询电信营业厅或10000号。"]],"service":[{"lead":"","text":"有效期：有效期为业务完工当月及次月起2个月；销售渠道：线上渠道及营业厅；上架日期：2024-06-21；下架日期：2027-12-31；退订方式：到期自动退订；责任义务：无；在网要求：无；其他说明：1、有效期内可享减免“通信助理数字人DIY包”、“天翼云盘AI智享包”、“视频彩铃AI制作高级包”、“通信助理数字人IP包”、“通信助理数字人VIP包”、“AI应用中心-高级版”、“天翼词元包”月基本费。"},{"lead":"","text":"2、其他未注明的资费，按照中国电信上海公司现行有效的标准资费计收。"},{"lead":"","text":"3、详细资费、业务规则等可详询电信营业厅或10000号。；适用范围：仅限订购“通信助理数字人DIY包”或“天翼云盘AI智享包”或“视频彩铃AI制作高级包”或“通信助理数字人IP包”或“通信助理数字人VIP包”或“AI应用中心-高级版”或“天翼词元包”的客户参加"}],"note_full":"","source":"中国电信官网","date":"2026-12-18"}},{"kind":"下架","op":"中国电信","opColor":"#2f6fdb","province":"山西","name":"AI产品体验","code":"26SX100305","price":"0元","isZero":true,"date":"2026-12-18","summary":"已下架 · 原 0元/月","changes":[],"full":{"base":[["方案编号","26SX100305"],["资费类型","加装包"],["归属","个人"],["资费标准","0元/月"]],"resource":[],"rules":[["适用范围","适用于订购了AI应用中心-高级版、视频彩铃AI制作高级包、通信助理数字人VIP包、通信助理数字人DIY包、通信助理数字人IP包、天翼云盘AI智享包、天翼词元包29元销售品的用户订购。"],["通用地区","山西"],["销售渠道","实体渠道、电子渠道"],["上架日期","2024-06-21"],["下架日期","2026-12-17"],["有效期","3个月，若关联的可选包终止则所订购的促销同步终止。到期自动退订"],["在网要求","无"],["退订方式","该业务可退订，退订次月失效，退订渠道:可通过电信APP、线下营业厅、客服10000号退订"],["违约责任","无"]],"extra":[["其他说明","(一)资费标准:将对应产品其中一项优惠至优惠至0元/月，有效期:3个月。(二)订购条件:适用于订购了AI应用中心-高级版、视频彩铃AI制作高级包、通信助理数字人VIP包、通信助理数字人DIY包、通信助理数字人IP包、天翼云盘AI智享包、天翼词元包29元销售品的用户进行促销优惠。(三)订购规则:订购立即生效，订购当月的月功能费按日折算(订购当日到月底)，费用四舍五入到分，一次性收取。(四)退订规则:有效期内可退订，退订次月生效。(五)其他:有效期结束后，优惠自动失效。如用户不在使用对应产品，需将对应产品进行退订，如不退订，对应产品将恢复原价。"]],"service":[{"lead":"","text":"有效期：3个月，若关联的可选包终止则所订购的促销同步终止。到期自动退订；销售渠道：实体渠道、电子渠道；上架日期：2024-06-21；下架日期：2026-12-17；退订方式：该业务可退订，退订次月失效，退订渠道:可通过电信APP、线下营业厅、客服10000号退订；责任义务：无；在网要求：无；其他说明："},{"lead":"(一)资费标准:","text":"将对应产品其中一项优惠至优惠至0元/月，有效期:3个月。"},{"lead":"(二)订购条件:","text":"适用于订购了AI应用中心-高级版、视频彩铃AI制作高级包、通信助理数字人VIP包、通信助理数字人DIY包、通信助理数字人IP包、天翼云盘AI智享包、天翼词元包29元销售品的用户进行促销优惠。"},{"lead":"(三)订购规则:","text":"订购立即生效，订购当月的月功能费按日折算(订购当日到月底)，费用四舍五入到分，一次性收取。"},{"lead":"(四)退订规则:","text":"有效期内可退订，退订次月生效。"},{"lead":"(五)其他:","text":"有效期结束后，优惠自动失效。如用户不在使用对应产品，需…"}],"note_full":"有效期：3个月，若关联的可选包终止则所订购的促销同步终止。到期自动退订；销售渠道：实体渠道、电子渠道；上架日期：2024-06-21；下架日期：2026-12-17；退订方式：该业务可退订，退订次月失效，退订渠道:可通过电信APP、线下营业厅、客服10000号退订；责任义务：无；在网要求：无；其他说明：(一)资费标准:将对应产品其中一项优惠至优惠至0元/月，有效期:3个月。(二)订购条件:适用于订购了AI应用中心-高级版、视频彩铃AI制作高级包、通信助理数字人VIP包、通信助理数字人DIY包、通信助理数字人IP包、天翼云盘AI智享包、天翼词元包29元销售品的用户进行促销优惠。(三)订购规则:订购立即生效，订购当月的月功能费按日折算(订购当日到月底)，费用四舍五入到分，一次性收取。(四)退订规则:有效期内可退订，退订次月生效。(五)其他:有效期结束后，优惠自动失效。如用户不在使用对应产品，需将对应产品进行退订，如不退订，对应产品将恢复原价。；适用范围：适用于订购了AI应用中心-高级版、视频彩铃AI制作高级包、通信助理数字人VIP包、通信助理数字人DIY包、通信助理数字人IP包、天翼云盘AI智享包、天翼词元包29元销售品的用户订购。；元/按月","source":"中国电信官网","date":"2026-12-18"}},{"kind":"下架","op":"中国电信","opColor":"#2f6fdb","province":"河南","name":"融合专属权益包A包-202502","code":"26HA100216","price":"0元","isZero":true,"date":"2026-12-18","summary":"已下架 · 原 0元/月","changes":[],"full":{"base":[["方案编号","26HA100216"],["资费类型","加装包"],["归属","个人"],["资费标准","0元/月"]],"resource":[["国内通话","500"],["国内通用流量","50 GB"]],"rules":[["适用范围","适用于办理云商宽299元套餐-融合版、云商宽999元套餐-融合版、云商宽599元套餐-融合版、云商宽399元套餐-融合版、5G-A融合299元套餐202503、5G畅享239元套餐、5G-A融合199元套餐202509、5G畅享套餐-169元（202605）、5G畅享套餐-139元（202605）、5G畅享套餐-119元（202605）的用户订购"],["通用地区","河南"],["销售渠道","线下营业厅"],["上架日期","2026-12-10"],["下架日期","2026-12-17"],["有效期","36个月，到期自动退订"],["在网要求","无"],["退订方式","如需退订可通过10000号咨询、通过线上线下营业厅等渠道办理。"],["违约责任","无"]],"extra":[["其他说明","国内通用流量 上网流量仅限中国内地（不含港澳台及国际地区）使用，不含WLAN（Wi-Fi）上网。 （二）国内语音：包内所含语音通话仅限中国内地（不含港澳台及国际地区）使用。 详见业务受理单。"]],"service":[{"lead":"","text":"有效期：36个月，到期自动退订；销售渠道：线下营业厅；上架日期：2026-12-10；下架日期：2026-12-17；退订方式：如需退订可通过10000号咨询、通过线上线下营业厅等渠道办理。；责任义务：无；在网要求：无；其他说明：国内通用流量 上网流量仅限中国内地（不含港澳台及国际地区）使用，不含WLAN（Wi-Fi）上网。"},{"lead":"（二）国内语音：","text":"包内所含语音通话仅限中国内地（不含港澳台及国际地区）使用。 详见业务受理单。；适用范围：适用于办理云商宽299元套餐-融合版、云商宽999元套餐-融合版、云商宽599元套餐-融合版、云商宽399元套餐-融合版、5G-A融合299元套餐202503、5G畅享239元套餐、5G-A融合199元套餐202509、5G畅享套餐-169元（202605）、5G畅享套餐-139元（202605）、5G畅享套餐-119元（202605）的用户订购"}],"note_full":"","source":"中国电信官网","date":"2026-12-18"}},{"kind":"下架","op":"中国电信","opColor":"#2f6fdb","province":"甘肃","name":"AI产品体验","code":"24GS100267","price":"0元","isZero":true,"date":"2026-12-18","summary":"已下架 · 原 0元/月","changes":[],"full":{"base":[["方案编号","24GS100267"],["资费类型","营销活动"],["归属","个人"],["资费标准","0元/月"]],"resource":[],"rules":[["适用范围","适用于订购了AI应用中心-高级版、视频彩铃AI制作高级包、通信助理数字人VIP包、通信助理数字人DIY包、通信助理数字人IP包、天翼云盘AI智享包、天翼词元29元销售品的用户订购"],["通用地区","甘肃"],["销售渠道","线下及线上渠道"],["上架日期","2024-06-21"],["下架日期","2027-12-31"],["有效期","3月，到期自动退订"],["在网要求","无"],["退订方式","甘肃电信营业厅、中国电信APP及10000号办理"],["违约责任","无"]],"extra":[["其他说明","一、资费方案：订购购AI产品体验，在促销期内所订购的对应月包AI应用中心-高级版、视频彩铃AI制作高级包、通信助理数字人VIP包、通信助理数字人DIY包、通信助理数字人IP包、天翼云盘AI智享包、天翼词元包29元销售品可享受0折。 二、重复订购规则 1.时间范围：AI产品体验有效期内。 2.重复订购内容：同一款销售品。 3.重复订购规则：可重复订购，订购次数限制最多3次。 三、生效/激活方式：立即生效 四、促销退订、携出 1.允许退订 2.退订生效方式：退订次月生效 3.费用退返规则：退订当月不涉及费用返还。 4.无携出限制"]],"service":[{"lead":"","text":"有效期：3月，到期自动退订；销售渠道：线下及线上渠道；上架日期：2024-06-21；下架日期：2027-12-31；退订方式：甘肃电信营业厅、中国电信APP及10000号办理；责任义务：无；在网要求：无；一、资费方案：订购购AI产品体验，在促销期内所订购的对应月包AI应用中心-高级版、视频彩铃AI制作高级包、通信助理数字人VIP包、通信助理数字人DIY包、通信助理数字人IP包、天翼云盘AI智享包、天翼词元包29元销售品可享受0折。 二、重复订购规则"},{"lead":"1.时间范围：","text":"AI产品体验有效期内。"},{"lead":"2.重复订购内容：","text":"同一款销售品。"},{"lead":"3.重复订购规则：","text":"可重复订购，订购次数限制最多3次。 三、生效/激活方式：立即生效 四、促销退订、携出"},{"lead":"","text":"1.允许退订"},{"lead":"2.退订生效方式：","text":"退订次月生效"},{"lead":"3.费用退返规则：","text":"退订当月不涉及费用返还。"},{"lead":"4.无携出限制；适用范围：","text":"适用于订购了AI应用中心-高级版、视频彩铃AI制作高…"}],"note_full":"有效期：3月，到期自动退订；销售渠道：线下及线上渠道；上架日期：2024-06-21；下架日期：2027-12-31；退订方式：甘肃电信营业厅、中国电信APP及10000号办理；责任义务：无；在网要求：无；一、资费方案：订购购AI产品体验，在促销期内所订购的对应月包AI应用中心-高级版、视频彩铃AI制作高级包、通信助理数字人VIP包、通信助理数字人DIY包、通信助理数字人IP包、天翼云盘AI智享包、天翼词元包29元销售品可享受0折。 二、重复订购规则 1.时间范围：AI产品体验有效期内。 2.重复订购内容：同一款销售品。 3.重复订购规则：可重复订购，订购次数限制最多3次。 三、生效/激活方式：立即生效 四、促销退订、携出 1.允许退订 2.退订生效方式：退订次月生效 3.费用退返规则：退订当月不涉及费用返还。 4.无携出限制；适用范围：适用于订购了AI应用中心-高级版、视频彩铃AI制作高级包、通信助理数字人VIP包、通信助理数字人DIY包、通信助理数字人IP包、天翼云盘AI智享包、天翼词元29元销售品的用户订购","source":"中国电信官网","date":"2026-12-18"}},{"kind":"下架","op":"中国电信","opColor":"#2f6fdb","province":"辽宁","name":"智能学生证功能包4折促销","code":"26LN100145","price":"0元","isZero":true,"date":"2026-12-18","summary":"已下架 · 原 0元/月","changes":[],"full":{"base":[["方案编号","26LN100145"],["资费类型","营销活动"],["归属","个人"],["资费标准","0元/月"]],"resource":[["国内通用流量","GB"]],"rules":[["适用范围","限制订购智能学生证个人版或智能学生证校园基础版的用户可订购"],["通用地区","辽宁"],["销售渠道","校园渠道办理"],["上架日期","2026-06-18"],["下架日期","2026-12-17"],["有效期","12个月，若智能学生证功能包终止则所订购的促销同步终止，到期自动失效"],["在网要求","无"],["退订方式","退订次月生效，线下校园营业厅办理"],["违约责任","无"]],"extra":[["超出资费说明","对智能学生证个人版、智能学生证校园基础版打4折，折后智能学生证个人版实收2元/月，智能学生证校园基础版实收4元/月"],["其他说明","1.办理首月即对功能包产生月费进行打折，折后费用四舍五入到分，一次性收取。 2.订购立即生效。"]],"service":[{"lead":"","text":"有效期：12个月，若智能学生证功能包终止则所订购的促销同步终止，到期自动失效；销售渠道：校园渠道办理；上架日期：2026-06-18；下架日期：2026-12-17；退订方式：退订次月生效，线下校园营业厅办理；责任义务：无；在网要求：无；其他说明：1.办理首月即对功能包产生月费进行打折，折后费用四舍五入到分，一次性收取。"},{"lead":"2.订购立即生效。；适用范围：","text":"限制订购智能学生证个人版或智能学生证校园基础版的用户可订购；额外费用：对智能学生证个人版、智能学生证校园基础版打4折，折后智能学生证个人版实收2元/月，智能学生证校园基础版实收4元/月；(元/月)"}],"note_full":"","source":"中国电信官网","date":"2026-12-18"}}];
+const $=(s)=>document.querySelector(s);
+const esc=(s)=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let kind='',zeroOnly=false;
+function initSub(){
+  const c={新增:0,修改:0,下架:0};ROWS.forEach(h=>c[h.kind]=(c[h.kind]||0)+1);
+  $('#sub').innerHTML='共 <b>'+ROWS.length+'</b> 条 · 新增 <b>'+c.新增+'</b> · 修改 <b>'+c.修改+'</b> · 下架 <b>'+c.下架+'</b> · 生成于 2026-12-18 08:48（北京时间）';
+}
+function pubTable(rows){return rows&&rows.length?'<table class="pub-table">'+rows.map(r=>'<tr><td class="k">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table>':'<div class="nodiff">无</div>';}
+function pubList(rows){return rows&&rows.length?'<ul class="pub-list">'+rows.map(r=>'<li><b>'+esc(r[0])+'：</b>'+esc(r[1])+'</li>').join('')+'</ul>':'<div class="nodiff">无</div>';}
+function detail(h){
+  const c=h.kind==='新增'?'new':h.kind==='下架'?'off':'mod';
+  const meta='<div class="detail-meta"><span class="op-badge" style="--oc:'+esc(h.opColor)+'"><i></i>'+esc(h.op)+'</span>'+
+    '<span class="pill">'+esc(h.province)+'</span><span class="pill">'+esc(h.date)+'</span>'+
+    '<span class="chg '+c+'">'+esc(h.kind)+'</span>'+
+    (h.code?'<span class="pill">编号 <span class="note-code">'+esc(h.code)+'</span></span>':'')+'</div>';
+  const ch=h.changes||[];
+  const cmp=ch.length?'<div class="pub-group-title">本次变更</div><table class="pub-table diff-table"><thead><tr><th>变更字段</th><th>变更前</th><th>变更后</th></tr></thead><tbody>'+ch.map(x=>'<tr><td class="k">'+esc(x.label)+'</td><td class="diff-before">'+esc(x.before)+'</td><td class="diff-after">'+esc(x.after)+'</td></tr>').join('')+'</tbody></table>':'<div class="nodiff">该项为详情调整，具体以运营商官网为准。</div>';
+  const f=h.full||{};
+  const svc=(f.service&&f.service.length)?'<div class="detail-note">'+f.service.map(p=>'<div class="para">'+(p.lead?'<span class="lead">'+esc(p.lead)+'</span>':'')+esc(p.text)+'</div>').join('')+'</div>':'<div class="nodiff">暂无其他服务内容说明。</div>';
+  return meta+cmp+
+    '<div class="pub-group-title">完整资费展示</div>'+
+    '<div class="pub-group-title">基础信息</div>'+pubTable(f.base)+
+    '<div class="pub-group-title">资费内容</div>'+pubTable(f.resource)+
+    '<div class="pub-group-title">业务规则</div>'+pubList(f.rules)+
+    (f.extra&&f.extra.length?'<div class="pub-group-title">补充信息</div>'+pubList(f.extra):'')+
+    '<div class="pub-group-title">其他服务内容</div>'+svc+
+    (f.note_full?'<div class="pub-group-title">完整说明</div><div class="detail-note">'+esc(f.note_full)+'</div>':'')+
+    '<div class="nodiff">数据来源：'+esc(f.source)+' · 采集日期 '+esc(f.date)+'</div>';
+}
+function draw(){
+  const kw=$('#q').value.trim().toLowerCase();
+  const list=ROWS.filter(h=>{
+    if(kind&&h.kind!==kind)return false;
+    if(zeroOnly&&!h.isZero)return false;
+    if(!kw)return true;
+    const hay=(h.name+' '+h.code+' '+h.summary+' '+h.province).toLowerCase();
+    return kw.split(/\\s+/).every(t=>hay.indexOf(t)>=0);
+  });
+  $('#cnt').textContent='显示 '+list.length+' / '+ROWS.length+' 条 · 点开一条看变更前后对比';
+  if(!list.length){$('#list').innerHTML='<div class="empty">没有匹配的资费变化</div>';return;}
+  $('#list').innerHTML=list.map(h=>{
+    const c=h.kind==='新增'?'b-new':h.kind==='下架'?'b-off':'b-mod';
+    return '<div class="item"><div class="row"><span class="badge '+c+'">'+esc(h.kind)+'</span>'+
+      '<div class="main"><div class="title">'+esc(h.name)+(h.isZero?' <span class="price zero">0元</span>':'')+'</div>'+
+      '<div class="meta">'+esc(h.province)+(h.code?' · '+esc(h.code):'')+' · '+esc(h.date)+'</div>'+
+      '<div class="summary">'+esc(h.summary)+'</div></div><span class="arw">▶</span></div>'+
+      '<div class="body">'+detail(h)+'</div></div>';
+  }).join('');
+  document.querySelectorAll('.item .row').forEach(r=>r.addEventListener('click',()=>r.parentNode.classList.toggle('open')));
+}
+$('#q').addEventListener('input',draw);
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  kind=b.dataset.k;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));draw();
+}));
+$('#zBtn').addEventListener('click',()=>{zeroOnly=!zeroOnly;$('#zBtn').classList.toggle('on',zeroOnly);draw();});
+initSub();draw();
+</script></body></html>
