@@ -73,13 +73,13 @@ h1{font-size:19px;margin:0 0 3px;font-weight:700}
 <div class="foot">资费数据由自动任务定时抓取 · 实际资费以运营商官网为准</div>
 </div>
 <script>
-const ROWS=[];
+const ROWS=[{"kind":"下架","op":"中国联通","opColor":"#e11d2a","province":"重庆","name":"国内语音月包20元240分钟（次月生效）","code":"25CQ301240","price":"¥20","isZero":false,"date":"2026-12-23","summary":"已下架 · 原 ¥20/月","changes":[],"full":{"base":[["方案编号","25CQ301240"],["资费类型","加装包"],["归属","个人"],["资费标准","¥20/月"]],"resource":[["国内通话","240"],["国内通用流量","0 GB"],["定向流量","0"],["短信","0"],["宽带","无"],["移动高清","无"]],"rules":[["适用范围","除智慧沃家系列套餐外的重庆联通4/5G用户"],["通用地区","重庆"],["销售渠道","线上及电话外呼渠道"],["上架日期","2020-08-25"],["下架日期","2029-12-31"],["有效期","20291231"],["退订方式","自有营业厅和客服热线可退订"],["违约责任","无"]],"extra":[["超出资费说明","无"]],"service":[{"lead":"1.语音规则：","text":"主副卡可共享套包内容，副卡订购，仅限副卡使用。不可结转。"},{"lead":"2.语音优先级：","text":"套餐内语音＞本语音包。"},{"lead":"","text":"3.国内语音包不同档间互斥，不可重复叠加，只能选择其中一档（语音加油包除外），同一号码每月仅可订购一次(档)。"}],"note_full":"1.语音规则：主副卡可共享套包内容，副卡订购，仅限副卡使用。不可结转。 2.语音优先级：套餐内语音＞本语音包。 3.国内语音包不同档间互斥，不可重复叠加，只能选择其中一档（语音加油包除外），同一号码每月仅可订购一次(档)。；短信：0；定向流量：0；IPTV：无；有效期：20291231；上线时间：无；销售渠道：线上及电话外呼渠道；上架日期：2020-08-25；下架日期：2029-12-31；退订方式：自有营业厅和客服热线可退订；责任义务：无；适用范围：除智慧沃家系列套餐外的重庆联通4/5G用户；额外费用：无","source":"中国联通官网","date":"2026-12-23"}}];
 const $=(s)=>document.querySelector(s);
 const esc=(s)=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let kind='',zeroOnly=false;
 function initSub(){
   const c={新增:0,修改:0,下架:0};ROWS.forEach(h=>c[h.kind]=(c[h.kind]||0)+1);
-  $('#sub').innerHTML='共 <b>'+ROWS.length+'</b> 条 · 新增 <b>'+c.新增+'</b> · 修改 <b>'+c.修改+'</b> · 下架 <b>'+c.下架+'</b> · 生成于 2026-12-23 06:30（北京时间）';
+  $('#sub').innerHTML='共 <b>'+ROWS.length+'</b> 条 · 新增 <b>'+c.新增+'</b> · 修改 <b>'+c.修改+'</b> · 下架 <b>'+c.下架+'</b> · 生成于 2026-12-23 14:55（北京时间）';
 }
 function pubTable(rows){return rows&&rows.length?'<table class="pub-table">'+rows.map(r=>'<tr><td class="k">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td></tr>').join('')+'</table>':'<div class="nodiff">无</div>';}
 function pubList(rows){return rows&&rows.length?'<ul class="pub-list">'+rows.map(r=>'<li><b>'+esc(r[0])+'：</b>'+esc(r[1])+'</li>').join('')+'</ul>':'<div class="nodiff">无</div>';}
